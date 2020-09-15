@@ -17,3 +17,4 @@ Route::get('/', function () {
     return view('welcome');
 });
 Route::get('iridium', [IRidiumController::class, 'index']);
+Route::get('mqtt', [IRidiumController::class, 'mqtt']);
