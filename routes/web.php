@@ -1,6 +1,6 @@
 <?php
 
-use App\Http\Controllers\StatusController;
+use App\Http\Controllers\DeviceController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\IRidiumController;
 use Illuminate\Support\Facades\Redis;
