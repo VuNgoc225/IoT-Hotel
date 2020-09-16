@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Models\Device;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
@@ -59,8 +60,13 @@ class  MQTTClient
 
         $mqtt->debug = true;
 
-        $topics['testtopic01'] = array('qos' => 0, 'function' => 'procMsg');
-        $mqtt->subscribe($topics, 0);
+        $topics = [];
+        Device::all()->each(function($device) use(&$topics, $mqtt){
+            $topics[$device->topic] = array('qos' => 0, 'function' => 'procMsg');
+            $mqtt->subscribe($topics, 0);
+
+        });
+
 
         while($mqtt->proc()) {
 

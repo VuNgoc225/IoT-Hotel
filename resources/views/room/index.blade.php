@@ -20,7 +20,7 @@
                 console.log("loading data...");
                 i++;
                 $.ajax({
-                    url: "/api/room?idx=" + i,
+                    url: "/api/devices?idx=" + i,
                     method: 'get',
                 }).done(function(data) {
                     // console.log(typeof data);
@@ -36,7 +36,7 @@
                         $('tbody#table-body').html(replace_html);
                     }
                 });
-            }, 5000);
+            }, 2000);
         })
     </script>
 @endsection
