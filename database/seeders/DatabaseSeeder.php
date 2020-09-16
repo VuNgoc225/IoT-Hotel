@@ -2,7 +2,9 @@
 
 namespace Database\Seeders;
 
+use App\Models\Device;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\DB;
 
 class DatabaseSeeder extends Seeder
 {
@@ -13,6 +15,20 @@ class DatabaseSeeder extends Seeder
      */
     public function run()
     {
-        // User::factory(10)->create();
+        DB::transaction(function () {
+            $devices = [
+                ["name" => "Light 1", "topic" => '/knx/light/light01/stt'],
+                ["name" => "Light 2", "topic" => '/knx/light/light02/stt'],
+                ["name" => "Light 3", "topic" => '/knx/light/light03/stt'],
+                ["name" => "Light 4", "topic" => '/knx/light/light04/stt'],
+                ["name" => "Light 5", "topic" => '/knx/light/light05/stt'],
+            ];
+            foreach ($devices as $device) {
+                $newDevice = new Device();
+                $newDevice->name = $device['name'];
+                $newDevice->topic = $device['topic'];
+                $newDevice->save();
+            }
+        });
     }
 }

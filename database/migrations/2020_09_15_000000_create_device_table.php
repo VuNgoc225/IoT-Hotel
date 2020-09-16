@@ -12,7 +12,7 @@ class CreateDeviceTable extends Migration
             $table->id();
             $table->string('name');
             $table->string('topic')->unique();
-
+            $table->timestamps();
         });
     }
 
