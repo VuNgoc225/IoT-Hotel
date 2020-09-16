@@ -20,3 +20,11 @@ Route::get('/', function () {
 });
 Route::get('iridium', [IRidiumController::class, 'index']);
 Route::get('mqtt', [IRidiumController::class, 'mqtt']);
+Route::get('/redis', function () {
+    Redis::set("test", 20);
+    $app = Redis::get("testtopic01");
+    pre_print($app);
+});
+Route::get('mqtt_subscrible_to_topic', [IRidiumController::class, 'mqtt_subscrible_to_topic']);
+Route::get('sub_and_wait', [IRidiumController::class, 'sub_and_wait']);
+Route::get('heathcheck', [IRidiumController::class, 'heathcheck']);
