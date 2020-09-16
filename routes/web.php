@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\IRidiumController;
+use Illuminate\Support\Facades\Redis;
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -18,3 +19,7 @@ Route::get('/', function () {
 });
 Route::get('iridium', [IRidiumController::class, 'index']);
 Route::get('mqtt', [IRidiumController::class, 'mqtt']);
+Route::get('/redis', function () {
+    $app = Redis::get("test");
+    pre_print($app);
+});
