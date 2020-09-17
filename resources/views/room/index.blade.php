@@ -27,6 +27,7 @@
             <th scope="col">Device id</th>
             <th scope="col">Name</th>
             <th scope="col">Status</th>
+            <th scope="col">Actions</th>
         </tr>
         </thead>
         <tbody id="table-body">
@@ -48,6 +49,7 @@
                         equipment_info_id:equipment_info_id
                     }
                 }).done(function(data) {
+                    // console.log(typeof data);
                     let replace_html = "";
                     let devices = data.devices;
                     let roomInfo = data.roomInfo;
@@ -64,13 +66,30 @@
                             replace_html += '<tr>\n' +
                                 '            <td>'+ device.id + '</td>\n' +
                                 '            <td>'+ device.name + '</td>\n' +
-                                    '            <td>'+ device.status + '</td>\n' +
+                                '            <td>'+ device.status + '</td>\n' +
+                                '            <td> <button class="btn-toggle" data-topic='+ topic +" data-status="+ device.status +"> Toggle</button></td>\n" +
                                 '        </tr>'
                         })
                         $('tbody#table-body').html(replace_html);
                     }
                 });
             }, 2000);
+
+            $(document).on('click', '.btn-toggle', function (){
+                let topic = $(this).data('topic');
+                let status = $(this).data('status');
+                console.log("topic", topic, "status", status);
+                $.ajax({
+                    url: "/api/devices/toggle_light",
+                    method: 'post',
+                    data: {
+                        topic,
+                        status,
+                    }
+                }).done(function(data) {
+                    console.log("toggle data", data);
+                });
+            })
         })
 
         const saveFilterToLocalStorage = () =>{

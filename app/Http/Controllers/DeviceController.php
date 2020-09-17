@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 
 
 use App\Models\Device;
+use App\Services\MQTTClient;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Redis;
@@ -32,5 +33,18 @@ class DeviceController extends Controller
         $RoomAndDevices['devices'] = $deviceArray;
 
         return $RoomAndDevices;
+    }
+
+    public function toggle_light(Request $request){
+        $topic = $request->input('topic');
+        $current_status = $request->input('status');
+        $message = "1";
+        if($current_status == "1"){
+            $message = "0";
+        }
+
+        $mqtt_helper = new MQTTClient();
+        $rs = $mqtt_helper->perform($topic, $message);
+        return ["topic" => $topic, "pre_status" => $current_status,"new_status" => $message, "rs" => $rs];
     }
 }

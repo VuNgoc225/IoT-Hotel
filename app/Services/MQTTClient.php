@@ -26,22 +26,24 @@ class  MQTTClient
      *
      * @return void
      */
-    public static function perform()
+    public static function perform($topic, $message)
     {
         $server = 'tailor.cloudmqtt.com';
         $port = 14345;
         $username = 'nckulfms';
         $password = 'B_AbE9I6sc2c';
-        $client_id = 'clientId-nmDlsdP6Ztr';
+        $client_id = 'clientId-nmDlsdP6Ztre';
 
         $mqtt = new phpMQTT($server, $port, $client_id);
 
         if ($mqtt->connect(true, NULL, $username, $password)) {
-            $mqtt->publish('testtopic01', 'Hello World 01!', 0, true);
+            $mqtt->publish($topic, $message, 0, true);
             $mqtt->close();
-            Log::debug('MQTT connected');
+            Log::debug('MQTT connected and pulished');
+            return true;
         } else {
             Log::debug('MQTT connect timeout');
+            return false;
         }
     }
 
