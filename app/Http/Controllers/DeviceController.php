@@ -26,6 +26,7 @@ class DeviceController extends Controller
             $statusElement['id'] = $device->id;
             $statusElement['name'] = $device->name;
             $statusElement['status'] = Redis::get($device->topic);
+            $statusElement['cmd_topic'] = $device->cmd_topic;
             $deviceArray[] = $statusElement;
         }
         $RoomAndDevices = [];

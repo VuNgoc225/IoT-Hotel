@@ -67,7 +67,7 @@
                                 '            <td>'+ device.id + '</td>\n' +
                                 '            <td>'+ device.name + '</td>\n' +
                                 '            <td>'+ device.status + '</td>\n' +
-                                '            <td> <button class="btn-toggle" data-topic='+ topic +" data-status="+ device.status +"> Toggle</button></td>\n" +
+                                '            <td> <button class="btn-toggle" data-topic='+ device.cmd_topic +" data-status="+ device.status +"> Toggle</button></td>\n" +
                                 '        </tr>'
                         })
                         $('tbody#table-body').html(replace_html);
