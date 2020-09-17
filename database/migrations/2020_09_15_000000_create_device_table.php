@@ -12,7 +12,10 @@ class CreateDeviceTable extends Migration
             $table->id();
             $table->string('name');
             $table->string('topic')->unique();
+            $table->string('cmd_topic')->unique();
+            $table->integer('equipment_info_id')->nullable()->index();
             $table->timestamps();
+            $table->foreign('equipment_info_id')->references('id')->on('equipment_infos')->onDelete('cascade');
         });
     }
 

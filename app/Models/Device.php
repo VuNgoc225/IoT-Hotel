@@ -8,5 +8,8 @@ class Device extends Model
 {
     protected $table = 'devices';
 
-
+    public function equipmentInfo()
+    {
+        return $this->belongsTo(EquipmentInfo::class);
+    }
 }
