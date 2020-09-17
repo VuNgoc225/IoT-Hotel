@@ -1,19 +1,17 @@
 @extends('layouts/app')
 @section('content')
     <h1>Rooms Equipment</h1>
-    <div class="row" style="padding-bottom: 20px; padding-top: 20px">
-        <div class="col col-md-3" style="display: flex; align-items: center">
-            <div>
-                <label for="equipment_info_id">Room Code</label>
-                <select name="equipment_info_id" id="equipment_info_id">
-                    <option value="1">1.1</option>
-                    <option value="2">1.2</option>
-                </select>
-            </div>
-            <div style="margin-left: 20px">
-                <button class="btn btn-warning" id="btn-filter" onclick= saveFilterToLocalStorage()>Select Room</button>
-            </div>
+    <div class="form-inline">
+        <div class="form-group mx-sm-3 mb-2">
+            <label for="inputPassword2" class="sr-only">Room Code</label>
+            <select name="equipment_info_id" id="equipment_info_id" class="form-control">
+                <option value="1">1.1</option>
+                <option value="2">1.2</option>
+            </select>
         </div>
+        <button id="btn-filter" class="btn btn-primary mb-2" onclick= saveFilterToLocalStorage()>
+            Select Room
+        </button>
     </div>
     <div style="display: flex; justify-content: right">
         <div id="operator_code" style="padding-right: 40px"></div>
@@ -31,7 +29,7 @@
         </tr>
         </thead>
         <tbody id="table-body">
-
+            <tr><td>Loading...</td></tr>
         </tbody>
     </table>
     <script>
@@ -73,7 +71,7 @@
                         $('tbody#table-body').html(replace_html);
                     }
                 });
-            }, 2000);
+            }, 1000);
 
             $(document).on('click', '.btn-toggle', function (){
                 let topic = $(this).data('topic');
