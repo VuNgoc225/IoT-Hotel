@@ -32,7 +32,7 @@ class  MQTTClient
         $this->debug     = config('mqtt.debug');
         $this->qos       = config('mqtt.qos');
         $this->retain    = config('mqtt.retain');
-        $this->client_id = "clientId-nmDlsdP6Ztre";
+        $this->client_id = config('mqtt.clientId');
 
         if (self::$mqtt == null)
         {

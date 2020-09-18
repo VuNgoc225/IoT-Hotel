@@ -15,5 +15,6 @@ return [
     'port'     => env('mqtt_port','14345'),
     'debug'    => env('mqtt_debug',true), //Optional Parameter to enable debugging set it to True
     'qos'      => env('mqtt_qos', 0), // set quality of service here
-    'retain'   => env('mqtt_retain', 0) // it should be 0 or 1 Whether the message should be retained.- Retain Flag
+    'retain'   => env('mqtt_retain', 0), // it should be 0 or 1 Whether the message should be retained.- Retain Flag
+    'clientId'   => env('mqtt_clientId', 'clientId-nmDlsdP6Ztre'), // it should be 0 or 1 Whether the message should be retained.- Retain Flag
 ];
