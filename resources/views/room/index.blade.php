@@ -35,13 +35,12 @@
     <script>
         $(document).ready(function (){
             localStorage = window.localStorage;
-            let i = 0;
+            getInfo();
             setInterval(function (){
                 console.log("loading data...");
-                let equipment_info_id = localStorage.getItem('equipment_info_id')
-                i++;
+                let equipment_info_id = localStorage.getItem('equipment_info_id');
                 $.ajax({
-                    url: "/api/devices?idx=" + i,
+                    url: "/api/devices",
                     method: 'get',
                     data:{
                         equipment_info_id:equipment_info_id
@@ -61,17 +60,25 @@
                     }
                     if(devices.length > 0){
                         devices.forEach(device => {
-                            replace_html += '<tr>\n' +
-                                '            <td>'+ device.id + '</td>\n' +
-                                '            <td>'+ device.name + '</td>\n' +
-                                '            <td>'+ device.status + '</td>\n' +
-                                '            <td> <button class="btn-toggle" data-topic='+ device.cmd_topic +" data-status="+ device.status +"> Toggle</button></td>\n" +
-                                '        </tr>'
+                            let device_id = "device-" + device.id;
+                            let device_status_id = "device-status-" + device.id;
+                            let device_toggle_id = "device-toggle-" + device.id;
+                            let device_status = device.status;
+
+                            $('#' + device_status_id).html(device_status);
+                            $('#' + device_toggle_id).data('status', device_status);
+                            $('#' + device_toggle_id).attr('data-status', device_status);
+                            if(device_status == 1){
+                                $('#' + device_toggle_id).removeClass('btn-danger');
+                                $('#' + device_toggle_id).addClass('btn-success');
+                            }else{
+                                $('#' + device_toggle_id).addClass('btn-danger');
+                                $('#' + device_toggle_id).removeClass('btn-success');
+                            }
                         })
-                        $('tbody#table-body').html(replace_html);
                     }
                 });
-            }, 1000);
+            }, 500);
 
             $(document).on('click', '.btn-toggle', function (){
                 let topic = $(this).data('topic');
@@ -92,6 +99,47 @@
 
         const saveFilterToLocalStorage = () =>{
             localStorage.setItem('equipment_info_id', $('#equipment_info_id').val());
+        }
+
+        function getInfo(){
+            console.log("loading data...");
+            let equipment_info_id = localStorage.getItem('equipment_info_id');
+            $.ajax({
+                url: "/api/devices",
+                method: 'get',
+                data:{
+                    equipment_info_id:equipment_info_id
+                }
+            }).done(function(data) {
+                // console.log(typeof data);
+                let replace_html = "";
+                let devices = data.devices;
+                let roomInfo = data.roomInfo;
+                if (roomInfo.length > 0){
+                    roomInfo.forEach(roomInfo => {
+                        $('#operator_code').text(roomInfo.operator_code)
+                        $('#branch_code').text(roomInfo.branch_code)
+                        $('#facility_code').text(roomInfo.facility_code)
+                        $('#equipment_code').text(roomInfo.equipment_code)
+                    })
+                }
+                if(devices.length > 0){
+                    devices.forEach(device => {
+                        let device_id = "device-" + device.id;
+                        let device_status_id = "device-status-" + device.id;
+                        let device_toggle_id = "device-toggle-" + device.id;
+                        let active_class = device.status == 1 ? 'btn-success' : 'btn-danger';
+
+                        replace_html += '<tr id="'+ device_id +'">\n' +
+                            '            <td>'+ device_id + '</td>\n' +
+                            '            <td>'+ device.name + '</td>\n' +
+                            '            <td><span id="'+ device_status_id +'">'+ device.status + '</span></td>\n' +
+                            '            <td> <button  class="btn btn-toggle '+ active_class +'"  id="'+ device_toggle_id +'" data-topic='+ device.cmd_topic +" data-status="+ device.status +"> Toggle</button></td>\n" +
+                            '        </tr>'
+                    })
+                    $('tbody#table-body').html(replace_html);
+                }
+            });
         }
     </script>
 @endsection
