@@ -3,22 +3,47 @@
 namespace App\Services;
 
 use App\Models\Device;
-use Illuminate\Bus\Queueable;
-use Illuminate\Contracts\Queue\ShouldQueue;
-use Illuminate\Foundation\Bus\Dispatchable;
-use Illuminate\Queue\InteractsWithQueue;
-use Illuminate\Queue\SerializesModels;
 use Illuminate\Support\Facades\Log;
 use Bluerhinos\phpMQTT;
-use Salman\Mqtt\MqttClass\Mqtt;
-use function Webmozart\Assert\Tests\StaticAnalysis\null;
 
 
 class  MQTTClient
 {
+    private static $mqtt = null;
+    protected $client;
+    protected $host = null;
+    protected $username = null;
+    protected $cert_file = null;
+    protected $password = null;
+    protected $port = null;
+    protected $debug = null;
+    protected $qos = 0;
+    protected $retain = 0;
+    private $client_id;
+
     public function __construct()
     {
+        $this->server = config('mqtt.host');
+        $this->port = config('mqtt.host');
+        $this->username  = config('mqtt.username');
+        $this->password  = config('mqtt.password');
+        $this->cert_file = config('mqtt.certfile');
+        $this->port      = config('mqtt.port');
+        $this->debug     = config('mqtt.debug');
+        $this->qos       = config('mqtt.qos');
+        $this->retain    = config('mqtt.retain');
+        $this->client_id = config('mqtt.clientId');
 
+        if (self::$mqtt == null)
+        {
+            self::$mqtt = new phpMQTT($this->server, $this->port, $this->client_id);
+            if (self::$mqtt->connect(true, NULL, $this->username, $this->password)) {
+                self::$mqtt->debug = $this->debug;
+                Log::debug('MQTT connected and pulished');
+            } else {
+                Log::debug('MQTT connect timeout');
+            }
+        }
     }
 
     /**
@@ -26,55 +51,23 @@ class  MQTTClient
      *
      * @return void
      */
-    public static function perform()
+    public static function perform($topic, $message)
     {
-        $server = 'tailor.cloudmqtt.com';
-        $port = 14345;
-        $username = 'nckulfms';
-        $password = 'B_AbE9I6sc2c';
-        $client_id = 'clientId-nmDlsdP6Ztr';
-
-        $mqtt = new phpMQTT($server, $port, $client_id);
-
-        if ($mqtt->connect(true, NULL, $username, $password)) {
-            $mqtt->publish('testtopic01', 'Hello World 01!', 0, true);
-            $mqtt->close();
-            Log::debug('MQTT connected');
-        } else {
-            Log::debug('MQTT connect timeout');
-        }
+        self::$mqtt->publish($topic, $message, 0, true);
+        self::$mqtt->close();
     }
 
     public function start(){
-        // return "haizz";
-        $server = 'tailor.cloudmqtt.com';     // change if necessary
-        $port = 14345;                     // change if necessary
-        $username = 'nckulfms';                   // set your username
-        $password = 'B_AbE9I6sc2c';                   // set your password
-        $client_id = 'clientId-nmDlsdP6Ztr'; // make sure this is unique for connecting to sever - you could use uniqid()
-
-        $mqtt = new phpMQTT($server, $port, $client_id);
-        if(!$mqtt->connect(true, null, $username, $password)) {
-            exit(1);
-        }
-
-        $mqtt->debug = true;
-
         $topics = [];
-        Device::all()->each(function($device) use(&$topics, $mqtt){
+        $devices = Device::all();
+        foreach ($devices as $device){
             $topics[$device->topic] = array('qos' => 0, 'function' => 'procMsg');
-            $mqtt->subscribe($topics, 0);
-
-        });
-
-
-        while($mqtt->proc()) {
+            self::$mqtt->subscribe($topics, 0);
+        }
+        while(self::$mqtt->proc()) {
 
         }
-
-        $mqtt->close();
+        self::$mqtt->close();
     }
-
-
 }
 

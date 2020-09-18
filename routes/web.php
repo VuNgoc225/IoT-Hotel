@@ -2,7 +2,7 @@
 
 use App\Http\Controllers\DeviceController;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\IRidiumController;
+use App\Http\Controllers\IRidiumRestController;
 use App\Http\Controllers\RoomController;
 use Illuminate\Support\Facades\Redis;
 use Illuminate\Http\Request;
@@ -20,16 +20,11 @@ use Illuminate\Http\Request;
 Route::get('/', function () {
     return view('welcome');
 });
-Route::get('iridium', [IRidiumController::class, 'index']);
-Route::get('mqtt', [IRidiumController::class, 'mqtt']);
-Route::get('/redis', function () {
-    Redis::set("test", 20);
-    $app = Redis::get("testtopic01");
-    pre_print($app);
-});
-Route::get('mqtt_subscrible_to_topic', [IRidiumController::class, 'mqtt_subscrible_to_topic']);
-Route::get('sub_and_wait', [IRidiumController::class, 'sub_and_wait']);
-Route::get('heathcheck', [IRidiumController::class, 'heathcheck']);
+Route::get('iridium_api', [IRidiumRestController::class, 'index']);
+Route::get('iridium_api/room', [IRidiumRestController::class, 'room']);
+Route::get('iridium_api/get_all_lights', [IRidiumRestController::class, 'getAllLights']);
+Route::get('iridium_api/set_light', [IRidiumRestController::class, 'setLight']);
+Route::get('heathcheck', [IRidiumRestController::class, 'heathcheck']);
 Route::get('room', [RoomController::class, 'index']);
 Route::get('api/room', function (Request $request){
     $idx = (int) $request->query('idx');
