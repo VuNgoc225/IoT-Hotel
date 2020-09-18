@@ -99,6 +99,7 @@
 
         const saveFilterToLocalStorage = () =>{
             localStorage.setItem('equipment_info_id', $('#equipment_info_id').val());
+            getInfo();
         }
 
         function getInfo(){
