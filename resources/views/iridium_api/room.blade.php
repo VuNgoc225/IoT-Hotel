@@ -72,17 +72,21 @@
                 })
                     .then(data => {
                         let res = JSON.parse(data);
-                        let channels = res.channels;
+                        // console.log(res);
+                        let tags = res.tags;
 
                         let replace_html = "";
-                        channels.forEach(device => {
+                        tags.forEach(device => {
                             let device_name =  device[1];
                             replace_html += '<tr>\n' +
                                 '            <td>'+ device[0] + '</td>\n' +
                                 '            <td>'+ device[1] + '</td>\n' +
-                                '            <td>'+ device[2] + '</td>\n' +
-                                '            <td> <button class="btn-set-light" data-name="'+ device_name + '" data-value=0> SET 0</button></td>\n' +
-                                `            <td> <button class="btn-set-light" data-name="`+ device_name + `" data-value=1> SET 1</button></td>\n` +
+                                '            <td>'+ device[3] + '</td>\n' +
+                                '            <td> '+
+                                '                <button class="btn btn-outline-secondary btn-sm btn-set-light" data-name="'+ device_name + '" data-value=0> Off</button>'+
+                                '                <button class="btn btn-primary btn-sm btn-set-light" data-name="'+ device_name + '" data-value=1> On</button>' +
+                                '             </td>\n' +
+                                '            <td> </td>\n' +
                                 '        </tr>'
                         })
                         $('tbody#table-body').html(replace_html);

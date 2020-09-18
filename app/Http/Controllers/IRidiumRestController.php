@@ -51,7 +51,7 @@ class IRidiumRestController extends Controller
         $ir_session_id = $request->input('ir_session_id');
         $res = Http::withHeaders([
             'Cookie' => "ir-session-id=$ir_session_id",
-        ])->get(self::$base_url."json/tagsch/server/io/get?from=0&count=20&sorted=reverse&what=all");
+        ])->get(self::$base_url."json/tags/server/io/get?sorted=reverse&what=all");
         return $res;
     }
 
