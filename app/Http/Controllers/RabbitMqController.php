@@ -9,15 +9,16 @@ class RabbitMqController extends Controller{
         $connection = new AMQPStreamConnection('192.168.1.11', 5672, 'guest', 'guest'); // ipv4 address
         $channel = $connection->channel();
         $channel->queue_declare('hello', false, false, false, false);
-
-        $msg = new AMQPMessage('Hello World PHP library 1!');
+        // date_default_timezone_set('Asia/Ho_Chi_Minh');
+        $messge_str = 'Hello World PHP library at '. date("Y-m-d H:i:s");
+        $msg = new AMQPMessage($messge_str);
         $channel->basic_publish($msg, '', 'hello');
 
-        echo " [x] Sent 'Hello World PHP library'\n";
+        echo " [x] Sent $messge_str\n";
 
         $channel->close();
         $connection->close();
-        return "hello mqtt";
+        return "";
     }
 
     public function emit_topic(){
