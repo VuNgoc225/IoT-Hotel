@@ -49,3 +49,4 @@ Route::get('api/room', function (Request $request){
 });
 
 Route::get('/send_message', [RabbitMqController::class, 'index']);
+Route::get('/emit_topic', [RabbitMqController::class, 'emit_topic']);

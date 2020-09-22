@@ -12,3 +12,6 @@ function procMsg($topic, $msg){
 function procMsgRabbit($msg) {
     echo ' [x] Received ', $msg->body, "\n";
 };
+function procMsgRabbitTopic($msg) {
+    echo ' [x] ', $msg->delivery_info['routing_key'], ':', $msg->body, "\n";
+};

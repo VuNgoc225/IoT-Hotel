@@ -20,18 +20,21 @@ class RabbitMqController extends Controller{
         return "hello mqtt";
     }
 
-    public function get_message(){
-        // $connection = new AMQPStreamConnection('192.168.1.11', 5672, 'guest', 'guest'); // ipv4 address
-        // $channel = $connection->channel();
-        // $channel->queue_declare('hello', false, false, false, false);
+    public function emit_topic(){
+        $connection = new AMQPStreamConnection('192.168.1.11', 5672, 'guest', 'guest'); // ipv4 address
+        $channel = $connection->channel();
+        $channel->exchange_declare('topic_logs', 'topic', false, false, false);
+        $routing_key = 'anonymous.info';
 
-        // $msg = new AMQPMessage('Hello World PHP library!');
-        // $channel->basic_publish($msg, '', 'hello');
+        $data = "Emitting topic data hello world 4!";
+        $msg = new AMQPMessage($data);
 
-        // echo " [x] Sent 'Hello World PHP library'\n";
+        $channel->basic_publish($msg, 'topic_logs', $routing_key);
 
-        // $channel->close();
-        // $connection->close();
-        return "hello mqtt";
+        echo ' [x] Sent ', $routing_key, ':', $data, "\n";
+
+        $channel->close();
+        $connection->close();
+        return "emit_topic";
     }
 } 

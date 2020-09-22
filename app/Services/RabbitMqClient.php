@@ -27,7 +27,31 @@ class RabbitMqClient{
         $connection->close();
     }
 
-    // public function callback($msg){
-    //     echo ' [x] Received ', $msg->body, "\n";
-    // }
+    public function receive_topic(){
+        $connection = new AMQPStreamConnection($this->host, $this->port, $this->username, $this->password);
+        $channel = $connection->channel();
+        $channel->exchange_declare('topic_logs', 'topic', false, false, false);
+
+        list($queue_name, ,) = $channel->queue_declare("", false, false, true, false);
+        $binding_keys = ["#"];
+        if (empty($binding_keys)) {
+            file_put_contents('php://stderr', "Usage: $argv[0] [binding_key]\n");
+            exit(1);
+        }
+        
+        foreach ($binding_keys as $binding_key) {
+            $channel->queue_bind($queue_name, 'topic_logs', $binding_key);
+        }
+        
+        echo " [*] Waiting for logs. To exit press CTRL+C\n";
+        
+        $channel->basic_consume($queue_name, '', false, true, false, false, "procMsgRabbitTopic");
+        
+        while ($channel->is_consuming()) {
+            $channel->wait();
+        }
+        
+        $channel->close();
+        $connection->close();
+    }
 }
