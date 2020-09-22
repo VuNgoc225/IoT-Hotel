@@ -8,3 +8,7 @@ function procMsg($topic, $msg){
     Redis::set($topic, $msg);
     Log::debug("redis:" . Redis::get($topic));
 }
+
+function procMsgRabbit($msg) {
+    echo ' [x] Received ', $msg->body, "\n";
+};
