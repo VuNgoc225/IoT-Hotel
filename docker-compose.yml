@@ -17,6 +17,7 @@ services:
     links:
      - redis
      - db
+     - rabbitmq3
   redis:
     image: "redis:alpine"
     ports:
@@ -53,3 +54,13 @@ services:
       SWAGGER_JSON: /swaggers/swagger.yml
     volumes:
         - ./swagger.yml:/swaggers/swagger.yml
+  rabbitmq3:
+    build: 
+      context: ./docker-rabbitmq
+    volumes:
+     - ./dockers/rabbitmq:/var/lib/rabbitmq
+    ports:
+      - 15672:15672
+      - 5672:5672
+      - 1883:1883
+      - 15675:15675

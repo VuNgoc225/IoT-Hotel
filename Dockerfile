@@ -49,7 +49,7 @@ RUN apt-get update
  RUN docker-php-ext-install mysqli
 
  RUN docker-php-ext-install pdo pdo_mysql
-
+#RUN docker-php-ext-install sockets
 # RUN docker-php-ext-install opcache
 
 # RUN apt-get install -y zlib1g-dev
