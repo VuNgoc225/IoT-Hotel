@@ -4,7 +4,6 @@ use App\Http\Controllers\DeviceController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\IRidiumRestController;
 use App\Http\Controllers\RoomController;
-use App\Http\Controllers\RabbitMqController;
 use Illuminate\Support\Facades\Redis;
 use Illuminate\Http\Request;
 /*
@@ -47,6 +46,3 @@ Route::get('api/room', function (Request $request){
     return response()
         ->json($room_status);
 });
-
-Route::get('/send_message', [RabbitMqController::class, 'index']);
-Route::get('/emit_topic', [RabbitMqController::class, 'emit_topic']);

@@ -57,16 +57,6 @@ class  MQTTClient
         self::$mqtt->close();
     }
 
-    public function start_rabbit(){
-        $topics = [];
-        $topics["amq/topic"] = array('qos' => 0, 'function' => 'procMsg');
-            self::$mqtt->subscribe($topics, 0);
-        while(self::$mqtt->proc()) {
-
-        }
-        self::$mqtt->close();
-    }
-
     public function start(){
         $topics = [];
         $devices = Device::all();
