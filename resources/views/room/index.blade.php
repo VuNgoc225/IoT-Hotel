@@ -7,6 +7,7 @@
             <select name="equipment_info_id" id="equipment_info_id" class="form-control">
                 <option value="1">1.1</option>
                 <option value="2">1.2</option>
+                <option value="3">1.3</option>
             </select>
         </div>
         <button id="btn-filter" class="btn btn-primary mb-2" onclick= saveFilterToLocalStorage()>
