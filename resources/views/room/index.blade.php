@@ -90,18 +90,18 @@
                                 topics.forEach(topic => {
                                     if(topic.type === 'boolean'){
                                         device_status = topic.status;
-                                        let device_bright_light_class = 'device-bright_light-' + 9;
+                                        let device_form_control_class = 'device-form-control-' + id;
                                         $('#' + device_status_id).html(device_status);
                                         $('#' + device_toggle_id).data('status', device_status);
                                         $('#' + device_toggle_id).attr('data-status', device_status);
                                         if(device_status === '1'){
                                             $('#' + device_toggle_id).removeClass('btn-danger');
                                             $('#' + device_toggle_id).addClass('btn-success');
-                                            $('.'+ device_bright_light_class).attr('disabled', false);
+                                            $('.'+ device_form_control_class).attr('disabled', false);
                                         }else{
                                             $('#' + device_toggle_id).addClass('btn-danger');
                                             $('#' + device_toggle_id).removeClass('btn-success');
-                                            $('.'+ device_bright_light_class).attr('disabled', true);
+                                            $('.'+ device_form_control_class).attr('disabled', true);
                                         }
                                     }else if(topic.type === 'integer_100'){
                                         integer_100_status = topic.status;
@@ -111,14 +111,53 @@
                                     
                                 })
                             }else if(device_type === 'rgb_light'){
-                                
+                                device_status = topics.find(topic => topic.type == 'boolean' && topic.status === "1");
+                                device_status = device_status ? '1' : '0';
+                                active_class = 'btn-danger';
+                                let isDisabled = 'disabled';
+                                if(device_status === '1'){
+                                    $('#' + device_toggle_id).removeClass('btn-danger');
+                                    $('#' + device_toggle_id).addClass('btn-success');
+                                }else{
+                                    $('#' + device_toggle_id).addClass('btn-danger');
+                                    $('#' + device_toggle_id).removeClass('btn-success');
+                                }
+
+                                topics.forEach(topic => {
+                                    let topic_value = topic.status;
+                                    let device_integer_rgb_span_id = 'undefined';
+                                    if(topic.type === 'boolean'){
+                                        device_status = topic.status;
+                                        let device_form_control_class = 'device-form-control-' + 9;
+                                        $('#' + device_status_id).html(device_status);
+                                        $('#' + device_toggle_id).data('status', device_status);
+                                        $('#' + device_toggle_id).attr('data-status', device_status);
+                                        if(device_status === '1'){
+                                            $('#' + device_toggle_id).removeClass('btn-danger');
+                                            $('#' + device_toggle_id).addClass('btn-success');
+                                            $('.'+ device_form_control_class).attr('disabled', false);
+                                        }else{
+                                            $('#' + device_toggle_id).addClass('btn-danger');
+                                            $('#' + device_toggle_id).removeClass('btn-success');
+                                            $('.'+ device_form_control_class).attr('disabled', true);
+                                        }
+                                    }else if(topic.type === 'integer_red'){
+                                        device_integer_rgb_span_id = 'device-integer_red-span-' + id;
+                                    }else if(topic.type === 'integer_green'){
+                                        device_integer_rgb_span_id = 'device-integer_green-span-' + id;
+                                    }else if(topic.type === 'integer_blue'){
+                                        device_integer_rgb_span_id = 'device-integer_blue-span-' + id;
+                                        
+                                    }
+                                    $('#' + device_integer_rgb_span_id).html(topic_value);
+                                })
                             }
 
                             
                         });
                     }
                 });
-            }, 2000);
+            }, 200);
 
             $(document).on('click', '.btn-toggle', function (){
                 let topic = $(this).data('topic');
@@ -242,7 +281,7 @@
                                     active_class = device_status === '1' ? 'btn-success' : 'btn-danger';
                                     actions_html += '<button class="btn mr-1 btn-toggle '+ active_class +' " id="' + device_toggle_id + '"data-id='+ id + ' data-topic='+ topic.cmd_topic +" data-status="+ device_status + '>Toggle</button>';
                                 }else if(topic.type === 'integer_100'){
-                                    let device_bright_light_class = 'device-bright_light-' + device.id;
+                                    let device_form_control_class = 'device-form-control-' + device.id;
                                     integer_100_status = topic.status;
                                     active_class = 'btn-success';
                                     let isDisabled = 'disabled';
@@ -253,8 +292,8 @@
                                     
                                     actions_html += '<div class="form-group">'+
                                             '<lable class=" mr-1">Bright: <span id="device-integer_100-span-'+ id +'" class="font-weight-bold">'+ integer_100_status +'</span></lable>'+
-                                            '<input value="'+ integer_100_status +'" class="form-control '+ device_bright_light_class +'" id="device-integer_100-input-'+ id +'"'+ isDisabled +' type="number" min="0" max="100" />' +
-                                            '<button class="btn btn-primary  ml-1 btn-integer_100  '+ device_bright_light_class +'" id="' + device_id + '"data-id='+ id + '  data-topic='+ topic.cmd_topic +" data-status="+ device_status  +' ' + isDisabled +'>Set</button>';
+                                            '<input value="'+ integer_100_status +'" class="form-control '+ device_form_control_class +'" id="device-integer_100-input-'+ id +'"'+ isDisabled +' type="number" min="0" max="100" />' +
+                                            '<button class="btn btn-primary  ml-1 btn-integer_100  '+ device_form_control_class +'" id="' + device_id + '"data-id='+ id + '  data-topic='+ topic.cmd_topic +" data-status="+ device_status  +' ' + isDisabled +'>Set</button>';
                                         '</div>'
                                 }
                                 
@@ -283,23 +322,23 @@
                                     active_class = device_status === '1' ? 'btn-success' : 'btn-danger';
                                     actions_html += '<br>'+
                                         '<div class="form-group">'+
-                                            '<label class="mr-1  ml-1">Red</label>' +
+                                            '<label class="mr-1  ml-1">Red: <span id="device-integer_red-span-'+ id +'" class="font-weight-bold">'+ integer_red +'</span></label>' +
                                             '<input value="'+ integer_red +'"data-topic='+ topic.cmd_topic +' class="form-control" id="device-integer_red-'+ id +'"'+ isDisabled +' type="number" min="0" max="255" />' 
                                         + '</div>'
                                 }else if(topic.type === 'integer_green'){
-                                    integer_blue = topic.status;
+                                    integer_green = topic.status;
                                     active_class = device_status === '1' ? 'btn-success' : 'btn-danger';
                                     actions_html += 
                                         '<div class="form-group">'+
-                                            '<label class="mr-1 ml-1">Green</label>' +
-                                            '<input value="'+ integer_red +'"data-topic='+ topic.cmd_topic +'  class="form-control" id="device-integer_green-'+ id +'"'+ isDisabled +' type="number" min="0" max="255"/>'
+                                            '<label class="mr-1 ml-1">Green: <span id="device-integer_blue-span-'+ id +'" class="font-weight-bold">'+ integer_green +'</span></label>' +
+                                            '<input value="'+ integer_green +'"data-topic='+ topic.cmd_topic +'  class="form-control" id="device-integer_green-'+ id +'"'+ isDisabled +' type="number" min="0" max="255"/>'
                                         + '</div>'
                                 }else if(topic.type === 'integer_blue'){
                                     integer_blue = topic.status;
                                     active_class = device_status === '1' ? 'btn-success' : 'btn-danger';
                                     actions_html += 
                                         '<div class="form-group">'+
-                                            '<label class="mr-1  ml-1">Blue</label>' +
+                                            '<label class="mr-1  ml-1">Blue: <span id="device-integer_blue-span-'+ id +'" class="font-weight-bold">'+ integer_blue +'</span></label>' +
                                             '<input value="'+ integer_blue +'"data-topic='+ topic.cmd_topic +' class="form-control" id="device-integer_blue-'+ id +'"'+ isDisabled +' type="number" min="0" max="255"/>'
                                         + '</div>'
                                 }
