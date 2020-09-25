@@ -162,13 +162,28 @@
             $(document).on('click', '.btn-toggle', function (){
                 let topic = $(this).data('topic');
                 let status = $(this).data('status');
-                console.log("topic", topic, "status", status);
                 $.ajax({
                     url: "/api/devices/toggle_light",
                     method: 'post',
                     data: {
                         topic,
                         status,
+                    }
+                }).done(function(data) {
+                    console.log("toggle data", data);
+                });
+            })
+            $(document).on('click', '.btn-toggle-rgb', function (){
+                let topics = $(this).data('topics');
+                let status = $(this).data('status');
+
+                $.ajax({
+                    url: "/api/devices/toggle_light",
+                    method: 'post',
+                    data: {
+                        topics,
+                        status,
+                        topic_type: 'toggle_rgb'
                     }
                 }).done(function(data) {
                     console.log("toggle data", data);
@@ -301,6 +316,8 @@
                             actions_html += '</div>';
                         }else if(device_type === 'rgb_light'){
                             actions_html += '<div class="form-inline">';
+                            device_rgb_onoff_topics = topics.filter(topic => topic.type === 'boolean').map(topic => topic.cmd_topic);
+                            console.log("device_rgb_onoff_topics", device_rgb_onoff_topics);
                             device_status = topics.find(topic => topic.type == 'boolean' && topic.status === "1");
                             device_status = device_status ? '1' : '0';
                             active_class = 'btn-danger';
@@ -310,7 +327,10 @@
                                 isDisabled = '';
                             }
 
-                            actions_html += '<button class="btn btn-toggle mr-1 btn-danger '+ active_class +' " id="' + device_toggle_id + '"data-id='+ id + ' data-topic='+ "topic.cmd_topic" +" data-status="+ device_status + '>Toggle</button>';
+                            actions_html += '<button class="btn btn-toggle-rgb mr-1 btn-danger '+ 
+                                                active_class +' " id="' + device_toggle_id + 
+                                                '"data-id='+ id + ' data-topic='+ "topic.cmd_topic" +
+                                                " data-status="+ device_status + ' data-topics="'+ device_rgb_onoff_topics + '" >Toggle</button>';
                             device_status = 0;
                             topics.forEach(topic => {
                                 if(topic.type === 'boolean'){
@@ -323,7 +343,7 @@
                                     actions_html += '<br>'+
                                         '<div class="form-group">'+
                                             '<label class="mr-1  ml-1">Red: <span id="device-integer_red-span-'+ id +'" class="font-weight-bold">'+ integer_red +'</span></label>' +
-                                            '<input value="'+ integer_red +'"data-topic='+ topic.cmd_topic +' class="form-control" id="device-integer_red-'+ id +'"'+ isDisabled +' type="number" min="0" max="255" />' 
+                                            '<input value="'+ integer_red +'"data-topic='+ topic.cmd_topic +'  class="form-control" id="device-integer_red-'+ id +'"'+ isDisabled +' type="number" min="0" max="255"/>'
                                         + '</div>'
                                 }else if(topic.type === 'integer_green'){
                                     integer_green = topic.status;

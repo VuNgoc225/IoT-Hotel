@@ -58,12 +58,21 @@ class DeviceController extends Controller
             return ["topic" => $topic,"topic_type" =>  "integer_100", "new_status" => $current_status, "rs" => $rs];
         }else if($topic_type == "rgb"){
             $cmd_topics = $request->input('topics');
-            
-            // $mqtt_helper->perform($cmd_topics[0]['topic'], $cmd_topics[0]['value']);
             foreach($cmd_topics as $cmd_topic){
                 $mqtt_helper->perform($cmd_topic['topic'], $cmd_topic['value']);
             }
-            return $cmd_topics;
+            return ["topic" => $topic,"topic_type" =>  "rgb"];
+        }else if($topic_type == 'toggle_rgb'){
+            $cmd_topics_str = $request->input('topics');
+            $topics = explode(',', $cmd_topics_str);
+            if($current_status == "1"){
+                $message = "0";
+            }
+        
+            foreach($topics as $topic){
+                $mqtt_helper->perform($topic, $message);
+            }
+            return ["topics" => $topics,"topic_type" =>  "toggle_rgb", "new_status" => $message];
         }else{
             if($current_status == "1"){
                 $message = "0";
