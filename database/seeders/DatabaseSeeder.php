@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use App\Models\Device;
+use App\Models\DeviceTopic;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 
@@ -17,38 +18,70 @@ class DatabaseSeeder extends Seeder
     {
         DB::transaction(function () {
             $devices = [
-                ["equipment_info_id" => "1" , "name" => "Light 01" , "topic" => '/knx/light/light01/stt' , "cmd_topic" => "/knx/light/light01/cmd", "tag_name" =>  "KNX.Light 01"],
-                ["equipment_info_id" => "1" , "name" => "Light 02" , "topic" => '/knx/light/light02/stt' , "cmd_topic" => "/knx/light/light02/cmd", "tag_name" =>  "KNX.Light 02"],
-                ["equipment_info_id" => "1" , "name" => "Light 03" , "topic" => '/knx/light/light03/stt' , "cmd_topic" => "/knx/light/light03/cmd", "tag_name" =>  "KNX.Light 03"],
-                ["equipment_info_id" => "1" , "name" => "Light 04" , "topic" => '/knx/light/light04/stt' , "cmd_topic" => "/knx/light/light04/cmd", "tag_name" =>  "KNX.Light 04"],
-                ["equipment_info_id" => "1" , "name" => "Light 05" , "topic" => '/knx/light/light05/stt' , "cmd_topic" => "/knx/light/light05/cmd", "tag_name" =>  "KNX.Light 05"],
+                ["id" => 1, "equipment_info_id" => "1", "name" => "Light 01", "tag_name" =>  "KNX.Light 01", "type" => "light"],
+                ["id" => 2, "equipment_info_id" => "1", "name" => "Light 02", "tag_name" =>  "KNX.Light 02", "type" => "light"],
+                ["id" => 3, "equipment_info_id" => "1", "name" => "Light 03", "tag_name" =>  "KNX.Light 03", "type" => "light"],
+                ["id" => 4, "equipment_info_id" => "1", "name" => "Light 04", "tag_name" =>  "KNX.Light 04", "type" => "light"],
+                ["id" => 5, "equipment_info_id" => "1", "name" => "Light 05", "tag_name" =>  "KNX.Light 05", "type" => "light"],
 
-                ["equipment_info_id" => "2" , "name" => "MQTT Light 01" , "topic" => 'eec/light/light01/onoff/stt' , "cmd_topic" => "eec/light/light01/onoff/cmd", "tag_name" =>  "null 01"],
-                ["equipment_info_id" => "2" , "name" => "MQTT Light 02" , "topic" => 'eec/light/light02/onoff/stt' , "cmd_topic" => "eec/light/light02/onoff/cmd", "tag_name" =>  "null 02"],
-                ["equipment_info_id" => "2" , "name" => "MQTT Light 03" , "topic" => 'eec/light/light03/onoff/stt' , "cmd_topic" => "eec/light/light03/onoff/cmd", "tag_name" =>  "null 03"],
-                ["equipment_info_id" => "2" , "name" => "MQTT Light 04 On/Off" , "topic" => 'eec/light/light04/onoff/stt' , "cmd_topic" => "eec/light/light04/onoff/cmd", "tag_name" =>  "null 04"],
-                ["equipment_info_id" => "2" , "name" => "MQTT Light 04 Dimmer " , "topic" => 'eec/light/light04/value/stt' , "cmd_topic" => "eec/light/light04/value/cmd", "tag_name" =>  "null 05"],
+                ["id" => 6, "equipment_info_id" => "2", "name" => "MQTT Light 01", "tag_name" =>  "null 01", "type" => "light"],
+                ["id" => 7, "equipment_info_id" => "2", "name" => "MQTT Light 02", "tag_name" =>  "null 02", "type" => "light"],
+                ["id" => 8, "equipment_info_id" => "2", "name" => "MQTT Light 03", "tag_name" =>  "null 03", "type" => "light"],
+                ["id" => 9, "equipment_info_id" => "2", "name" => "MQTT Light 04 - Bright Light", "tag_name" =>  "null 05", "type" => "bright_light"],
 
-                ["equipment_info_id" => "3" , "name" => "MQTT Light 01 Onoff" , "topic" => 'vali/lights/light01/onoff/stt' , "cmd_topic" => "vali/lights/light01/onoff/cmd", "tag_name" =>  "null 07"],
-                ["equipment_info_id" => "3" , "name" => "MQTT Light 02 Onoff" , "topic" => 'vali/lights/light02/onoff/stt' , "cmd_topic" => "vali/lights/light02/onoff/cmd", "tag_name" =>  "null 08"],
-                ["equipment_info_id" => "3" , "name" => "MQTT Light 03 Onoff" , "topic" => 'vali/lights/light03/onoff/stt' , "cmd_topic" => "vali/lights/light03/onoff/cmd", "tag_name" =>  "null 09"],
-                ["equipment_info_id" => "3" , "name" => "MQTT Light 04 Onoff" , "topic" => 'vali/lights/light04/onoff/stt' , "cmd_topic" => "vali/lights/light04/onoff/cmd", "tag_name" =>  "null 10"],
-                ["equipment_info_id" => "3" , "name" => "MQTT Light 04 value" , "topic" => 'vali/lights/light04/value/stt' , "cmd_topic" => "vali/lights/light04/value/cmd", "tag_name" =>  "null 11"],
-                ["equipment_info_id" => "3" , "name" => "MQTT RGB Red Onoff" , "topic" => 'vali/rgb/red/onoff/stt' , "cmd_topic" => "vali/rgb/red/onoff/cmd", "tag_name" =>  "null 12"],
-                ["equipment_info_id" => "3" , "name" => "MQTT RGB Red value" , "topic" => 'vali/rgb/red/value/stt' , "cmd_topic" => "vali/rgb/red/value/cmd", "tag_name" =>  "null 13"],
-                ["equipment_info_id" => "3" , "name" => "MQTT RGB Green Onoff" , "topic" => 'vali/rgb/green/onoff/stt' , "cmd_topic" => "vali/rgb/green/onoff/cmd", "tag_name" =>  "null 14"],
-                ["equipment_info_id" => "3" , "name" => "MQTT RGB Green value" , "topic" => 'vali/rgb/green/value/stt' , "cmd_topic" => "vali/rgb/green/value/cmd", "tag_name" =>  "null 15"],
-                ["equipment_info_id" => "3" , "name" => "MQTT RGB Blue Onoff" , "topic" => 'vali/rgb/blue/onoff/stt' , "cmd_topic" => "vali/rgb/blue/onoff/cmd", "tag_name" =>  "null 16"],
-                ["equipment_info_id" => "3" , "name" => "MQTT RGB Blue value" , "topic" => 'vali/rgb/blue/value/stt' , "cmd_topic" => "vali/rgb/blue/value/cmd", "tag_name" =>  "null 17"],
+                ["id" => 10, "equipment_info_id" => "3", "name" => "Vali-MQTT Light 01 Onoff", "tag_name" =>  "null 07", "type" => "light"],
+                ["id" => 11, "equipment_info_id" => "3", "name" => "Vali-MQTT Light 02 Onoff", "tag_name" =>  "null 08", "type" => "light"],
+                ["id" => 12, "equipment_info_id" => "3", "name" => "Vali-MQTT Light 03 Onoff", "tag_name" =>  "null 09", "type" => "light"],
+                ["id" => 13, "equipment_info_id" => "3", "name" => "Vali-MQTT Light 04 - Bright Light", "tag_name" =>  "null 10", "type" => "bright_light"],
+                ["id" => 14, "equipment_info_id" => "3", "name" => "Vali-MQTT Light 05 - RGB Light", "tag_name" =>  "null 11", "type" => "rgb_light"],
+
             ];
             foreach ($devices as $device) {
                 $newDevice = new Device();
                 $newDevice->equipment_info_id = $device['equipment_info_id'];
                 $newDevice->name = $device['name'];
-                $newDevice->topic = $device['topic'];
-                $newDevice->cmd_topic = $device['cmd_topic'];
                 $newDevice->tag_name = $device['tag_name'];
+                $newDevice->type = $device['type'];
                 $newDevice->save();
+            }
+        });
+
+        DB::transaction(function () {
+            $device_topics = [
+                ["device_id" => 1, "stt_topic" => "/knx/light/light01/stt", "cmd_topic" =>  "/knx/light/light01/cmd", "type" => "boolean"],
+                ["device_id" => 2, "stt_topic" => "/knx/light/light02/stt", "cmd_topic" =>  "/knx/light/light02/cmd", "type" => "boolean"],
+                ["device_id" => 3, "stt_topic" => "/knx/light/light03/stt", "cmd_topic" =>  "/knx/light/light03/cmd", "type" => "boolean"],
+                ["device_id" => 4, "stt_topic" => "/knx/light/light04/stt", "cmd_topic" =>  "/knx/light/light04/cmd", "type" => "boolean"],
+                ["device_id" => 5, "stt_topic" => "/knx/light/light05/stt", "cmd_topic" =>  "/knx/light/light05/cmd", "type" => "boolean"],
+
+                ["device_id" => 6, "stt_topic" => "eec/light/light01/onoff/stt", "cmd_topic" =>  "eec/light/light01/onoff/cmd", "type" => "boolean"],
+                ["device_id" => 7, "stt_topic" => "eec/light/light02/onoff/stt", "cmd_topic" =>  "eec/light/light02/onoff/cmd", "type" => "boolean"],
+                ["device_id" => 8, "stt_topic" => "eec/light/light03/onoff/stt", "cmd_topic" =>  "eec/light/light03/onoff/cmd", "type" => "boolean"],
+                ["device_id" => 9, "stt_topic" => "eec/light/light04/onoff/stt", "cmd_topic" =>  "eec/light/light04/onoff/cmd", "type" => "boolean"],
+                ["device_id" => 9, "stt_topic" => "eec/light/light04/value/stt", "cmd_topic" =>  "eec/light/light04/value/cmd", "type" => "integer_100"],
+                
+                ["device_id" => 10, "stt_topic" => "vali/lights/light01/onoff/stt", "cmd_topic" =>  "vali/lights/light01/onoff/cmd", "type" => "boolean"],
+                ["device_id" => 11, "stt_topic" => "vali/lights/light02/onoff/stt", "cmd_topic" =>  "vali/lights/light02/onoff/cmd", "type" => "boolean"],
+                ["device_id" => 12, "stt_topic" => "vali/lights/light03/onoff/stt", "cmd_topic" =>  "vali/lights/light03/onoff/cmd", "type" => "boolean"],
+                ["device_id" => 13, "stt_topic" => "vali/lights/light04/onoff/stt", "cmd_topic" =>  "vali/lights/light04/onoff/cmd", "type" => "boolean"],
+                ["device_id" => 13, "stt_topic" => "vali/lights/light04/value/stt", "cmd_topic" =>  "vali/lights/light04/value/cmd", "type" => "integer_100"],
+                
+                ["device_id" => 14, "stt_topic" => "vali/rgb/red/onoff/stt", "cmd_topic" =>  "vali/rgb/red/onoff/cmd", "type" => "boolean"],
+                ["device_id" => 14, "stt_topic" => "vali/rgb/red/value/stt", "cmd_topic" =>  "vali/rgb/red/value/stt", "type" => "integer_red"],
+                ["device_id" => 14, "stt_topic" => "vali/rgb/green/onoff/stt", "cmd_topic" =>  "vali/rgb/green/onoff/cmd", "type" => "boolean"],
+                ["device_id" => 14, "stt_topic" => "vali/rgb/green/value/stt", "cmd_topic" =>  "vali/rgb/green/value/stt", "type" => "integer_green"],
+                ["device_id" => 14, "stt_topic" => "vali/rgb/blue/onoff/stt", "cmd_topic" =>  "vali/rgb/blue/onoff/cmd", "type" => "boolean"],
+                ["device_id" => 14, "stt_topic" => "vali/rgb/blue/value/stt", "cmd_topic" =>  "vali/rgb/blue/value/stt", "type" => "integer_blue"],
+
+
+            ];
+            foreach ($device_topics as $device_topic) {
+                $new_device_topic = new DeviceTopic();
+                $new_device_topic->device_id = $device_topic['device_id'];
+                $new_device_topic->stt_topic = $device_topic['stt_topic'];
+                $new_device_topic->cmd_topic = $device_topic['cmd_topic'];
+                $new_device_topic->type = $device_topic['type'];
+                $new_device_topic->save();
             }
         });
     }
