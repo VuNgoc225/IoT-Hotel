@@ -51,11 +51,14 @@ class DeviceController extends Controller
         $topic_type = $request->input('topic_type');
 
         $message = "1";
+        $mqtt_helper = new MQTTClient();
+
         if($topic_type == "integer_100"){
-            $message = $current_status;
+            $rs = $mqtt_helper->perform($topic, $current_status);
+            return ["topic" => $topic,"topic_type" =>  "integer_100", "new_status" => $current_status, "rs" => $rs];
         }else if($topic_type == "rgb"){
             $cmd_topics = $request->input('topics');
-            $mqtt_helper = new MQTTClient();
+            
             // $mqtt_helper->perform($cmd_topics[0]['topic'], $cmd_topics[0]['value']);
             foreach($cmd_topics as $cmd_topic){
                 $mqtt_helper->perform($cmd_topic['topic'], $cmd_topic['value']);
@@ -68,7 +71,6 @@ class DeviceController extends Controller
         }
 
         
-        $mqtt_helper = new MQTTClient();
         $rs = $mqtt_helper->perform($topic, $message);
         return ["topic" => $topic, "pre_status" => $current_status,"new_status" => $message, "rs" => $rs];
     }
