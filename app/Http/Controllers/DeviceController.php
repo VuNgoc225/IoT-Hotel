@@ -66,6 +66,7 @@ class DeviceController extends Controller
                 $message = "0";
             }
         }
+
         
         $mqtt_helper = new MQTTClient();
         $rs = $mqtt_helper->perform($topic, $message);
