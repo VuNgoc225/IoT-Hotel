@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 
 
 use App\Models\Device;
+use App\Models\DeviceTopic;
 use App\Services\MQTTClient;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -20,18 +21,26 @@ class DeviceController extends Controller
             ->select('equipment_infos.id' , 'equipment_infos.operator_code', 'equipment_infos.branch_code', 'equipment_infos.facility_code', 'equipment_infos.equipment_code')
             ->get();
         $devices = Device::where('equipment_info_id', $equipment_info_id)->get();
-        $deviceArray = Array();
-        foreach ($devices as $device){
-            $statusElement = Array();
-            $statusElement['id'] = $device->id;
-            $statusElement['name'] = $device->name;
-            $statusElement['status'] = Redis::get($device->topic);
-            $statusElement['cmd_topic'] = $device->cmd_topic;
-            $deviceArray[] = $statusElement;
+        $device_ids = $devices->pluck('id')->toArray();
+        $device_topics = DeviceTopic::select('stt_topic', 'cmd_topic', 'type','device_id')->whereIn('device_id', $device_ids)->get();
+        
+        foreach($device_topics as &$device_topic){
+            $device_topic['status'] = Redis::get($device_topic->stt_topic);
         }
+
+        for($i = 0; $i < count($devices); $i++){
+            $tmp_arr = [];
+            for($j = 0; $j < count($device_topics); $j++){
+                if($devices[$i]['id']  ==  $device_topics[$j]['device_id']){
+                    $tmp_arr[] = $device_topics[$j];
+                }
+            }
+            $devices[$i]->topics = $tmp_arr;
+        }
+        
         $RoomAndDevices = [];
         $RoomAndDevices['roomInfo'] = $roomInfo;
-        $RoomAndDevices['devices'] = $deviceArray;
+        $RoomAndDevices['devices'] = $devices;
 
         return $RoomAndDevices;
     }
@@ -39,11 +48,25 @@ class DeviceController extends Controller
     public function toggle_light(Request $request){
         $topic = $request->input('topic');
         $current_status = $request->input('status');
-        $message = "1";
-        if($current_status == "1"){
-            $message = "0";
-        }
+        $topic_type = $request->input('topic_type');
 
+        $message = "1";
+        if($topic_type == "integer_100"){
+            $message = $current_status;
+        }else if($topic_type == "rgb"){
+            $cmd_topics = $request->input('topics');
+            $mqtt_helper = new MQTTClient();
+            // $mqtt_helper->perform($cmd_topics[0]['topic'], $cmd_topics[0]['value']);
+            foreach($cmd_topics as $cmd_topic){
+                $mqtt_helper->perform($cmd_topic['topic'], $cmd_topic['value']);
+            }
+            return $cmd_topics;
+        }else{
+            if($current_status == "1"){
+                $message = "0";
+            }
+        }
+        
         $mqtt_helper = new MQTTClient();
         $rs = $mqtt_helper->perform($topic, $message);
         return ["topic" => $topic, "pre_status" => $current_status,"new_status" => $message, "rs" => $rs];

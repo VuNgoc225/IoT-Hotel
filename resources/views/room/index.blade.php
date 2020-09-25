@@ -79,7 +79,7 @@
                         })
                     }
                 });
-            }, 500);
+            }, 5000000);
 
             $(document).on('click', '.btn-toggle', function (){
                 let topic = $(this).data('topic');
@@ -91,6 +91,59 @@
                     data: {
                         topic,
                         status,
+                    }
+                }).done(function(data) {
+                    console.log("toggle data", data);
+                });
+            })
+            $(document).on('click', '.btn-integer_100', function (){
+                let id = $(this).data('id');
+                let topic = $(this).data('topic');
+                let status = $('#device-integer_100-device-' + id).val();
+
+                $.ajax({
+                    url: "/api/devices/toggle_light",
+                    method: 'post',
+                    data: {
+                        topic,
+                        status,
+                        topic_type: 'integer_100'
+                    }
+                }).done(function(data) {
+                    console.log("toggle data", data);
+                });
+            })
+            $(document).on('click', '.btn-set-rgb', function (){
+                let id = $(this).data('id');
+                let topic = $(this).data('topic');
+                let red = $('#device-integer_red-' + id).val();
+                let red_topic = $('#device-integer_red-' + id).data('topic');
+
+                let green = $('#device-integer_green-' + id).val();
+                let green_topic = $('#device-integer_green-' + id).data('topic');
+
+                let blue = $('#device-integer_blue-' + id).val();
+                let blue_topic = $('#device-integer_blue-' + id).data('topic');
+
+                $.ajax({
+                    url: "/api/devices/toggle_light",
+                    method: 'post',
+                    data: {
+                        "topics": [
+                            {
+                                "topic": red_topic,
+                                "value": red,
+                            },
+                            {
+                                "topic": green,
+                                "value": green_topic
+                            },
+                            {
+                                "topic": blue_topic,
+                                "value": blue
+                            }
+                        ],
+                        topic_type: 'rgb'
                     }
                 }).done(function(data) {
                     console.log("toggle data", data);
@@ -127,16 +180,90 @@
                 }
                 if(devices.length > 0){
                     devices.forEach(device => {
+                        let id = device.id;
                         let device_id = "device-" + device.id;
                         let device_status_id = "device-status-" + device.id;
+                        let device_status = null;
                         let device_toggle_id = "device-toggle-" + device.id;
-                        let active_class = device.status == 1 ? 'btn-success' : 'btn-danger';
+                        let device_type = device.type ? device.type : '';
+                        let active_class = '';
+                        let topics = device.topics ? device.topics : [];    
+                        let actions_html = '';
+                        
+                        if(device_type === 'light'){
+                            let topic = topics[0];
+                            device_status = topic.status;
+                            active_class = device_status === '1' ? 'btn-success' : 'btn-danger';
+                            actions_html += '<button class="btn btn-toggle '+ active_class +' " id="' + device_id + '"data-id='+ id + ' data-topic='+ topic.cmd_topic +" data-status="+ device_status + '>Toggle</button>';
+                        }else if(device_type === 'bright_light'){
+                            topics.forEach(topic => {
+                                if(topic.type === 'boolean'){
+                                    device_status = topic.status;
+                                    active_class = device_status === '1' ? 'btn-success' : 'btn-danger';
+                                    actions_html += '<button class="btn btn-toggle '+ active_class +' " id="' + device_id + '"data-id='+ id + ' data-topic='+ topic.cmd_topic +" data-status="+ device_status + '>Toggle</button>';
+                                }else if(topic.type === 'integer_100'){
+                                    integer_100_status = topic.status;
+                                    active_class = device_status === '1' ? 'btn-success' : 'btn-danger';
+                                    actions_html += '<br>'+
+                                        '<input value="'+ integer_100_status +'" class="form-control" id="device-integer_100-'+ device_id +'" />' +
+                                        '<button class="btn btn-primary btn-integer_100" id="' + device_id + '"data-id='+ id + '  data-topic='+ topic.cmd_topic +" data-status="+ device_status + '>Set</button>';
+                                }
+                                
+                            })
+                            
+                        }else if(device_type === 'rgb_light'){
+                            actions_html += '<button class="btn btn-toggle '+ "active_class" +' " id="' + device_id + '"data-id='+ id + ' data-topic='+ "topic.cmd_topic" +" data-status="+ device_status + '>Toggle</button>';
+                            topics.forEach(topic => {
+                                if(topic.type === 'boolean'){
+                                    // device_status = topic.status;
+                                    // active_class = device_status === '1' ? 'btn-success' : 'btn-danger';
+                                    // actions_html += '<button class="btn btn-toggle '+ active_class +' " id="' + device_id + '"data-id='+ id + ' data-topic='+ topic.cmd_topic +" data-status="+ device_status + '>Toggle</button>';
+                                }else if(topic.type === 'integer_red'){
+                                    integer_red = topic.status;
+                                    active_class = device_status === '1' ? 'btn-success' : 'btn-danger';
+                                    actions_html += '<br>'+
+                                        '<label>Red</label>' +
+                                        '<input value="'+ integer_red +'"data-topic='+ topic.cmd_topic +' class="form-control" id="device-integer_red-'+ id +'" />' 
+                                }else if(topic.type === 'integer_green'){
+                                    integer_blue = topic.status;
+                                    active_class = device_status === '1' ? 'btn-success' : 'btn-danger';
+                                    actions_html += '<label>Green</label>' +
+                                        '<input value="'+ integer_red +'"data-topic='+ topic.cmd_topic +'  class="form-control" id="device-integer_green-'+ id +'" />' 
+                                }else if(topic.type === 'integer_blue'){
+                                    integer_blue = topic.status;
+                                    active_class = device_status === '1' ? 'btn-success' : 'btn-danger';
+                                    actions_html += '<label>BLue</label>' +
+                                        '<input value="'+ integer_blue +'"data-topic='+ topic.cmd_topic +' class="form-control" id="device-integer_blue-'+ id +'" />' 
+                                }
+                            })
+                            actions_html += '<button class="btn btn-primary btn-set-rgb" id="' + device_id + '"data-id='+ id + '  data-topic='+ "topic.cmd_topic" +" data-status="+ "device_status" + '>Set</button>';
+                        }
+
+
+                        // console.log(topics);
+                        // topics.forEach(topic =>  {
+                        //     if(topic.type === 'boolean'){
+                        //         actions_html += '<button class="btn btn-primary">Toggle</button>';
+                        //         device_status = topic.status;
+                        //     }else if(topic.type === 'integer_100'){
+                        //         actions_html += "integer_100"
+                        //     }else if(topic.type === 'integer_red'){
+                        //         actions_html += "integer_red"
+                        //     }else if(topic.type === 'integer_green'){
+                        //         actions_html += "integer_green"
+                        //     }else if(topic.type === 'integer_blue'){
+                        //         actions_html += "integer_blue"
+                        //     }
+                            
+                        // })
+
+                        
 
                         replace_html += '<tr id="'+ device_id +'">\n' +
                             '            <td>'+ device_id + '</td>\n' +
                             '            <td>'+ device.name + '</td>\n' +
-                            '            <td><span id="'+ device_status_id +'">'+ device.status + '</span></td>\n' +
-                            '            <td> <button  class="btn btn-toggle '+ active_class +'"  id="'+ device_toggle_id +'" data-topic='+ device.cmd_topic +" data-status="+ device.status +"> Toggle</button></td>\n" +
+                            '            <td><span id="'+ device_status_id +'">'+ device_status + '</span></td>\n' +
+                            '            <td>'+ actions_html +'</td>\n' +
                             '        </tr>'
                     })
                     $('tbody#table-body').html(replace_html);

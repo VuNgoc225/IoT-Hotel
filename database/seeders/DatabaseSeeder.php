@@ -67,11 +67,11 @@ class DatabaseSeeder extends Seeder
                 ["device_id" => 13, "stt_topic" => "vali/lights/light04/value/stt", "cmd_topic" =>  "vali/lights/light04/value/cmd", "type" => "integer_100"],
                 
                 ["device_id" => 14, "stt_topic" => "vali/rgb/red/onoff/stt", "cmd_topic" =>  "vali/rgb/red/onoff/cmd", "type" => "boolean"],
-                ["device_id" => 14, "stt_topic" => "vali/rgb/red/value/stt", "cmd_topic" =>  "vali/rgb/red/value/stt", "type" => "integer_red"],
+                ["device_id" => 14, "stt_topic" => "vali/rgb/red/value/stt", "cmd_topic" =>  "vali/rgb/red/value/cmd", "type" => "integer_red"],
                 ["device_id" => 14, "stt_topic" => "vali/rgb/green/onoff/stt", "cmd_topic" =>  "vali/rgb/green/onoff/cmd", "type" => "boolean"],
-                ["device_id" => 14, "stt_topic" => "vali/rgb/green/value/stt", "cmd_topic" =>  "vali/rgb/green/value/stt", "type" => "integer_green"],
+                ["device_id" => 14, "stt_topic" => "vali/rgb/green/value/stt", "cmd_topic" =>  "vali/rgb/green/value/cmd", "type" => "integer_green"],
                 ["device_id" => 14, "stt_topic" => "vali/rgb/blue/onoff/stt", "cmd_topic" =>  "vali/rgb/blue/onoff/cmd", "type" => "boolean"],
-                ["device_id" => 14, "stt_topic" => "vali/rgb/blue/value/stt", "cmd_topic" =>  "vali/rgb/blue/value/stt", "type" => "integer_blue"],
+                ["device_id" => 14, "stt_topic" => "vali/rgb/blue/value/stt", "cmd_topic" =>  "vali/rgb/blue/value/cmd", "type" => "integer_blue"],
 
 
             ];

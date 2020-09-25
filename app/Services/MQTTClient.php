@@ -2,7 +2,7 @@
 
 namespace App\Services;
 
-use App\Models\Device;
+use App\Models\DeviceTopic;
 use Illuminate\Support\Facades\Log;
 use Bluerhinos\phpMQTT;
 
@@ -54,14 +54,13 @@ class  MQTTClient
     public static function perform($topic, $message)
     {
         self::$mqtt->publish($topic, $message, 0, true);
-        self::$mqtt->close();
     }
 
     public function start(){
         $topics = [];
-        $devices = Device::all();
-        foreach ($devices as $device){
-            $topics[$device->topic] = array('qos' => 0, 'function' => 'procMsg');
+        $device_topics = DeviceTopic::all();
+        foreach ($device_topics as $device_topic){
+            $topics[$device_topic->stt_topic] = array('qos' => 0, 'function' => 'procMsg');
             self::$mqtt->subscribe($topics, 0);
         }
         while(self::$mqtt->proc()) {
