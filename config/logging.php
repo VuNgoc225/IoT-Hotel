@@ -54,6 +54,20 @@ return [
             'days' => 14,
         ],
 
+        'mqtt' => [
+            'driver' => 'single',
+            'path' => storage_path('logs/mqtt.log'),
+            'level' => 'debug',
+            'days' => 14,
+        ],
+
+        'mqtt-listener' => [
+            'driver' => 'single',
+            'path' => storage_path('logs/mqtt-listener.log'),
+            'level' => 'debug',
+            'days' => 14,
+        ],
+
         'slack' => [
             'driver' => 'slack',
             'url' => env('LOG_SLACK_WEBHOOK_URL'),

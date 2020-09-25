@@ -21,6 +21,7 @@ class DeviceController extends Controller
             ->get();
         $devices = Device::where('equipment_info_id', $equipment_info_id)->get();
         $deviceArray = Array();
+
         foreach ($devices as $device){
             $statusElement = Array();
             $statusElement['id'] = $device->id;
@@ -44,8 +45,9 @@ class DeviceController extends Controller
             $message = "0";
         }
 
-        $mqtt_helper = new MQTTClient();
-        $rs = $mqtt_helper->perform($topic, $message);
+        $mqtt = resolve('SingletonMQTTClient');
+        $rs = $mqtt->public($topic, $message);
+
         return ["topic" => $topic, "pre_status" => $current_status,"new_status" => $message, "rs" => $rs];
     }
 }
