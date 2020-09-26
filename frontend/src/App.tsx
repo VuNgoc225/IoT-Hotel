@@ -1,12 +1,15 @@
 import React from 'react';
+import { Home } from './Pages/Home/Home'
 
 function App() {
   return (
-    <div className="App">
-      <button className="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded ml-4 mt-4">
-  Button
-</button>
-
+    <div className="">
+      <nav className="h-120 py-4 bg-blue-500 flex justify-center">
+        <a href="/">
+          <img className="h-10" src="/logo-mansion.png" />
+        </a>
+      </nav>
+      <Home />
     </div>
   );
 }
