@@ -34,12 +34,11 @@
         </tbody>
     </table>
     <script>
-        $(document).ready(function (){
-            localStorage = window.localStorage;
-            getInfo();
-            setInterval(function (){
-                console.log("loading data...");
-                let equipment_info_id = localStorage.getItem('equipment_info_id');
+        function request(){
+            console.log("loading data...");
+            let equipment_info_id = localStorage.getItem('equipment_info_id');
+            if(!window.running){
+                window.running = true;
                 $.ajax({
                     url: "/api/devices",
                     method: 'get',
@@ -78,8 +77,18 @@
                             }
                         })
                     }
+
+                    window.running = false;
+                    window.interval = setTimeout(request, 1000);
                 });
-            }, 500);
+            }
+        };
+
+        $(document).ready(function (){
+            localStorage = window.localStorage;
+            getInfo();
+            // clearInterval(window.interval);
+            request();
 
             $(document).on('click', '.btn-toggle', function (){
                 let topic = $(this).data('topic');

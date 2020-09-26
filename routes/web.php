@@ -1,10 +1,8 @@
 <?php
 
-use App\Http\Controllers\DeviceController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\IRidiumRestController;
 use App\Http\Controllers\RoomController;
-use Illuminate\Support\Facades\Redis;
 use Illuminate\Http\Request;
 /*
 |--------------------------------------------------------------------------
@@ -18,8 +16,9 @@ use Illuminate\Http\Request;
 */
 
 Route::get('/', function () {
-    return view('welcome');
+    return redirect('/room');
 });
+
 Route::get('iridium_api', [IRidiumRestController::class, 'index']);
 Route::get('iridium_api/room', [IRidiumRestController::class, 'room']);
 Route::get('iridium_api/get_all_lights', [IRidiumRestController::class, 'getAllLights']);

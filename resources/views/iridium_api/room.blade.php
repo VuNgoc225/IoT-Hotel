@@ -39,14 +39,12 @@
         </tbody>
     </table>
     <script>
-        $(document).ready(function (){
-            let ir_session_id = window.localStorage.getItem('ir-session-id');
-            if(ir_session_id != null){
-                getInfo();
-            }
-            setInterval(function (){
-                console.log("loading...")
-                let equipment_info_id = localStorage.getItem('equipment_info_id');
+
+        function request(){
+            console.log("loading...")
+            let equipment_info_id = localStorage.getItem('equipment_info_id');
+            if(!window.running) {
+                window.running = true;
                 $.ajax({
                     url: '/iridium_api/get_all_lights?ir_session_id=' + ir_session_id + '&equipment_info_id='+equipment_info_id,
                     method: 'get',
@@ -76,8 +74,22 @@
                             }
                         });
                     }
+                }).done(res => {
+                    window.running = false;
+                    setTimeout(request, 1000);
                 });
-            }, 1000);
+            }
+        };
+
+
+        $(document).ready(function (){
+            request();
+
+            let ir_session_id = window.localStorage.getItem('ir-session-id');
+            if(ir_session_id != null){
+                getInfo();
+            }
+
             $('#btn-login').click(function (){
                 $.ajax({
                     url: '/iridium_api',
