@@ -1,0 +1,64 @@
+version: '3'
+services:
+  web:
+    container_name: mansions_smart_hotel
+    build: .
+    ports:
+     - "8000:3000"
+     - "8001:3001"
+     - "8002:3002"
+     - "6001:6001"
+     - "9000:9000"
+    environment:
+      LANG: C.UTF-8
+    volumes:
+     - .:/var/www/mansions_smart_hotel
+     - ./www.conf:/usr/local/etc/php-fpm.d/www.conf
+    stdin_open: true
+    tty: true
+    command: php-fpm
+    links:
+     - redis
+     - db
+     - rabbitmq3
+  redis:
+    image: "redis:alpine"
+    ports:
+     - "6379:6379"
+  db:
+    image: "mysql:8.0.18"
+    command: --default-authentication-plugin=mysql_native_password
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: "1"
+      MYSQL_DATABASE: "mansions_smart_hotel"
+    ports:
+      - "3306:3306"
+    volumes:
+      - ./db-backup.sql:/db-backup.sql
+      - ./dockers/mysql:/var/lib/mysql
+  nginx:
+    build: ./dockers/nginx/
+    container_name: nginx
+    restart: unless-stopped
+    tty: true
+    volumes:
+      - ./public:/var/www/mansions_smart_hotel/public
+      - ./dockers/nginx/conf.d/:/etc/nginx/conf.d/
+    ports:
+      - "80:80"
+      - "443:443"
+    links:
+      - web
+      - redis
+      - db
+  rabbitmq3:
+    build:
+      context: ./dockers/rabbitmq
+    volumes:
+      - ./dockers/rabbitmq/rabbitmq:/var/lib/rabbitmq
+    ports:
+      - 15672:15672
+      - 5672:5672
+      - 1883:1883
+      - 15675:15675

@@ -57,9 +57,9 @@ services:
         - ./swagger.yml:/swaggers/swagger.yml
   rabbitmq3:
     build:
-      context: ./docker-rabbitmq
+      context: ./dockers/rabbitmq
     volumes:
-     - ./dockers/rabbitmq:/var/lib/rabbitmq
+      - ./dockers/rabbitmq/rabbitmq:/var/lib/rabbitmq
     ports:
       - 15672:15672
       - 5672:5672

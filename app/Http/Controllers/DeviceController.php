@@ -5,7 +5,6 @@ namespace App\Http\Controllers;
 
 
 use App\Models\Device;
-use App\Services\MQTTClient;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Redis;
