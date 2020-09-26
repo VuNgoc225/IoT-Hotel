@@ -2,12 +2,13 @@
 
 namespace App\Providers;
 
-use Illuminate\Database\Events\TransactionBeginning;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Event;
-use Illuminate\Support\Facades\Log;
-use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Str;
+use App\Services\MQTTClient;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Event;
+use Illuminate\Support\ServiceProvider;
+use Illuminate\Database\Events\TransactionBeginning;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -19,6 +20,12 @@ class AppServiceProvider extends ServiceProvider
     public function register()
     {
         $this->loadHelpers();
+
+        $this->app->singleton('SingletonMQTTClient', function ($app) {
+            return new MQTTClient(
+
+            );
+        });
     }
 
     /**

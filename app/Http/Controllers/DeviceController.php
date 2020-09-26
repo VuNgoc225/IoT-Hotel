@@ -23,7 +23,7 @@ class DeviceController extends Controller
         $devices = Device::where('equipment_info_id', $equipment_info_id)->get();
         $device_ids = $devices->pluck('id')->toArray();
         $device_topics = DeviceTopic::select('stt_topic', 'cmd_topic', 'type','device_id')->whereIn('device_id', $device_ids)->get();
-        
+
         foreach($device_topics as &$device_topic){
             $device_topic['status'] = Redis::get($device_topic->stt_topic);
         }
@@ -37,7 +37,7 @@ class DeviceController extends Controller
             }
             $devices[$i]->topics = $tmp_arr;
         }
-        
+
         $RoomAndDevices = [];
         $RoomAndDevices['roomInfo'] = $roomInfo;
         $RoomAndDevices['devices'] = $devices;
@@ -51,15 +51,15 @@ class DeviceController extends Controller
         $topic_type = $request->input('topic_type');
 
         $message = "1";
-        $mqtt_helper = new MQTTClient();
+        $mqtt = resolve('SingletonMQTTClient');
 
         if($topic_type == "integer_100"){
-            $rs = $mqtt_helper->perform($topic, $current_status);
+            $rs = $mqtt->public($topic, $current_status);
             return ["topic" => $topic,"topic_type" =>  "integer_100", "new_status" => $current_status, "rs" => $rs];
         }else if($topic_type == "rgb"){
             $cmd_topics = $request->input('topics');
             foreach($cmd_topics as $cmd_topic){
-                $mqtt_helper->perform($cmd_topic['topic'], $cmd_topic['value']);
+                $mqtt->public($cmd_topic['topic'], $cmd_topic['value']);
             }
             return ["topic" => $topic,"topic_type" =>  "rgb"];
         }else if($topic_type == 'toggle_rgb'){
@@ -68,9 +68,9 @@ class DeviceController extends Controller
             if($current_status == "1"){
                 $message = "0";
             }
-        
+
             foreach($topics as $topic){
-                $mqtt_helper->perform($topic, $message);
+                $mqtt->public($topic, $message);
             }
             return ["topics" => $topics,"topic_type" =>  "toggle_rgb", "new_status" => $message];
         }else{
@@ -79,8 +79,7 @@ class DeviceController extends Controller
             }
         }
 
-        
-        $rs = $mqtt_helper->perform($topic, $message);
+        $rs = $mqtt->public($topic, $message);
         return ["topic" => $topic, "pre_status" => $current_status,"new_status" => $message, "rs" => $rs];
     }
 }

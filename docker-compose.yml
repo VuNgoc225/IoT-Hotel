@@ -33,6 +33,7 @@ services:
       - "3306:3306"
     volumes:
       - ./dockers/mysql:/var/lib/mysql
+      - ./db-backup.sql:/db-backup.sql
   phpmyadmin:
     image: phpmyadmin/phpmyadmin
     environment:
@@ -55,10 +56,10 @@ services:
     volumes:
         - ./swagger.yml:/swaggers/swagger.yml
   rabbitmq3:
-    build: 
-      context: ./docker-rabbitmq
+    build:
+      context: ./dockers/rabbitmq
     volumes:
-     - ./dockers/rabbitmq:/var/lib/rabbitmq
+      - ./dockers/rabbitmq/rabbitmq:/var/lib/rabbitmq
     ports:
       - 15672:15672
       - 5672:5672
