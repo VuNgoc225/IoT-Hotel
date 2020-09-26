@@ -64,3 +64,11 @@ services:
       - 5672:5672
       - 1883:1883
       - 15675:15675
+  frontend:
+    build: 
+      context: ./frontend
+    volumes:
+      - ./frontend:/usr/src/frontend
+    ports:
+      - "3001:3001"
+    stdin_open: true
