@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 import { useDispatch } from 'react-redux'
 import { toggleLight } from '../pages/Home/homeSlice'
 
@@ -25,7 +25,11 @@ export function FormBright(props: FormBrightProps){
             status: bright,
             topic_type: 'integer_100',
         }))        
-    }    
+    }
+    useEffect(() => {
+        setBright(props.bright ? props.bright : "0")
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [])
     return (
         <div className="flex items-center mx-2">
             <label className="mr-2">Bright: <span className="font-bold"> {props.bright ? props.bright : 'null'}</span></label>

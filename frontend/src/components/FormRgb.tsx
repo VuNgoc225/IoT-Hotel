@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 import { useDispatch } from 'react-redux'
 import { toggleLight } from '../pages/Home/homeSlice'
 
@@ -41,12 +41,14 @@ export function FormRgb(props: FormRgbProps){
             ],
             topic_type: 'rgb',
         })) 
-        console.log(
-            "redBright:", redBright, "red_cmd_topic:", props.red_cmd_topic,
-            "greenBright:", greenBright, "green_cmd_topic:", props.green_cmd_topic,
-            "blueBright:", blueBright, "blue_cmd_topic:", props.blue_cmd_topic
-        );
     }
+
+    useEffect(() => {
+        setRedBright(props.red_status ? props.red_status : '0')
+        setGreenBright(props.green_status ? props.green_status : '0')
+        setBlueBright(props.blue_status ? props.blue_status : '0')
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [])
 
     return(
         <div className="flex">
