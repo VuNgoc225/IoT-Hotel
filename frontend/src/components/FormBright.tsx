@@ -1,4 +1,6 @@
 import React, { useState } from 'react'
+import { useDispatch } from 'react-redux'
+import { toggleLight } from '../pages/Home/homeSlice'
 
 export interface FormBrightProps{
     bright: string | null,
@@ -8,6 +10,7 @@ export interface FormBrightProps{
 
 export function FormBright(props: FormBrightProps){
     const [ bright, setBright ] = useState("0")
+    let dispatch = useDispatch()
     let classesInput = "border-2 py-2 px-2 rounded-md w-20"
     let classesSetBtn = "bg-blue-500 text-white rounded-md px-4 py-2 ml-2"
     if(!props.status){
@@ -17,11 +20,12 @@ export function FormBright(props: FormBrightProps){
 
     const onBrightChange = (e: React.FormEvent<HTMLInputElement>) => setBright(e.currentTarget.value)
     const onSetBright = () => {
-        console.log("bright", bright, "cmd_topic", props.cmd_topic);
-        
-    }
-    console.log("props.status", props.status);
-    
+        dispatch(toggleLight({
+            topic: props.cmd_topic,
+            status: bright,
+            topic_type: 'integer_100',
+        }))        
+    }    
     return (
         <div className="flex items-center mx-2">
             <label className="mr-2">Bright: <span className="font-bold"> {props.bright ? props.bright : 'null'}</span></label>

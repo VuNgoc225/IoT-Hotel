@@ -6,6 +6,8 @@ import { toggleLight } from '../pages/Home/homeSlice'
 type ToggleButtonProps = {
     status: boolean,
     cmd_topic: string | undefined,
+    toggle_rgb?: boolean,
+    cmd_topics?: string
 }
 
 export function ToggleButton(props: ToggleButtonProps){
@@ -20,8 +22,7 @@ export function ToggleButton(props: ToggleButtonProps){
     const onToggleClicked = () => dispatch(toggleLight({
         topic: props.cmd_topic,
         status: props.status ? '1' : '0',
-        topics: "",
-        topic_type: ""
+        topic_type: props.toggle_rgb ? 'toggle_rgb': ''
     }))
 
     return(

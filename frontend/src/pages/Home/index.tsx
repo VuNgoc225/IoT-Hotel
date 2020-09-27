@@ -133,7 +133,7 @@ function getActions(device: Device, device_topic_onoff: DeviceTopicOnOff){
 
         return (
             <React.Fragment>
-                <ToggleButton status={device_topic_onoff.status} cmd_topic={device_topic_onoff.cmd_topic} /> 
+                <ToggleButton status={device_topic_onoff.status} cmd_topic="" cmd_topics={device_topic_onoff.cmd_topic}  toggle_rgb={true} /> 
                 <FormRgb 
                     red_status={device_topic_red?.status}
                     red_cmd_topic={device_topic_red?.cmd_topic}
