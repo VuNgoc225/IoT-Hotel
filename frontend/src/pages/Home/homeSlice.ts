@@ -52,6 +52,22 @@ export const fetchDevices = createAsyncThunk('/home/fetchDevices', async () => {
    return res.data;
 })
 
+export const toggleLight = createAsyncThunk('/home/toggleLight', async (
+   cmd: {
+         topic: string | undefined, 
+         status: string,
+         topics: string | string,
+         topic_type: string | undefined}
+      ) => {
+   const res = await axios.post(`http://localhost:8000/api/devices/toggle_light`,{
+      topic: cmd.topic,
+      status: cmd.status,
+      topics: cmd.topics,
+      topic_type: cmd.topic_type
+   });   
+   return res.data;
+})
+
 export const homeSlice = createSlice({
     name: "home",
     initialState,

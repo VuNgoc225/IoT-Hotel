@@ -42,6 +42,9 @@ export function Home(){
     // componentDidMount
     useEffect(() => {
         dispatch(fetchDevices())
+        setInterval(() => {
+            dispatch(fetchDevices())
+        }, 300)
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [])
 
@@ -50,10 +53,6 @@ export function Home(){
         setRoomId(new_room_id)
         localStorage.setItem(EQUIPMENT_INFO_ID, new_room_id)
         dispatch(fetchDevices())
-    }
-    const onSelectRoom = () => {
-        // localStorage.setItem(EQUIPMENT_INFO_ID, room_id)
-        // dispatch(fetchDevices())
     }
     
     return(
@@ -68,9 +67,6 @@ export function Home(){
                     <option value="2">Room 2</option>
                     <option value="3">Room 3</option>
                 </select>
-                {/* <button 
-                    className="bg-blue-500 hover:bg-blue-600 text-white font-bold px-4 py-2 rounded-md ml-2"
-                    onClick={() => onSelectRoom()}>Select Room</button> */}
             </div>
             <h1 className="my-2 font-bold text-xl">Devices</h1>
             <table className="table-auto w-full">
@@ -126,6 +122,7 @@ function getActions(device: Device, device_topic_onoff: DeviceTopicOnOff){
                 <FormBright 
                     bright={device_topic_bright.status}
                     cmd_topic={device_topic_bright.cmd_topic}
+                    status={device_topic_onoff.status}
                 />
             </React.Fragment>
         )

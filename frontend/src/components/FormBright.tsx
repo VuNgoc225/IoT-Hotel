@@ -2,31 +2,42 @@ import React, { useState } from 'react'
 
 export interface FormBrightProps{
     bright: string | null,
-    cmd_topic: string
+    cmd_topic: string,
+    status: boolean,
 }
 
 export function FormBright(props: FormBrightProps){
     const [ bright, setBright ] = useState("0")
+    let classesInput = "border-2 py-2 px-2 rounded-md w-20"
+    let classesSetBtn = "bg-blue-500 text-white rounded-md px-4 py-2 ml-2"
+    if(!props.status){
+        classesInput += " cursor-not-allowed"
+        classesSetBtn += " cursor-not-allowed"
+    }
 
     const onBrightChange = (e: React.FormEvent<HTMLInputElement>) => setBright(e.currentTarget.value)
     const onSetBright = () => {
         console.log("bright", bright, "cmd_topic", props.cmd_topic);
         
-    } 
+    }
+    console.log("props.status", props.status);
+    
     return (
         <div className="flex items-center mx-2">
             <label className="mr-2">Bright: <span className="font-bold"> {props.bright ? props.bright : 'null'}</span></label>
             <input 
               type="number" 
-               className="border-2 py-2 px-2 rounded-md w-20"
+               className={classesInput}
                min="0"
                max="100"
                value={bright}
                onChange={onBrightChange}
+               disabled={!props.status}
                />
             <button
                 type="button"
-                className="bg-blue-500 text-white rounded-md px-4 py-2 ml-2"
+                className={classesSetBtn}
+                disabled={!props.status}
                 onClick={() => onSetBright()}
             >Set</button>
         </div>
