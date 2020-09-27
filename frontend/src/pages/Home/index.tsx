@@ -1,6 +1,6 @@
-import React from 'react'
-import { useSelector } from 'react-redux'
-import { selectDevices, Device, DeviceTopic } from './homeSlice'
+import React, { useEffect } from 'react'
+import { useSelector, useDispatch } from 'react-redux'
+import { selectDevices, fetchDevices, Device, DeviceTopic } from './homeSlice'
 import { FormBright } from '../../components/FormBright'
 import { FormRgb } from '../../components/FormRgb'
 import { ToggleButton } from '../../components/ToggleButton'
@@ -19,11 +19,12 @@ interface DeviceTopicOnOff{
 }
 
 export function Home(){
-    const devices = useSelector(selectDevices);
+    const devices = useSelector(selectDevices)
+    const dispatch = useDispatch()
     
     const listDeviceRendered = devices.map((device: Device) => {
-        let { device_status, cmd_topic_onoff } = getStatusAndCmdTopic(device);
-        let actions = getActions(device, {status: device_status, cmd_topic: cmd_topic_onoff});
+        let { device_status, cmd_topic_onoff } = getStatusAndCmdTopic(device)
+        let actions = getActions(device, {status: device_status, cmd_topic: cmd_topic_onoff})
         return (
             <tr key={device.id}>
             <td className="border-b-2 px-4 py-2">{device.id}</td>
@@ -37,8 +38,22 @@ export function Home(){
         )
     });
 
+    // componentDidMount
+    useEffect(() => {
+        dispatch(fetchDevices())
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [])
+
     return(
         <div className="container mx-auto">
+            <div className="flex border-b-2 border-gray-400 pb-2 mt-2">
+                <select className="bg-white border-gray-500 border-2  px-4 py-2 rounded-md">
+                    <option value="1">Room 1</option>
+                    <option value="2">Room 2</option>
+                    <option value="3">Room 3</option>
+                </select>
+                <button className="bg-blue-500 hover:bg-blue-600 text-white font-bold px-4 py-2 rounded-md ml-2">Select Room</button>
+            </div>
             <h1 className="my-2 font-bold text-xl">Devices</h1>
             <table className="table-auto w-full">
                 <thead>
@@ -79,7 +94,7 @@ function getActions(device: Device, device_topic_onoff: DeviceTopicOnOff){
     }else if(device.type ===  BRIGHT_LIGHT){
         let device_topic_bright: DeviceTopic | undefined;
         device_topic_bright = device.topics.find(dt => dt.type === INTEGER_100)
-        
+
         if(!device_topic_bright){
             return (
                 <React.Fragment>

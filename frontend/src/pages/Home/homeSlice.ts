@@ -1,5 +1,7 @@
-import { createSlice } from '@reduxjs/toolkit'
+import { createSlice, createAsyncThunk } from '@reduxjs/toolkit'
 import { RootState } from '../../app/store';
+import axios from 'axios'
+
 
 export interface Device{
    id: number,
@@ -17,10 +19,15 @@ export interface DeviceTopic{
    cmd_topic: string,
    type: string,
    status: string | null,
-
+   device_id: number,
 }
-
-const initialState = {
+interface HomeSliceStat{
+   roomInfo: Array<object>,
+   devices: Array<Device>,
+   status: string,
+   error: null
+}
+const initialState: HomeSliceStat = {
     "roomInfo":[
        {
           "id":3,
@@ -163,14 +170,25 @@ const initialState = {
              }
           ]
        }
-    ]
+    ],
+    status: 'idle',
+    error: null,
  }
+
+export const fetchDevices = createAsyncThunk('/home/fetchDevices', async () => {
+   const res = await axios.get("https://jsonplaceholder.typicode.com/todos");   
+   return res.data;
+})
 
 export const homeSlice = createSlice({
     name: "home",
     initialState,
     reducers: {
 
+    },
+    extraReducers: builder => {       
+         builder.addCase(fetchDevices.fulfilled, (state, action) => {console.log(state);
+      })
     }
 });
 
