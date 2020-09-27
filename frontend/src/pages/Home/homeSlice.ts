@@ -27,6 +27,8 @@ interface HomeSliceStat{
    status: string,
    error: null
 }
+export const EQUIPMENT_INFO_ID = 'equipment_info_id'
+
 const initialState: HomeSliceStat = {
     "roomInfo":[
        {
@@ -38,145 +40,15 @@ const initialState: HomeSliceStat = {
        }
     ],
     "devices":[
-       {
-          "id":10,
-          "name":"Vali-MQTT Light 01 Onoff",
-          "equipment_info_id":3,
-          "tag_name":"null 07",
-          "type":"light",
-          "created_at":"2020-09-25T12:06:04.000000Z",
-          "updated_at":"2020-09-25T12:06:04.000000Z",
-          "topics":[
-             {
-                "stt_topic":"vali/lights/light01/onoff/stt",
-                "cmd_topic":"vali/lights/light01/onoff/cmd",
-                "type":"boolean",
-                "device_id":10,
-                "status": "1"
-             }
-          ]
-       },
-       {
-          "id":11,
-          "name":"Vali-MQTT Light 02 Onoff",
-          "equipment_info_id":3,
-          "tag_name":"null 08",
-          "type":"light",
-          "created_at":"2020-09-25T12:06:04.000000Z",
-          "updated_at":"2020-09-25T12:06:04.000000Z",
-          "topics":[
-             {
-                "stt_topic":"vali/lights/light02/onoff/stt",
-                "cmd_topic":"vali/lights/light02/onoff/cmd",
-                "type":"boolean",
-                "device_id":11,
-                "status":null
-             }
-          ]
-       },
-       {
-          "id":12,
-          "name":"Vali-MQTT Light 03 Onoff",
-          "equipment_info_id":3,
-          "tag_name":"null 09",
-          "type":"light",
-          "created_at":"2020-09-25T12:06:04.000000Z",
-          "updated_at":"2020-09-25T12:06:04.000000Z",
-          "topics":[
-             {
-                "stt_topic":"vali/lights/light03/onoff/stt",
-                "cmd_topic":"vali/lights/light03/onoff/cmd",
-                "type":"boolean",
-                "device_id":12,
-                "status":null
-             }
-          ]
-       },
-       {
-          "id":13,
-          "name":"Vali-MQTT Light 04 - Bright Light",
-          "equipment_info_id":3,
-          "tag_name":"null 10",
-          "type":"bright_light",
-          "created_at":"2020-09-25T12:06:04.000000Z",
-          "updated_at":"2020-09-25T12:06:04.000000Z",
-          "topics":[
-             {
-                "stt_topic":"vali/lights/light04/onoff/stt",
-                "cmd_topic":"vali/lights/light04/onoff/cmd",
-                "type":"boolean",
-                "device_id":13,
-                "status":null
-             },
-             {
-                "stt_topic":"vali/lights/light04/value/stt",
-                "cmd_topic":"vali/lights/light04/value/cmd",
-                "type":"integer_100",
-                "device_id":13,
-                "status":null
-             }
-          ]
-       },
-       {
-          "id":14,
-          "name":"Vali-MQTT Light 05 - RGB Light",
-          "equipment_info_id":3,
-          "tag_name":"null 11",
-          "type":"rgb_light",
-          "created_at":"2020-09-25T12:06:04.000000Z",
-          "updated_at":"2020-09-25T12:06:04.000000Z",
-          "topics":[
-             {
-                "stt_topic":"vali/rgb/red/onoff/stt",
-                "cmd_topic":"vali/rgb/red/onoff/cmd",
-                "type":"boolean",
-                "device_id":14,
-                "status":null
-             },
-             {
-                "stt_topic":"vali/rgb/red/value/stt",
-                "cmd_topic":"vali/rgb/red/value/cmd",
-                "type":"integer_red",
-                "device_id":14,
-                "status":null
-             },
-             {
-                "stt_topic":"vali/rgb/green/onoff/stt",
-                "cmd_topic":"vali/rgb/green/onoff/cmd",
-                "type":"boolean",
-                "device_id":14,
-                "status":null
-             },
-             {
-                "stt_topic":"vali/rgb/green/value/stt",
-                "cmd_topic":"vali/rgb/green/value/cmd",
-                "type":"integer_green",
-                "device_id":14,
-                "status":null
-             },
-             {
-                "stt_topic":"vali/rgb/blue/onoff/stt",
-                "cmd_topic":"vali/rgb/blue/onoff/cmd",
-                "type":"boolean",
-                "device_id":14,
-                "status":null
-             },
-             {
-                "stt_topic":"vali/rgb/blue/value/stt",
-                "cmd_topic":"vali/rgb/blue/value/cmd",
-                "type":"integer_blue",
-                "device_id":14,
-                "status":null
-             }
-          ]
-       }
+       
     ],
     status: 'idle',
     error: null,
  }
 
 export const fetchDevices = createAsyncThunk('/home/fetchDevices', async () => {
-   const res = await axios.get("https://jsonplaceholder.typicode.com/todos");   
+   let equipment_info_id = localStorage.getItem(EQUIPMENT_INFO_ID) || 1;
+   const res = await axios.get(`http://localhost:8000/api/devices?equipment_info_id=${equipment_info_id}`,);   
    return res.data;
 })
 
@@ -187,7 +59,10 @@ export const homeSlice = createSlice({
 
     },
     extraReducers: builder => {       
-         builder.addCase(fetchDevices.fulfilled, (state, action) => {console.log(state);
+         builder.addCase(fetchDevices.fulfilled, (state, action) => {
+            let { roomInfo, devices } = action.payload
+            state.devices = devices;
+            state.roomInfo = roomInfo;
       })
     }
 });

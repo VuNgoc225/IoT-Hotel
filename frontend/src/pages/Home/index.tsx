@@ -1,6 +1,6 @@
-import React, { useEffect } from 'react'
+import React, { useEffect, useState } from 'react'
 import { useSelector, useDispatch } from 'react-redux'
-import { selectDevices, fetchDevices, Device, DeviceTopic } from './homeSlice'
+import { selectDevices, fetchDevices, Device, DeviceTopic, EQUIPMENT_INFO_ID } from './homeSlice'
 import { FormBright } from '../../components/FormBright'
 import { FormRgb } from '../../components/FormRgb'
 import { ToggleButton } from '../../components/ToggleButton'
@@ -20,6 +20,7 @@ interface DeviceTopicOnOff{
 
 export function Home(){
     const devices = useSelector(selectDevices)
+    const [room_id, setRoomId] = useState(localStorage.getItem(EQUIPMENT_INFO_ID) || "1");
     const dispatch = useDispatch()
     
     const listDeviceRendered = devices.map((device: Device) => {
@@ -44,15 +45,32 @@ export function Home(){
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [])
 
+    const onSelectRoomChanged = (e: React.FormEvent<HTMLSelectElement>) => {       
+        let new_room_id = e.currentTarget.value 
+        setRoomId(new_room_id)
+        localStorage.setItem(EQUIPMENT_INFO_ID, new_room_id)
+        dispatch(fetchDevices())
+    }
+    const onSelectRoom = () => {
+        // localStorage.setItem(EQUIPMENT_INFO_ID, room_id)
+        // dispatch(fetchDevices())
+    }
+    
     return(
         <div className="container mx-auto">
-            <div className="flex border-b-2 border-gray-400 pb-2 mt-2">
-                <select className="bg-white border-gray-500 border-2  px-4 py-2 rounded-md">
+            <div className="flex border-b-2 border-gray-400 pb-2 mt-2 flex-col">
+                <label className="font-bold">Select Room</label>
+                <select 
+                    className="bg-white border-gray-500 border-2  px-4 py-2 rounded-md max-w-xs"
+                    value={room_id}
+                    onChange={(e) => onSelectRoomChanged(e)}>
                     <option value="1">Room 1</option>
                     <option value="2">Room 2</option>
                     <option value="3">Room 3</option>
                 </select>
-                <button className="bg-blue-500 hover:bg-blue-600 text-white font-bold px-4 py-2 rounded-md ml-2">Select Room</button>
+                {/* <button 
+                    className="bg-blue-500 hover:bg-blue-600 text-white font-bold px-4 py-2 rounded-md ml-2"
+                    onClick={() => onSelectRoom()}>Select Room</button> */}
             </div>
             <h1 className="my-2 font-bold text-xl">Devices</h1>
             <table className="table-auto w-full">
