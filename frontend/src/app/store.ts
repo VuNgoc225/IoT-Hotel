@@ -1,6 +1,6 @@
 import { configureStore, ThunkAction, Action } from '@reduxjs/toolkit';
 import counterReducer from '../features/counter/counterSlice';
-import homeReducer from '../Pages/Home/homeSlice'
+import homeReducer from '../pages/Home/homeSlice'
 
 export const store = configureStore({
   reducer: {

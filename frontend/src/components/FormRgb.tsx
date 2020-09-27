@@ -1,0 +1,67 @@
+import React, { useState } from 'react'
+
+interface FormRgbProps{
+    red_status: string | null | undefined,
+    red_cmd_topic: string | undefined,
+    green_status: string | null | undefined,
+    green_cmd_topic: string | undefined,
+    blue_status: string | null | undefined,
+    blue_cmd_topic: string | undefined,
+}
+
+export function FormRgb(props: FormRgbProps){
+    const [redBright, setRedBright] = useState("0")
+    const [greenBright, setGreenBright] = useState("0")
+    const [blueBright, setBlueBright] = useState("0")
+
+    const onRedBrightChange = (e: React.FormEvent<HTMLInputElement>) => setRedBright(e.currentTarget.value)
+    const onGreenBrightChange = (e: React.FormEvent<HTMLInputElement>) => setGreenBright(e.currentTarget.value)
+    const onBlueBrightChange = (e: React.FormEvent<HTMLInputElement>) => setBlueBright(e.currentTarget.value)
+
+    const onSetRgb = () => {
+        console.log(
+            "redBright:", redBright, "red_cmd_topic:", props.red_cmd_topic,
+            "greenBright:", greenBright, "green_cmd_topic:", props.green_cmd_topic,
+            "blueBright:", blueBright, "blue_cmd_topic:", props.blue_cmd_topic
+        );
+    }
+
+    return(
+        <div className="flex">
+            <div className="flex items-center mx-2">
+                <label className="mr-2">Red: <span className="font-bold"> {props.red_status ? props.red_status : 'null'}</span></label>
+                <input 
+                type="number" 
+                className="border-2 py-2 px-2 rounded-md w-20"
+                min="0"
+                max="255"
+                value={redBright}
+                onChange={onRedBrightChange}
+                />
+                <label className="mr-2 ml-2">Green: <span className="font-bold"> {props.green_status ? props.green_status : 'null'}</span></label>
+                <input 
+                type="number" 
+                className="border-2 py-2 px-2 rounded-md w-20"
+                min="0"
+                max="255"
+                value={greenBright}
+                onChange={onGreenBrightChange}
+                />
+                <label className="mr-2 ml-2">Blue: <span className="font-bold"> {props.blue_status ? props.blue_status : 'null'}</span></label>
+                <input 
+                type="number" 
+                className="border-2 py-2 px-2 rounded-md w-20"
+                min="0"
+                max="255"
+                value={blueBright}
+                onChange={onBlueBrightChange}
+                />
+                <button
+                    type="button"
+                    className="bg-blue-500 text-white rounded-md px-4 py-2 ml-2"
+                    onClick={() => onSetRgb()}
+                >Set</button>
+            </div>
+        </div>
+    )
+}
