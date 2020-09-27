@@ -22,6 +22,7 @@ export function ToggleButton(props: ToggleButtonProps){
     const onToggleClicked = () => dispatch(toggleLight({
         topic: props.cmd_topic,
         status: props.status ? '1' : '0',
+        topics: props.cmd_topics,
         topic_type: props.toggle_rgb ? 'toggle_rgb': ''
     }))
 

@@ -12,10 +12,10 @@ export function FormBright(props: FormBrightProps){
     const [ bright, setBright ] = useState("0")
     let dispatch = useDispatch()
     let classesInput = "border-2 py-2 px-2 rounded-md w-20"
-    let classesSetBtn = "bg-blue-500 text-white rounded-md px-4 py-2 ml-2"
+    let classesSetBtn = "bg-blue-500 text-white rounded-md px-4 py-2 ml-2 font-bold"
     if(!props.status){
         classesInput += " cursor-not-allowed"
-        classesSetBtn += " cursor-not-allowed"
+        classesSetBtn += " bg-blue-700 text-gray-300 cursor-not-allowed"
     }
 
     const onBrightChange = (e: React.FormEvent<HTMLInputElement>) => setBright(e.currentTarget.value)

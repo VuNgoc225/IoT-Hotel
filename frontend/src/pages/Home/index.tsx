@@ -97,7 +97,7 @@ function getStatusAndCmdTopic(device: Device){
         return cmd_topic_toggle + "," +dt_onoff.cmd_topic
     }, "")
     return {
-        device_status: device_topic_onoffs.every(dt_onoff => dt_onoff.status === '1') ? true : false,
+        device_status: device_topic_onoffs.every(dt_onoff => dt_onoff.status === '0') ? false : true,
         cmd_topic_onoff
     }
 }
@@ -130,6 +130,10 @@ function getActions(device: Device, device_topic_onoff: DeviceTopicOnOff){
         let device_topic_red = device.topics.find(dt => dt.type === INTEGER_RED);
         let device_topic_green = device.topics.find(dt => dt.type === INTEGER_GREEN);
         let device_topic_blue = device.topics.find(dt => dt.type === INTEGER_BLUE);
+        
+        if(device.type === RGB_LIGHT){
+            console.log("device.topics", device_topic_onoff.cmd_topic)
+        }
 
         return (
             <React.Fragment>
@@ -141,6 +145,7 @@ function getActions(device: Device, device_topic_onoff: DeviceTopicOnOff){
                     green_cmd_topic={device_topic_green?.cmd_topic}
                     blue_status={device_topic_blue?.status}
                     blue_cmd_topic={device_topic_blue?.cmd_topic}
+                    status={device_topic_onoff.status}
                 />
             </React.Fragment>
         )

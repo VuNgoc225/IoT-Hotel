@@ -56,7 +56,7 @@ export const toggleLight = createAsyncThunk('/home/toggleLight', async (
    cmd: {
          topic: string | undefined, 
          status: string,
-         topics?: Array<{topic: string | undefined, value: string | undefined}>,
+         topics?: Array<{topic: string | undefined, value: string | undefined}> | string,
          topic_type: string | undefined}
       ) => {
    const res = await axios.post(`http://localhost:8000/api/devices/toggle_light`,{
