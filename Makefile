@@ -3,7 +3,10 @@ dev:
 	docker-compose exec web php -S 0.0.0.0:3000 -t /var/www/mansions_smart_hotel/public
 
 front:
-	cd frontend && npm run serve
+	docker-compose exec frontend bash -c "npm install && npm run start"
+
+front-deploy:
+	docker-compose exec frontend bash -c "npm install && npm run build"
 
 kill:
 	docker-compose kill
@@ -21,6 +24,7 @@ docker-build:
 
 init-app:
 	cp .env.example .env
+	cp ./frontend/.env.example ./frontend/.env
 	docker-compose exec web php artisan db:wipe
 	docker-compose exec db bash -c 'mysql -uroot -p1 mansions_smart_hotel < db-backup.sql'
 	docker-compose exec web composer install
@@ -153,6 +157,19 @@ chown:
 
 ssh:
 	ssh -o IdentitiesOnly=yes -i ~/.ssh/id_rsa luan_nguyen@34.126.93.25
+
+production:
+	docker-compose -f docker-compose-production.yml up --build
+	make front-deploy
+
+production-init-app:
+	docker-compose exec web php artisan db:wipe
+	docker-compose exec db bash -c 'mysql -uroot -p1 mansions_smart_hotel < db-backup.sql'
+	docker-compose exec web composer install
+	docker-compose exec web php artisan key:generate
+	docker-compose exec web php artisan migrate
+	docker-compose exec web php artisan db:seed
+	docker-compose exec web php artisan storage:link
 
 # deploy:
 # 	ssh $(u)@$(h) "mkdir -p $(dir)"
