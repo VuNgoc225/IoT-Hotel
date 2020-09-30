@@ -3,13 +3,13 @@
 namespace App\Services;
 
 use App\Models\DeviceTopic;
+use App\Models\Device;
+use Illuminate\Support\Str;
 use Illuminate\Support\Facades\Log;
-use Bluerhinos\phpMQTT;
-
+use Illuminate\Support\Facades\Redis;
 
 class  MQTTClient
 {
-    private static $mqtt = null;
     protected $client;
     protected $host = null;
     protected $username = null;
@@ -19,12 +19,12 @@ class  MQTTClient
     protected $debug = null;
     protected $qos = 0;
     protected $retain = 0;
-    private $client_id;
+    private $clientId;
 
     public function __construct()
     {
-        $this->server = config('mqtt.host');
-        $this->port = config('mqtt.host');
+        $this->server    = config('mqtt.host');
+        $this->port      = config('mqtt.host');
         $this->username  = config('mqtt.username');
         $this->password  = config('mqtt.password');
         $this->cert_file = config('mqtt.certfile');
@@ -32,18 +32,19 @@ class  MQTTClient
         $this->debug     = config('mqtt.debug');
         $this->qos       = config('mqtt.qos');
         $this->retain    = config('mqtt.retain');
-        $this->client_id = config('mqtt.clientId');
+        $this->clientId  = Str::random(10);
 
-        if (self::$mqtt == null)
-        {
-            self::$mqtt = new phpMQTT($this->server, $this->port, $this->client_id);
-            if (self::$mqtt->connect(true, NULL, $this->username, $this->password)) {
-                self::$mqtt->debug = $this->debug;
-                Log::debug('MQTT connected and pulished');
-            } else {
-                Log::debug('MQTT connect timeout');
-            }
-        }
+        $mqtt = new \PhpMqtt\Client\MQTTClient(
+            config('mqtt.host'),
+            config('mqtt.port'),
+            Str::random(10),
+            null,
+            new \PhpMqtt\Client\Repositories\MemoryRepository(),
+            Log::channel('mqtt')
+        );
+        $mqtt->connect();
+
+        $this->mqtt = $mqtt;
     }
 
     /**
@@ -51,22 +52,64 @@ class  MQTTClient
      *
      * @return void
      */
-    public static function perform($topic, $message)
+    public function public($topic, $message, $qos = 0)
     {
-        self::$mqtt->publish($topic, $message, 0, true);
+        $this->mqtt->publish($topic, $message, $qos);
+    }
+
+    public function getStatus($topics)
+    {
+        $mqtt = new \PhpMqtt\Client\MQTTClient(
+            $this->server,
+            $this->port,
+            $this->clientId,
+            null,
+            new \PhpMqtt\Client\Repositories\MemoryRepository(),
+            Log::channel('mqtt')
+        );
+
+        $mqtt->connect();
+
+        $result = [];
+        foreach ($topics as $topic) {
+            $mqtt->subscribe($topic, function ($topic, $message) use(&$result, $mqtt, $topics){
+                Log::channel('mqtt')->debug("topic: $topic, msg: $message");
+                $result[$topic] = $message;
+
+                if(count($result) == count($topics)){
+                    $mqtt->interrupt();
+                }
+            });
+        }
+
+        $mqtt->loop(true);
+
+        return $result;
     }
 
     public function start(){
-        $topics = [];
+
+        $mqtt = new \PhpMqtt\Client\MQTTClient(
+            $this->server,
+            $this->port,
+            Str::random(10),
+            null,
+            new \PhpMqtt\Client\Repositories\MemoryRepository(),
+            Log::channel('mqtt-listener')
+        );
+
+        $mqtt->connect();
+
         $device_topics = DeviceTopic::all();
         foreach ($device_topics as $device_topic){
-            $topics[$device_topic->stt_topic] = array('qos' => 0, 'function' => 'procMsg');
-            self::$mqtt->subscribe($topics, 0);
+            $mqtt->subscribe($device_topic->stt_topic, function ($topic, $message) {
+                Redis::set($topic, $message);
+                Log::channel('mqtt')->debug("topic: $topic, msg: $message");
+            }, 0);
         }
-        while(self::$mqtt->proc()) {
 
-        }
-        self::$mqtt->close();
+        $mqtt->loop(true);
+        $mqtt->close();
     }
 }
 
