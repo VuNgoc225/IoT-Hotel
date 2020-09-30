@@ -22,7 +22,7 @@
     "typescript": "^3.8.3"
   },
   "scripts": {
-    "start": "npm run watch:css && PORT=3002 react-scripts start",
+    "start": "npm run watch:css && PORT=3000 react-scripts start",
     "build": "npm run build:css && react-scripts build",
     "test": "react-scripts test",
     "eject": "react-scripts eject",

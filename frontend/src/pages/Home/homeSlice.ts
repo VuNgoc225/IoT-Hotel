@@ -2,6 +2,7 @@ import { createSlice, createAsyncThunk } from '@reduxjs/toolkit'
 import { RootState } from '../../app/store';
 import axios from 'axios'
 
+const BACK_END_URL = process.env.REACT_APP_BACKEND_URL;
 
 export interface Device{
    id: number,
@@ -40,7 +41,7 @@ const initialState: HomeSliceStat = {
        }
     ],
     "devices":[
-       
+
     ],
     status: 'idle',
     error: null,
@@ -48,23 +49,23 @@ const initialState: HomeSliceStat = {
 
 export const fetchDevices = createAsyncThunk('/home/fetchDevices', async () => {
    let equipment_info_id = localStorage.getItem(EQUIPMENT_INFO_ID) || 1;
-   const res = await axios.get(`http://localhost:8000/api/devices?equipment_info_id=${equipment_info_id}`,);   
+   const res = await axios.get(`${BACK_END_URL}/api/devices?equipment_info_id=${equipment_info_id}`,);
    return res.data;
 })
 
 export const toggleLight = createAsyncThunk('/home/toggleLight', async (
    cmd: {
-         topic: string | undefined, 
+         topic: string | undefined,
          status: string,
          topics?: Array<{topic: string | undefined, value: string | undefined}> | string,
          topic_type: string | undefined}
       ) => {
-   const res = await axios.post(`http://localhost:8000/api/devices/toggle_light`,{
+   const res = await axios.post(`${BACK_END_URL}/api/devices/toggle_light`,{
       topic: cmd.topic,
       status: cmd.status,
       topics: cmd.topics,
       topic_type: cmd.topic_type
-   });   
+   });
    return res.data;
 })
 
@@ -74,7 +75,7 @@ export const homeSlice = createSlice({
     reducers: {
 
     },
-    extraReducers: builder => {       
+    extraReducers: builder => {
          builder.addCase(fetchDevices.fulfilled, (state, action) => {
             let { roomInfo, devices } = action.payload
             state.devices = devices;
@@ -83,6 +84,6 @@ export const homeSlice = createSlice({
     }
 });
 
-export const selectDevices = (state: RootState) => state.home.devices 
+export const selectDevices = (state: RootState) => state.home.devices
 
 export default homeSlice.reducer

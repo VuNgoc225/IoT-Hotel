@@ -66,10 +66,12 @@ services:
       - 1883:1883
       - 15675:15675
   frontend:
-    build: 
+    build:
       context: ./frontend
+      dockerfile: ../dockers/frontend/Dockerfile
     volumes:
       - ./frontend:/usr/src/frontend
-    ports:
-      - "3001:3001"
     stdin_open: true
+    tty: true
+    ports:
+      - "3000:3000"
