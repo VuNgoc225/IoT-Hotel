@@ -8,7 +8,7 @@
 
 return [
 
-    'host'     => env('mqtt_host','192.168.1.11'),
+    'host'     => env('mqtt_host','airhub.info'),
     'password' => env('mqtt_password','guest'),
     'username' => env('mqtt_username','guest'),
     'certfile' => env('mqtt_cert_file',''),

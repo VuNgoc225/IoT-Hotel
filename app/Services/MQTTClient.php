@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Models\DeviceTopic;
 use App\Models\Device;
 use Illuminate\Support\Str;
 use Illuminate\Support\Facades\Log;
@@ -99,13 +100,12 @@ class  MQTTClient
 
         $mqtt->connect();
 
-        $devices = Device::all();
-        foreach ($devices as $device){
-            $mqtt->subscribe($device->topic, function ($topic, $message) {
+        $device_topics = DeviceTopic::all();
+        foreach ($device_topics as $device_topic){
+            $mqtt->subscribe($device_topic->stt_topic, function ($topic, $message) {
                 Redis::set($topic, $message);
                 Log::channel('mqtt')->debug("topic: $topic, msg: $message");
             }, 0);
-
         }
 
         $mqtt->loop(true);
