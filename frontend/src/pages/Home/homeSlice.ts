@@ -32,13 +32,6 @@ export const EQUIPMENT_INFO_ID = 'equipment_info_id'
 
 const initialState: HomeSliceStat = {
     "roomInfo":[
-       {
-          "id":3,
-          "operator_code":"the_mansion",
-          "branch_code":"the_mansion",
-          "facility_code":"hotel",
-          "equipment_code":"1.3"
-       }
     ],
     "devices":[
 
@@ -77,6 +70,8 @@ export const homeSlice = createSlice({
     },
     extraReducers: builder => {
          builder.addCase(fetchDevices.fulfilled, (state, action) => {
+            console.log("action.payload", action.payload);
+            
             let { roomInfo, devices } = action.payload
             state.devices = devices;
             state.roomInfo = roomInfo;

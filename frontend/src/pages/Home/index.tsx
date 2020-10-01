@@ -42,9 +42,10 @@ export function Home(){
     // componentDidMount
     useEffect(() => {
         dispatch(fetchDevices())
-        setInterval(() => {
-            dispatch(fetchDevices())
-        }, 300)
+        // dispatch(fetchDevices())
+        // setInterval(() => {
+        //     dispatch(fetchDevices())
+        // }, 300)
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [])
 
