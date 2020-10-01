@@ -1,4 +1,4 @@
-import { createSlice, createAsyncThunk } from '@reduxjs/toolkit'
+import { createSlice, createAsyncThunk, PayloadAction } from '@reduxjs/toolkit'
 import { RootState } from '../../app/store';
 import axios from 'axios'
 
@@ -40,11 +40,11 @@ const initialState: HomeSliceStat = {
     error: null,
  }
 
-export const fetchDevices = createAsyncThunk('/home/fetchDevices', async () => {
-   let equipment_info_id = localStorage.getItem(EQUIPMENT_INFO_ID) || 1;
-   const res = await axios.get(`${BACK_END_URL}/api/devices?equipment_info_id=${equipment_info_id}`,);
-   return res.data;
-})
+// export const fetchDevices = createAsyncThunk('/home/fetchDevices', async () => {
+//    // let equipment_info_id = localStorage.getItem(EQUIPMENT_INFO_ID) || 1;
+//    // const res = await axios.get(`${BACK_END_URL}/api/devices?equipment_info_id=${equipment_info_id}`,);
+//    // return res.data;
+// })
 
 export const toggleLight = createAsyncThunk('/home/toggleLight', async (
    cmd: {
@@ -66,19 +66,17 @@ export const homeSlice = createSlice({
     name: "home",
     initialState,
     reducers: {
+      fetch_devices: () => {
 
+      },
+      fetch_devices_success: (state, action) => {
+         let { roomInfo, devices } = action.payload
+         state.devices = devices;
+         state.roomInfo = roomInfo;
+      }
     },
-    extraReducers: builder => {
-         builder.addCase(fetchDevices.fulfilled, (state, action) => {
-            console.log("action.payload", action.payload);
-            
-            let { roomInfo, devices } = action.payload
-            state.devices = devices;
-            state.roomInfo = roomInfo;
-      })
-    }
 });
-
+export const { fetch_devices, fetch_devices_success } = homeSlice.actions;
 export const selectDevices = (state: RootState) => state.home.devices
 
 export default homeSlice.reducer

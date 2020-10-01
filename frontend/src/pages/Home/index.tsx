@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import { useSelector, useDispatch } from 'react-redux'
-import { selectDevices, fetchDevices, Device, DeviceTopic, EQUIPMENT_INFO_ID } from './homeSlice'
+import { selectDevices, fetch_devices, Device, DeviceTopic, EQUIPMENT_INFO_ID } from './homeSlice'
 import { FormBright } from '../../components/FormBright'
 import { FormRgb } from '../../components/FormRgb'
 import { ToggleButton } from '../../components/ToggleButton'
@@ -41,11 +41,9 @@ export function Home(){
 
     // componentDidMount
     useEffect(() => {
-        dispatch(fetchDevices())
-        // dispatch(fetchDevices())
-        // setInterval(() => {
-        //     dispatch(fetchDevices())
-        // }, 300)
+        setInterval(() => {
+            dispatch(fetch_devices())
+        }, 300)
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [])
 
@@ -53,7 +51,7 @@ export function Home(){
         let new_room_id = e.currentTarget.value 
         setRoomId(new_room_id)
         localStorage.setItem(EQUIPMENT_INFO_ID, new_room_id)
-        dispatch(fetchDevices())
+        dispatch(fetch_devices())
     }
     
     return(
