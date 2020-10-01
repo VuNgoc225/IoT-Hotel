@@ -22,7 +22,7 @@ export function Home(){
     const devices = useSelector(selectDevices)
     const [room_id, setRoomId] = useState(localStorage.getItem(EQUIPMENT_INFO_ID) || "1");
     const dispatch = useDispatch()
-    
+
     const listDeviceRendered = devices.map((device: Device) => {
         let { device_status, cmd_topic_onoff } = getStatusAndCmdTopic(device)
         let actions = getActions(device, {status: device_status, cmd_topic: cmd_topic_onoff})
@@ -42,24 +42,24 @@ export function Home(){
     // componentDidMount
     useEffect(() => {
         dispatch(fetchDevices())
-        setInterval(() => {
-            dispatch(fetchDevices())
-        }, 300)
+        // setInterval(() => {
+        //     dispatch(fetchDevices())
+        // }, 300)
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [])
 
-    const onSelectRoomChanged = (e: React.FormEvent<HTMLSelectElement>) => {       
-        let new_room_id = e.currentTarget.value 
+    const onSelectRoomChanged = (e: React.FormEvent<HTMLSelectElement>) => {
+        let new_room_id = e.currentTarget.value
         setRoomId(new_room_id)
         localStorage.setItem(EQUIPMENT_INFO_ID, new_room_id)
         dispatch(fetchDevices())
     }
-    
+
     return(
         <div className="container mx-auto">
             <div className="flex border-b-2 border-gray-400 pb-2 mt-2 flex-col">
                 <label className="font-bold">Select Room</label>
-                <select 
+                <select
                     className="bg-white border-gray-500 border-2  px-4 py-2 rounded-md max-w-xs"
                     value={room_id}
                     onChange={(e) => onSelectRoomChanged(e)}>
@@ -119,7 +119,7 @@ function getActions(device: Device, device_topic_onoff: DeviceTopicOnOff){
         return (
             <React.Fragment>
                 <ToggleButton status={device_topic_onoff.status} cmd_topic={device_topic_onoff.cmd_topic} />
-                <FormBright 
+                <FormBright
                     bright={device_topic_bright.status}
                     cmd_topic={device_topic_bright.cmd_topic}
                     status={device_topic_onoff.status}
@@ -130,15 +130,15 @@ function getActions(device: Device, device_topic_onoff: DeviceTopicOnOff){
         let device_topic_red = device.topics.find(dt => dt.type === INTEGER_RED);
         let device_topic_green = device.topics.find(dt => dt.type === INTEGER_GREEN);
         let device_topic_blue = device.topics.find(dt => dt.type === INTEGER_BLUE);
-        
+
         if(device.type === RGB_LIGHT){
             console.log("device.topics", device_topic_onoff.cmd_topic)
         }
 
         return (
             <React.Fragment>
-                <ToggleButton status={device_topic_onoff.status} cmd_topic="" cmd_topics={device_topic_onoff.cmd_topic}  toggle_rgb={true} /> 
-                <FormRgb 
+                <ToggleButton status={device_topic_onoff.status} cmd_topic="" cmd_topics={device_topic_onoff.cmd_topic}  toggle_rgb={true} />
+                <FormRgb
                     red_status={device_topic_red?.status}
                     red_cmd_topic={device_topic_red?.cmd_topic}
                     green_status={device_topic_green?.status}
