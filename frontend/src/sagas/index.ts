@@ -1,17 +1,18 @@
-import { all, call, put, takeLatest } from 'redux-saga/effects'
+import { call, fork, put, takeLatest } from 'redux-saga/effects'
 import { Api } from '../api'
 
 
-export function* helloSaga(){
-    console.log("Saga was integrated...");
-    
+export function* startup(){
+    yield fork(fetchDevices)
 }
 
-export function* toggleLight(){
-    yield put({type: "/home/toggleLight/fulfilled"})
+export function* toggleLight(action: any){
+    let cmd = action.payload;
+    Api.toggleLight(cmd)
+    yield put({type: "home/toggleLight/fulfilled"})
 }
 export function* watchToggleLight(){
-    yield takeLatest('/home/toggleLight/pending', () => {})
+    yield takeLatest('home/toggle_light', toggleLight)
 }
 
 export function* fetchDevices(){
@@ -23,9 +24,7 @@ export function* watchFetchDevices(){
 }
 
 export function* rootSaga(){
-    yield all([
-        helloSaga(),
-        watchToggleLight(),
-        watchFetchDevices(),
-    ])
+    yield fork(startup)
+    yield fork(watchToggleLight)
+    yield fork(watchFetchDevices)
 }

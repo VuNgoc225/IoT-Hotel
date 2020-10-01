@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React, { useState } from 'react'
 import { useSelector, useDispatch } from 'react-redux'
 import { selectDevices, fetch_devices, Device, DeviceTopic, EQUIPMENT_INFO_ID } from './homeSlice'
 import { FormBright } from '../../components/FormBright'
@@ -38,14 +38,6 @@ export function Home(){
         </tr>
         )
     });
-
-    // componentDidMount
-    useEffect(() => {
-        setInterval(() => {
-            dispatch(fetch_devices())
-        }, 300)
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [])
 
     const onSelectRoomChanged = (e: React.FormEvent<HTMLSelectElement>) => {       
         let new_room_id = e.currentTarget.value 

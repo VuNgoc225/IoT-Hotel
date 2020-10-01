@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react'
 import { useDispatch } from 'react-redux'
-import { toggleLight } from '../pages/Home/homeSlice'
+import { toggle_light } from '../pages/Home/homeSlice'
 
 interface FormRgbProps{
     red_status: string | null | undefined,
@@ -31,7 +31,7 @@ export function FormRgb(props: FormRgbProps){
     const onBlueBrightChange = (e: React.FormEvent<HTMLInputElement>) => setBlueBright(e.currentTarget.value)
 
     const onSetRgb = () => {
-        dispatch(toggleLight({
+        dispatch(toggle_light({
             topic: "",
             status: "", 
             topics: [

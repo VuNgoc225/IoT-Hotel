@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react'
 import { useDispatch } from 'react-redux'
-import { toggleLight } from '../pages/Home/homeSlice'
+import { toggle_light } from '../pages/Home/homeSlice'
 
 export interface FormBrightProps{
     bright: string | null,
@@ -20,7 +20,7 @@ export function FormBright(props: FormBrightProps){
 
     const onBrightChange = (e: React.FormEvent<HTMLInputElement>) => setBright(e.currentTarget.value)
     const onSetBright = () => {
-        dispatch(toggleLight({
+        dispatch(toggle_light({
             topic: props.cmd_topic,
             status: bright,
             topic_type: 'integer_100',

@@ -1,6 +1,6 @@
 import React from 'react'
 import { useDispatch } from 'react-redux'
-import { toggleLight } from '../pages/Home/homeSlice'
+import { toggle_light } from '../pages/Home/homeSlice'
 
 
 type ToggleButtonProps = {
@@ -19,7 +19,7 @@ export function ToggleButton(props: ToggleButtonProps){
         btn_text = "On"
         classes = "bg-green-500 hover:bg-green-600 px-4 py-2 text-white rounded-md font-bold"
     }
-    const onToggleClicked = () => dispatch(toggleLight({
+    const onToggleClicked = () => dispatch(toggle_light({
         topic: props.cmd_topic,
         status: props.status ? '1' : '0',
         topics: props.cmd_topics,
