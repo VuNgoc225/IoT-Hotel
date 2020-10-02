@@ -9,7 +9,6 @@ export function* startup(){
 export function* toggleLight(action: any){
     let cmd = action.payload;
     Api.toggleLight(cmd)
-    yield put({type: "home/toggleLight/fulfilled"})
 }
 export function* watchToggleLight(){
     yield takeLatest(actionTypes.CONTROL_DEVICE, toggleLight)
