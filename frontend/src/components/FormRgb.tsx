@@ -18,7 +18,7 @@ export function FormRgb(props: FormRgbProps){
     const [blueBright, setBlueBright] = useState("0")
     let fieldset_classes = ""
     let inputClasses="border-2 py-2 px-2 rounded-md w-20"
-    let classesSetBtn = "bg-blue-500 text-white rounded-md px-4 py-2 ml-2  font-bold"
+    let classesSetBtn = "bg-blue-500 text-white rounded-md px-4 py-2 font-bold"
     if(!props.status){
         fieldset_classes = "cursor-not-allowed"
         inputClasses += " cursor-not-allowed"
@@ -63,9 +63,9 @@ export function FormRgb(props: FormRgbProps){
     }, [])
 
     return(
-        <div className="flex">
+        <div className="flex rgb-container">
             <fieldset className={fieldset_classes} disabled={!props.status}>
-                <div className="flex items-center mx-2">
+                <div className="rgb-item items-center mx-2">
                     <label className="mr-2">Red: <span className="font-bold"> {props.red_status ? props.red_status : 'null'}</span></label>
                     <input
                     type="number"
@@ -75,7 +75,7 @@ export function FormRgb(props: FormRgbProps){
                     value={redBright}
                     onChange={onRedBrightChange}
                     />
-                    <label className="mr-2 ml-2">Green: <span className="font-bold"> {props.green_status ? props.green_status : 'null'}</span></label>
+                    <label className="mr-2">Green: <span className="font-bold"> {props.green_status ? props.green_status : 'null'}</span></label>
                     <input
                     type="number"
                     className={inputClasses}
@@ -84,7 +84,7 @@ export function FormRgb(props: FormRgbProps){
                     value={greenBright}
                     onChange={onGreenBrightChange}
                     />
-                    <label className="mr-2 ml-2">Blue: <span className="font-bold"> {props.blue_status ? props.blue_status : 'null'}</span></label>
+                    <label className="mr-2">Blue: <span className="font-bold"> {props.blue_status ? props.blue_status : 'null'}</span></label>
                     <input
                     type="number"
                     className={inputClasses}
