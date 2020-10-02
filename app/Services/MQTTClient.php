@@ -106,7 +106,7 @@ class  MQTTClient
 
         foreach ($device_topics as $device_topic){
             $mqtt->subscribe($device_topic->stt_topic, function ($topic, $message) use($device_topic, $websocketService) {
-                // Redis::set($topic, $message);
+                Redis::set($topic, $message);
                 $websocketService->send($device_topic->device_id, $topic, $message);
                 Log::channel('mqtt')->debug("topic: $topic, msg: $message");
             }, 0);

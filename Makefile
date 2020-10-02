@@ -5,6 +5,9 @@ dev:
 socket:
 	docker-compose exec web php artisan websockets:serve --port=6001
 
+socket-daemon:
+	docker-compose exec -T web bash -c 'php artisan websockets:serve --port=6001 > /dev/null &'
+
 front:
 	docker-compose exec frontend bash -c "npm install && npm run start"
 
