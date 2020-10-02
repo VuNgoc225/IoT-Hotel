@@ -1,5 +1,7 @@
 import React, { Component } from 'react'
 import { connect } from 'react-redux'
+import { FETCH_DEVICES } from '../../actionTypes'
+
 import FormBright from '../../components/FormBright'
 import FormRgb from '../../components/FormRgb'
 import ToggleButton from '../../components/ToggleButton'
@@ -15,19 +17,26 @@ const INTEGER_BLUE = 'integer_blue'
 
 interface IHomeProps {
     devices?: Array<IDevice>;
-    room_id?: number;
+    fetchDevices?: Function
 }
-class Home extends Component<IHomeProps>{
+
+interface IHomeState{
+    room_id: string | null;
+}
+class Home extends Component<IHomeProps, IHomeState>{
+    state: IHomeState = {
+        room_id: localStorage.getItem(EQUIPMENT_INFO_ID)
+    }
+
     onSelectRoomChanged = (e: React.FormEvent<HTMLSelectElement>) => {       
         let new_room_id = e.currentTarget.value 
         localStorage.setItem(EQUIPMENT_INFO_ID, new_room_id)
+        this.setState({
+            room_id: new_room_id
+        })
+        if(this.props.fetchDevices) this.props.fetchDevices();
     }
     render(){
-        let room_id = "1";
-        let localStorageId = localStorage.getItem(EQUIPMENT_INFO_ID)
-        if( localStorageId !== null){
-            room_id = localStorageId;
-        }
         const devices: Array<IDevice> | undefined = this.props.devices;
         let listDeviceRendered;
 
@@ -60,7 +69,7 @@ class Home extends Component<IHomeProps>{
                     <label className="font-bold">Select Room</label>
                     <select 
                         className="bg-white border-gray-500 border-2  px-4 py-2 rounded-md max-w-xs"
-                        value={room_id}
+                        value={this.state.room_id ? this.state.room_id : "1"}
                         onChange={(e) => this.onSelectRoomChanged(e)}>
                         <option value="1">Room 1</option>
                         <option value="2">Room 2</option>
@@ -92,9 +101,15 @@ function mapStateToProps(state: any){
     return {
       devices: devices ? devices : []
     }
+}
+
+const mapDispatchToProps = (dispatch: any) => {
+    return {
+      fetchDevices: () => dispatch({ type: FETCH_DEVICES})
+    }
   }
   
-export default connect(mapStateToProps)(Home);
+export default connect(mapStateToProps, mapDispatchToProps)(Home);
 
 function getStatusAndCmdTopic(device: IDevice){
     let device_topic_onoffs: Array<IDeviceTopic> | undefined;
