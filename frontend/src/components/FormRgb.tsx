@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react'
 import { useDispatch } from 'react-redux'
+import * as actionTypes from '../actionTypes'
 
 interface FormRgbProps{
     red_status: string | null | undefined,
@@ -30,7 +31,28 @@ export function FormRgb(props: FormRgbProps){
     const onBlueBrightChange = (e: React.FormEvent<HTMLInputElement>) => setBlueBright(e.currentTarget.value)
 
     const onSetRgb = () => {
-        
+        dispatch({
+            type: actionTypes.CONTROL_DEVICE,
+            payload: {
+                topics: [
+                    {
+                        topic: props.red_cmd_topic,
+                        value: redBright
+                    },
+                    {
+                        topic: props.green_cmd_topic,
+                        value: greenBright
+                    },
+                    {
+                        topic: props.blue_cmd_topic,
+                        value: blueBright
+                    }
+                ],
+                topic_type: 'rgb',
+            }
+
+        })
+
     }
 
     useEffect(() => {
@@ -45,8 +67,8 @@ export function FormRgb(props: FormRgbProps){
             <fieldset className={fieldset_classes} disabled={!props.status}>
                 <div className="flex items-center mx-2">
                     <label className="mr-2">Red: <span className="font-bold"> {props.red_status ? props.red_status : 'null'}</span></label>
-                    <input 
-                    type="number" 
+                    <input
+                    type="number"
                     className={inputClasses}
                     min="0"
                     max="255"
@@ -54,8 +76,8 @@ export function FormRgb(props: FormRgbProps){
                     onChange={onRedBrightChange}
                     />
                     <label className="mr-2 ml-2">Green: <span className="font-bold"> {props.green_status ? props.green_status : 'null'}</span></label>
-                    <input 
-                    type="number" 
+                    <input
+                    type="number"
                     className={inputClasses}
                     min="0"
                     max="255"
@@ -63,8 +85,8 @@ export function FormRgb(props: FormRgbProps){
                     onChange={onGreenBrightChange}
                     />
                     <label className="mr-2 ml-2">Blue: <span className="font-bold"> {props.blue_status ? props.blue_status : 'null'}</span></label>
-                    <input 
-                    type="number" 
+                    <input
+                    type="number"
                     className={inputClasses}
                     min="0"
                     max="255"
