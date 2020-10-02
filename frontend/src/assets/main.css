@@ -16701,6 +16701,11 @@ video {
   width: 100vw;
 }
 
+.w-fit-content {
+  width: -moz-fit-content;
+  width: fit-content;
+}
+
 .z-0 {
   z-index: 0;
 }
@@ -35541,6 +35546,11 @@ video {
     width: 100vw;
   }
 
+  .sm\:w-fit-content {
+    width: -moz-fit-content;
+    width: fit-content;
+  }
+
   .sm\:z-0 {
     z-index: 0;
   }
@@ -54349,6 +54359,11 @@ video {
 
   .md\:w-screen {
     width: 100vw;
+  }
+
+  .md\:w-fit-content {
+    width: -moz-fit-content;
+    width: fit-content;
   }
 
   .md\:z-0 {
@@ -73161,6 +73176,11 @@ video {
     width: 100vw;
   }
 
+  .lg\:w-fit-content {
+    width: -moz-fit-content;
+    width: fit-content;
+  }
+
   .lg\:z-0 {
     z-index: 0;
   }
@@ -91969,6 +91989,11 @@ video {
 
   .xl\:w-screen {
     width: 100vw;
+  }
+
+  .xl\:w-fit-content {
+    width: -moz-fit-content;
+    width: fit-content;
   }
 
   .xl\:z-0 {

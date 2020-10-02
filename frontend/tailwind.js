@@ -460,6 +460,7 @@ module.exports = {
       '11/12': '91.666667%',
       full: '100%',
       screen: '100vw',
+      'fit-content': 'fit-content',
     }),
     zIndex: {
       auto: 'auto',
