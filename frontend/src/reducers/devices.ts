@@ -181,11 +181,13 @@ export default function(state = initialState, action: IActionType){
         }
         case actionTypes.SET_DEVICES: {
             return {
-                ...state
+                ...state,
             }
         }
         case actionTypes.CONTROL_DEVICE: {
-            break;
+           return{
+              ...state
+           }
         }
         default:
             return state;

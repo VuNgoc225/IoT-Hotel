@@ -1,6 +1,5 @@
-import React, { Component } from 'react'
-import { connect } from 'react-redux'
-// import { toggle_light } from '../pages/Home/homeSlice'
+import React, { useState, useEffect } from 'react'
+import { useDispatch } from 'react-redux'
 
 interface FormRgbProps{
     red_status: string | null | undefined,
@@ -12,78 +11,75 @@ interface FormRgbProps{
     status?: boolean,
 }
 
-class FormRgb extends Component<FormRgbProps>{
-    constructor(props: FormRgbProps){
-        super(props);
-        this.state = {
-            fieldset_classes: ""
-        }
+export function FormRgb(props: FormRgbProps){
+    const [redBright, setRedBright] = useState("0")
+    const [greenBright, setGreenBright] = useState("0")
+    const [blueBright, setBlueBright] = useState("0")
+    let fieldset_classes = ""
+    let inputClasses="border-2 py-2 px-2 rounded-md w-20"
+    let classesSetBtn = "bg-blue-500 text-white rounded-md px-4 py-2 ml-2  font-bold"
+    if(!props.status){
+        fieldset_classes = "cursor-not-allowed"
+        inputClasses += " cursor-not-allowed"
+        classesSetBtn += " bg-blue-700 text-gray-300 cursor-not-allowed"
     }
-    onRedBrightChange = () =>  {
+    let dispatch = useDispatch()
 
-    }
+    const onRedBrightChange = (e: React.FormEvent<HTMLInputElement>) => setRedBright(e.currentTarget.value)
+    const onGreenBrightChange = (e: React.FormEvent<HTMLInputElement>) => setGreenBright(e.currentTarget.value)
+    const onBlueBrightChange = (e: React.FormEvent<HTMLInputElement>) => setBlueBright(e.currentTarget.value)
 
-    onGreenBrightChange = () => {
-
-    }
-
-    onBlueBrightChange = () => {
-
-    }
-
-    onSetRgb = () => {
-
-    }
-
-    render(){
-        const fieldset_classes = '';
-        const inputClasses = 'border-2 py-2 px-2 rounded-md w-20';
-        const classesSetBtn = 'bg-blue-500 text-white rounded-md px-4 py-2 ml-2  font-bold';
-        const redBright = 0;
-        const greenBright = 0;
-        const blueBright = 0;
+    const onSetRgb = () => {
         
-        return(
-            <div className="flex">
-                <fieldset className={fieldset_classes} disabled={false}>
-                    <div className="flex items-center mx-2">
-                        <label className="mr-2">Red: <span className="font-bold"> {this.props.red_status}</span></label>
-                        <input 
-                        type="number" 
-                        className={inputClasses}
-                        min="0"
-                        max="255"
-                        value={redBright}
-                        onChange={this.onRedBrightChange}
-                        />
-                        <label className="mr-2 ml-2">Green: <span className="font-bold"> {this.props.green_status}</span></label>
-                        <input 
-                        type="number" 
-                        className={inputClasses}
-                        min="0"
-                        max="255"
-                        value={greenBright}
-                        onChange={this.onGreenBrightChange}
-                        />
-                        <label className="mr-2 ml-2">Blue: <span className="font-bold"> {this.props.blue_status}</span></label>
-                        <input 
-                        type="number" 
-                        className={inputClasses}
-                        min="0"
-                        max="255"
-                        value={blueBright}
-                        onChange={this.onBlueBrightChange}
-                        />
-                        <button
-                            type="button"
-                            className={classesSetBtn}
-                            onClick={() => this.onSetRgb()}
-                        >Set</button>
-                    </div>
-                </fieldset>
-            </div>
-        )
     }
+
+    useEffect(() => {
+        setRedBright(props.red_status ? props.red_status : '0')
+        setGreenBright(props.green_status ? props.green_status : '0')
+        setBlueBright(props.blue_status ? props.blue_status : '0')
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [])
+
+    return(
+        <div className="flex">
+            <fieldset className={fieldset_classes} disabled={!props.status}>
+                <div className="flex items-center mx-2">
+                    <label className="mr-2">Red: <span className="font-bold"> {props.red_status ? props.red_status : 'null'}</span></label>
+                    <input 
+                    type="number" 
+                    className={inputClasses}
+                    min="0"
+                    max="255"
+                    value={redBright}
+                    onChange={onRedBrightChange}
+                    />
+                    <label className="mr-2 ml-2">Green: <span className="font-bold"> {props.green_status ? props.green_status : 'null'}</span></label>
+                    <input 
+                    type="number" 
+                    className={inputClasses}
+                    min="0"
+                    max="255"
+                    value={greenBright}
+                    onChange={onGreenBrightChange}
+                    />
+                    <label className="mr-2 ml-2">Blue: <span className="font-bold"> {props.blue_status ? props.blue_status : 'null'}</span></label>
+                    <input 
+                    type="number" 
+                    className={inputClasses}
+                    min="0"
+                    max="255"
+                    value={blueBright}
+                    onChange={onBlueBrightChange}
+                    />
+                    <button
+                        type="button"
+                        className={classesSetBtn}
+                        onClick={() => onSetRgb()}
+                    >Set</button>
+                </div>
+            </fieldset>
+        </div>
+    )
 }
 
-export default connect()(FormRgb)
+export default FormRgb

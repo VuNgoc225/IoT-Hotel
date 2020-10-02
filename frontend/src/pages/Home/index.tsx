@@ -15,14 +15,19 @@ const INTEGER_BLUE = 'integer_blue'
 
 interface IHomeProps {
     devices?: Array<IDevice>;
+    room_id?: number;
 }
 class Home extends Component<IHomeProps>{
     onSelectRoomChanged = (e: React.FormEvent<HTMLSelectElement>) => {       
         let new_room_id = e.currentTarget.value 
         localStorage.setItem(EQUIPMENT_INFO_ID, new_room_id)
     }
-    render(){        
-        const room_id = "1";
+    render(){
+        let room_id = "1";
+        let localStorageId = localStorage.getItem(EQUIPMENT_INFO_ID)
+        if( localStorageId !== null){
+            room_id = localStorageId;
+        }
         const devices: Array<IDevice> | undefined = this.props.devices;
         let listDeviceRendered;
 

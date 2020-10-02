@@ -1,6 +1,6 @@
 import { call, fork, put, takeLatest } from 'redux-saga/effects'
 import { Api } from '../api'
-
+import * as actionTypes from '../actionTypes'
 
 export function* startup(){
     yield fork(fetchDevices)
@@ -12,15 +12,15 @@ export function* toggleLight(action: any){
     yield put({type: "home/toggleLight/fulfilled"})
 }
 export function* watchToggleLight(){
-    yield takeLatest('home/toggle_light', toggleLight)
+    yield takeLatest(actionTypes.CONTROL_DEVICE, toggleLight)
 }
 
 export function* fetchDevices(){
     const data = yield call(Api.fetchDevices)    
-    yield put({type: "home/fetch_devices_success", payload: data})
+    yield put({type: actionTypes.SET_DEVICES, payload: data})
 }
 export function* watchFetchDevices(){
-    yield takeLatest('home/fetch_devices', fetchDevices)
+    yield takeLatest(actionTypes.FETCH_DEVICES, fetchDevices)
 }
 
 export function* rootSaga(){
