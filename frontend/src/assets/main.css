@@ -413,7 +413,7 @@ ul {
  */
 
 html {
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji"; /* 1 */
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica Neue, Arial, Noto Sans, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji; /* 1 */
   line-height: 1.5; /* 2 */
 }
 
@@ -541,7 +541,7 @@ pre,
 code,
 kbd,
 samp {
-  font-family: Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  font-family: Menlo, Monaco, Consolas, Liberation Mono, Courier New, monospace;
 }
 
 /**
@@ -10764,15 +10764,15 @@ video {
 }
 
 .font-sans {
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica Neue, Arial, Noto Sans, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji;
 }
 
 .font-serif {
-  font-family: Georgia, Cambria, "Times New Roman", Times, serif;
+  font-family: Georgia, Cambria, Times New Roman, Times, serif;
 }
 
 .font-mono {
-  font-family: Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  font-family: Menlo, Monaco, Consolas, Liberation Mono, Courier New, monospace;
 }
 
 .font-hairline {
@@ -18237,6 +18237,10 @@ video {
   --transform-translate-x: -50%;
 }
 
+.translate-x-1\/10 {
+  --transform-translate-x: 10%;
+}
+
 .translate-x-1\/2 {
   --transform-translate-x: 50%;
 }
@@ -18399,6 +18403,10 @@ video {
 
 .-translate-y-1\/2 {
   --transform-translate-y: -50%;
+}
+
+.translate-y-1\/10 {
+  --transform-translate-y: 10%;
 }
 
 .translate-y-1\/2 {
@@ -18565,6 +18573,10 @@ video {
   --transform-translate-x: -50%;
 }
 
+.hover\:translate-x-1\/10:hover {
+  --transform-translate-x: 10%;
+}
+
 .hover\:translate-x-1\/2:hover {
   --transform-translate-x: 50%;
 }
@@ -18727,6 +18739,10 @@ video {
 
 .hover\:-translate-y-1\/2:hover {
   --transform-translate-y: -50%;
+}
+
+.hover\:translate-y-1\/10:hover {
+  --transform-translate-y: 10%;
 }
 
 .hover\:translate-y-1\/2:hover {
@@ -18893,6 +18909,10 @@ video {
   --transform-translate-x: -50%;
 }
 
+.focus\:translate-x-1\/10:focus {
+  --transform-translate-x: 10%;
+}
+
 .focus\:translate-x-1\/2:focus {
   --transform-translate-x: 50%;
 }
@@ -19055,6 +19075,10 @@ video {
 
 .focus\:-translate-y-1\/2:focus {
   --transform-translate-y: -50%;
+}
+
+.focus\:translate-y-1\/10:focus {
+  --transform-translate-y: 10%;
 }
 
 .focus\:translate-y-1\/2:focus {
@@ -29580,15 +29604,15 @@ video {
   }
 
   .sm\:font-sans {
-    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica Neue, Arial, Noto Sans, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji;
   }
 
   .sm\:font-serif {
-    font-family: Georgia, Cambria, "Times New Roman", Times, serif;
+    font-family: Georgia, Cambria, Times New Roman, Times, serif;
   }
 
   .sm\:font-mono {
-    font-family: Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    font-family: Menlo, Monaco, Consolas, Liberation Mono, Courier New, monospace;
   }
 
   .sm\:font-hairline {
@@ -37053,6 +37077,10 @@ video {
     --transform-translate-x: -50%;
   }
 
+  .sm\:translate-x-1\/10 {
+    --transform-translate-x: 10%;
+  }
+
   .sm\:translate-x-1\/2 {
     --transform-translate-x: 50%;
   }
@@ -37215,6 +37243,10 @@ video {
 
   .sm\:-translate-y-1\/2 {
     --transform-translate-y: -50%;
+  }
+
+  .sm\:translate-y-1\/10 {
+    --transform-translate-y: 10%;
   }
 
   .sm\:translate-y-1\/2 {
@@ -37381,6 +37413,10 @@ video {
     --transform-translate-x: -50%;
   }
 
+  .sm\:hover\:translate-x-1\/10:hover {
+    --transform-translate-x: 10%;
+  }
+
   .sm\:hover\:translate-x-1\/2:hover {
     --transform-translate-x: 50%;
   }
@@ -37543,6 +37579,10 @@ video {
 
   .sm\:hover\:-translate-y-1\/2:hover {
     --transform-translate-y: -50%;
+  }
+
+  .sm\:hover\:translate-y-1\/10:hover {
+    --transform-translate-y: 10%;
   }
 
   .sm\:hover\:translate-y-1\/2:hover {
@@ -37709,6 +37749,10 @@ video {
     --transform-translate-x: -50%;
   }
 
+  .sm\:focus\:translate-x-1\/10:focus {
+    --transform-translate-x: 10%;
+  }
+
   .sm\:focus\:translate-x-1\/2:focus {
     --transform-translate-x: 50%;
   }
@@ -37871,6 +37915,10 @@ video {
 
   .sm\:focus\:-translate-y-1\/2:focus {
     --transform-translate-y: -50%;
+  }
+
+  .sm\:focus\:translate-y-1\/10:focus {
+    --transform-translate-y: 10%;
   }
 
   .sm\:focus\:translate-y-1\/2:focus {
@@ -48366,15 +48414,15 @@ video {
   }
 
   .md\:font-sans {
-    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica Neue, Arial, Noto Sans, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji;
   }
 
   .md\:font-serif {
-    font-family: Georgia, Cambria, "Times New Roman", Times, serif;
+    font-family: Georgia, Cambria, Times New Roman, Times, serif;
   }
 
   .md\:font-mono {
-    font-family: Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    font-family: Menlo, Monaco, Consolas, Liberation Mono, Courier New, monospace;
   }
 
   .md\:font-hairline {
@@ -55839,6 +55887,10 @@ video {
     --transform-translate-x: -50%;
   }
 
+  .md\:translate-x-1\/10 {
+    --transform-translate-x: 10%;
+  }
+
   .md\:translate-x-1\/2 {
     --transform-translate-x: 50%;
   }
@@ -56001,6 +56053,10 @@ video {
 
   .md\:-translate-y-1\/2 {
     --transform-translate-y: -50%;
+  }
+
+  .md\:translate-y-1\/10 {
+    --transform-translate-y: 10%;
   }
 
   .md\:translate-y-1\/2 {
@@ -56167,6 +56223,10 @@ video {
     --transform-translate-x: -50%;
   }
 
+  .md\:hover\:translate-x-1\/10:hover {
+    --transform-translate-x: 10%;
+  }
+
   .md\:hover\:translate-x-1\/2:hover {
     --transform-translate-x: 50%;
   }
@@ -56329,6 +56389,10 @@ video {
 
   .md\:hover\:-translate-y-1\/2:hover {
     --transform-translate-y: -50%;
+  }
+
+  .md\:hover\:translate-y-1\/10:hover {
+    --transform-translate-y: 10%;
   }
 
   .md\:hover\:translate-y-1\/2:hover {
@@ -56495,6 +56559,10 @@ video {
     --transform-translate-x: -50%;
   }
 
+  .md\:focus\:translate-x-1\/10:focus {
+    --transform-translate-x: 10%;
+  }
+
   .md\:focus\:translate-x-1\/2:focus {
     --transform-translate-x: 50%;
   }
@@ -56657,6 +56725,10 @@ video {
 
   .md\:focus\:-translate-y-1\/2:focus {
     --transform-translate-y: -50%;
+  }
+
+  .md\:focus\:translate-y-1\/10:focus {
+    --transform-translate-y: 10%;
   }
 
   .md\:focus\:translate-y-1\/2:focus {
@@ -67152,15 +67224,15 @@ video {
   }
 
   .lg\:font-sans {
-    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica Neue, Arial, Noto Sans, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji;
   }
 
   .lg\:font-serif {
-    font-family: Georgia, Cambria, "Times New Roman", Times, serif;
+    font-family: Georgia, Cambria, Times New Roman, Times, serif;
   }
 
   .lg\:font-mono {
-    font-family: Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    font-family: Menlo, Monaco, Consolas, Liberation Mono, Courier New, monospace;
   }
 
   .lg\:font-hairline {
@@ -74625,6 +74697,10 @@ video {
     --transform-translate-x: -50%;
   }
 
+  .lg\:translate-x-1\/10 {
+    --transform-translate-x: 10%;
+  }
+
   .lg\:translate-x-1\/2 {
     --transform-translate-x: 50%;
   }
@@ -74787,6 +74863,10 @@ video {
 
   .lg\:-translate-y-1\/2 {
     --transform-translate-y: -50%;
+  }
+
+  .lg\:translate-y-1\/10 {
+    --transform-translate-y: 10%;
   }
 
   .lg\:translate-y-1\/2 {
@@ -74953,6 +75033,10 @@ video {
     --transform-translate-x: -50%;
   }
 
+  .lg\:hover\:translate-x-1\/10:hover {
+    --transform-translate-x: 10%;
+  }
+
   .lg\:hover\:translate-x-1\/2:hover {
     --transform-translate-x: 50%;
   }
@@ -75115,6 +75199,10 @@ video {
 
   .lg\:hover\:-translate-y-1\/2:hover {
     --transform-translate-y: -50%;
+  }
+
+  .lg\:hover\:translate-y-1\/10:hover {
+    --transform-translate-y: 10%;
   }
 
   .lg\:hover\:translate-y-1\/2:hover {
@@ -75281,6 +75369,10 @@ video {
     --transform-translate-x: -50%;
   }
 
+  .lg\:focus\:translate-x-1\/10:focus {
+    --transform-translate-x: 10%;
+  }
+
   .lg\:focus\:translate-x-1\/2:focus {
     --transform-translate-x: 50%;
   }
@@ -75443,6 +75535,10 @@ video {
 
   .lg\:focus\:-translate-y-1\/2:focus {
     --transform-translate-y: -50%;
+  }
+
+  .lg\:focus\:translate-y-1\/10:focus {
+    --transform-translate-y: 10%;
   }
 
   .lg\:focus\:translate-y-1\/2:focus {
@@ -85938,15 +86034,15 @@ video {
   }
 
   .xl\:font-sans {
-    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica Neue, Arial, Noto Sans, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji;
   }
 
   .xl\:font-serif {
-    font-family: Georgia, Cambria, "Times New Roman", Times, serif;
+    font-family: Georgia, Cambria, Times New Roman, Times, serif;
   }
 
   .xl\:font-mono {
-    font-family: Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    font-family: Menlo, Monaco, Consolas, Liberation Mono, Courier New, monospace;
   }
 
   .xl\:font-hairline {
@@ -93411,6 +93507,10 @@ video {
     --transform-translate-x: -50%;
   }
 
+  .xl\:translate-x-1\/10 {
+    --transform-translate-x: 10%;
+  }
+
   .xl\:translate-x-1\/2 {
     --transform-translate-x: 50%;
   }
@@ -93573,6 +93673,10 @@ video {
 
   .xl\:-translate-y-1\/2 {
     --transform-translate-y: -50%;
+  }
+
+  .xl\:translate-y-1\/10 {
+    --transform-translate-y: 10%;
   }
 
   .xl\:translate-y-1\/2 {
@@ -93739,6 +93843,10 @@ video {
     --transform-translate-x: -50%;
   }
 
+  .xl\:hover\:translate-x-1\/10:hover {
+    --transform-translate-x: 10%;
+  }
+
   .xl\:hover\:translate-x-1\/2:hover {
     --transform-translate-x: 50%;
   }
@@ -93901,6 +94009,10 @@ video {
 
   .xl\:hover\:-translate-y-1\/2:hover {
     --transform-translate-y: -50%;
+  }
+
+  .xl\:hover\:translate-y-1\/10:hover {
+    --transform-translate-y: 10%;
   }
 
   .xl\:hover\:translate-y-1\/2:hover {
@@ -94067,6 +94179,10 @@ video {
     --transform-translate-x: -50%;
   }
 
+  .xl\:focus\:translate-x-1\/10:focus {
+    --transform-translate-x: 10%;
+  }
+
   .xl\:focus\:translate-x-1\/2:focus {
     --transform-translate-x: 50%;
   }
@@ -94229,6 +94345,10 @@ video {
 
   .xl\:focus\:-translate-y-1\/2:focus {
     --transform-translate-y: -50%;
+  }
+
+  .xl\:focus\:translate-y-1\/10:focus {
+    --transform-translate-y: 10%;
   }
 
   .xl\:focus\:translate-y-1\/2:focus {

@@ -608,6 +608,7 @@ module.exports = {
       ...negative(theme('spacing')),
       '-full': '-100%',
       '-1/2': '-50%',
+      '1/10': '10%',
       '1/2': '50%',
       full: '100%',
     }),
