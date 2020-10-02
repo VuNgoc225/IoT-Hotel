@@ -1,17 +1,28 @@
-import React from 'react';
-import { Home } from './pages/Home'
+import React from "react";
+import { BrowserRouter as Router, Switch, Route } from "react-router-dom";
+
+import { Home } from "./pages/Home";
+import { Header } from "./pages/headers";
+import { Example } from "./pages/examples";
 
 function App() {
-  return (
-    <div className="">
-      <nav className="h-120 py-4 bg-blue-500 flex justify-center">
-        <a href="/">
-          <img className="h-10" src="/logo-mansion.png" alt="Logo" />
-        </a>
-      </nav>
-      <Home />
-    </div>
-  );
+    return (
+        <Router>
+            <Header />
+            <Switch>
+                <Route exact path="/">
+                    <div className="">
+                        <Home />
+                    </div>
+                </Route>
+                <Route path="/examples">
+                    <div className="">
+                        <Example />
+                    </div>
+                </Route>
+            </Switch>
+        </Router>
+    );
 }
 
 export default App;
