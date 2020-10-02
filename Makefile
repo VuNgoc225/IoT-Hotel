@@ -2,8 +2,17 @@ dev:
 	docker-compose up -d
 	docker-compose exec web php -S 0.0.0.0:3000 -t /var/www/mansions_smart_hotel/public
 
+socket:
+	docker-compose exec web php artisan websockets:serve --port=6001
+
+socket-daemon:
+	docker-compose exec -T web bash -c 'php artisan websockets:serve --port=6001 > /dev/null &'
+
 front:
 	docker-compose exec frontend bash -c "npm install && npm run start"
+
+front-bash:
+	docker-compose exec frontend bash
 
 front-deploy:
 	docker-compose exec frontend bash -c "npm install && npm run build"

@@ -1,7 +1,6 @@
 import React from 'react'
 import { useDispatch } from 'react-redux'
-import { toggleLight } from '../pages/Home/homeSlice'
-
+import * as actionTypes from '../actionTypes'
 
 type ToggleButtonProps = {
     status: boolean,
@@ -10,7 +9,7 @@ type ToggleButtonProps = {
     cmd_topics?: string
 }
 
-export function ToggleButton(props: ToggleButtonProps){
+function ToggleButton(props: ToggleButtonProps){
     let btn_text = "Off";
     let classes = "bg-red-500 hover:bg-red-600 px-4 py-2 text-white rounded-md font-bold"
     let dispatch = useDispatch()
@@ -19,12 +18,18 @@ export function ToggleButton(props: ToggleButtonProps){
         btn_text = "On"
         classes = "bg-green-500 hover:bg-green-600 px-4 py-2 text-white rounded-md font-bold"
     }
-    const onToggleClicked = () => dispatch(toggleLight({
-        topic: props.cmd_topic,
-        status: props.status ? '1' : '0',
-        topics: props.cmd_topics,
-        topic_type: props.toggle_rgb ? 'toggle_rgb': ''
-    }))
+    const onToggleClicked = () => {
+        dispatch({
+            type: actionTypes.CONTROL_DEVICE,
+            payload: {
+                topic: props.cmd_topic,
+                status: props.status ? '1' : '0',
+                topics: props.cmd_topics,
+                topic_type: props.toggle_rgb ? 'toggle_rgb': ''
+            }
+        
+        })
+    }
 
     return(
         <button 
@@ -36,3 +41,5 @@ export function ToggleButton(props: ToggleButtonProps){
         </button>
     )
 }
+
+export default ToggleButton

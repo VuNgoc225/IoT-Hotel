@@ -2,9 +2,10 @@
 
 namespace App\Services;
 
-use App\Models\DeviceTopic;
 use App\Models\Device;
+use App\Models\DeviceTopic;
 use Illuminate\Support\Str;
+use App\Services\WebsocketService;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Redis;
 
@@ -101,9 +102,12 @@ class  MQTTClient
         $mqtt->connect();
 
         $device_topics = DeviceTopic::all();
+        $websocketService = new WebsocketService;
+
         foreach ($device_topics as $device_topic){
-            $mqtt->subscribe($device_topic->stt_topic, function ($topic, $message) {
+            $mqtt->subscribe($device_topic->stt_topic, function ($topic, $message) use($device_topic, $websocketService) {
                 Redis::set($topic, $message);
+                $websocketService->send($device_topic->device_id, $topic, $message);
                 Log::channel('mqtt')->debug("topic: $topic, msg: $message");
             }, 0);
         }
