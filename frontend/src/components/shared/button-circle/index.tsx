@@ -17,7 +17,7 @@ export function ButtonCircle(props: ButtonCircle) {
   }
 
   return (
-    <div className="w-fit-content text-center">
+    <div className="w-fit-content text-center flex items-center justify-center flex-col">
       <button
         className="flex items-center justify-center w-16 h-16 rounded-full border-1 focus:outline-none"
         style={{

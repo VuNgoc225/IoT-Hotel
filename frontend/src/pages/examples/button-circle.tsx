@@ -10,7 +10,7 @@ import { RelaxIcon } from '../../components/shared/icons/relax';
 export function ButtonCircleExample() {
   return (
     <div className="grid grid-flow-col grid-cols-3 grid-rows-3 gap-4 p-4">
-      <div>
+      <div className="flex items-center justify-center">
         <ButtonCircle
           icon={MoonIcon({ color: '' })}
           activeIcon={MoonIcon({ color: '#FFFFFF' })}
@@ -18,7 +18,7 @@ export function ButtonCircleExample() {
           text="Sleeping"
         />
       </div>
-      <div>
+      <div className="flex items-center justify-center">
         <ButtonCircle
           icon={RelaxIcon({
             color: '#64D5FC',
@@ -28,7 +28,7 @@ export function ButtonCircleExample() {
           text="Relax"
         />
       </div>
-      <div>
+      <div className="flex items-center justify-center">
         <ButtonCircle
           icon={CinemaIcon({
             color: '',
@@ -38,7 +38,7 @@ export function ButtonCircleExample() {
           text="Cinema"
         />
       </div>
-      <div>
+      <div className="flex items-center justify-center">
         <ButtonCircle
           icon={CleanUpIcon({
             color: '',
@@ -48,7 +48,7 @@ export function ButtonCircleExample() {
           text="Clean Up"
         />
       </div>
-      <div>
+      <div className="flex items-center justify-center">
         <ButtonCircle
           icon={EmergencyIcon({
             color: '',
@@ -58,7 +58,7 @@ export function ButtonCircleExample() {
           text="Emergency"
         />
       </div>
-      <div>
+      <div className="flex items-center justify-center">
         <ButtonCircle
           icon={DisturbIcon({
             color: '',
