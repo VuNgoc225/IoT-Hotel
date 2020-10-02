@@ -1,0 +1,1 @@
+export const EQUIPMENT_INFO_ID = "equipment_info_id"

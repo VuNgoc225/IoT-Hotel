@@ -1,0 +1,3 @@
+export const FETCH_DEVICES = "FETCH_DEVICES" 
+export const SET_DEVICES = "SET_DEVICES" 
+export const CONTROL_DEVICE = "CONTROL_DEVICE" 

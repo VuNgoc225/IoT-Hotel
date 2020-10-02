@@ -1,0 +1,35 @@
+type IDevice = {
+    id: number,
+    name: string,
+    type: string,
+    equipment_info_id: number,
+    tag_name: string,
+    created_at: string,
+    updated_at: string,
+    topics: Array<DeviceTopic>,
+ }
+ 
+ type IDeviceTopic = {
+    stt_topic: string,
+    cmd_topic: string,
+    type: string,
+    status: string | null,
+    device_id: number,
+}
+
+interface IDeviceTopicOnOff{
+    status: boolean,
+    cmd_topic: string,
+}
+
+type ICmd = {
+    topic: string | undefined,
+    status: string,
+    topics?: Array<{topic: string | undefined, value: string | undefined}> | string,
+    topic_type: string | undefined
+}
+
+type IActionType = {
+    type: string,
+    payload: any
+}
