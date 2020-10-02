@@ -1,14 +1,16 @@
+import { connect } from 'react-redux'
+import Pusher from "pusher-js";
 import React from 'react';
-import Pusher from "pusher-js"
+import { DEVICE_BACKEND_STATUS_UPDATED } from "../../actionTypes";
 
 interface State {
 }
 
 interface Props {
-
+  backendStatusUpdated: Function
 }
 
-export default class WebSocket extends React.Component<Props, State> {
+class WebSocket extends React.Component<Props, State> {
   constructor(props: Props) {
     super(props);
 
@@ -20,13 +22,13 @@ export default class WebSocket extends React.Component<Props, State> {
     const pusher = new Pusher(
       'your-pusher-key',
       {
-        wsHost: `localhost`,
+        wsHost: `${process.env.REACT_APP_BACKEND_WEBSOCKET_DOMAIN}`,
         wsPort: 6001,
         forceTLS: false,
         wssPort: 6001,
         wsPath: '',
         disableStats: true,
-        authEndpoint: 'http://localhost:8000/laravel-websockets/auth',
+        authEndpoint: `${process.env.REACT_APP_BACKEND_URL}/laravel-websockets/auth`,
         auth: {
           headers: {
             'X-CSRF-Token': "RinqsXXnPwNq5mJ8cut3b7ke6Jf17WYMpU8o0WeR",
@@ -37,10 +39,13 @@ export default class WebSocket extends React.Component<Props, State> {
       }
     );
 
-    pusher.subscribe('Devices.1')
+    for (let index = 1; index < 15; index++) {
+      pusher.subscribe(`Devices.${index}`)
       .bind('updated', (data) => {
+        this.props.backendStatusUpdated(data);
         console.log(`Received: `, data);
       });
+    }
 
     pusher.bind('connected', () => {
       console.log(`Connected!`);
@@ -59,3 +64,20 @@ export default class WebSocket extends React.Component<Props, State> {
     );
   }
 }
+
+function mapStateToProps(state: any){
+  const { devices } = state.deviceReducer;
+  return {
+    devices: devices ? devices : []
+  }
+}
+
+const mapDispatchToProps = (dispatch: any) => {
+  return {
+    backendStatusUpdated: (data) => {
+      dispatch({ type: DEVICE_BACKEND_STATUS_UPDATED, payload: data})
+    }
+  }
+}
+
+export default connect(mapStateToProps, mapDispatchToProps)(WebSocket);

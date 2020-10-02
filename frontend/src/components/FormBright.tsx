@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react'
 import { useDispatch } from 'react-redux'
-import { toggleLight } from '../pages/Home/homeSlice'
+import * as actionTypes from '../actionTypes'
 
 export interface FormBrightProps{
     bright: string | null,
@@ -8,7 +8,7 @@ export interface FormBrightProps{
     status: boolean,
 }
 
-export function FormBright(props: FormBrightProps){
+function FormBright(props: FormBrightProps){
     const [ bright, setBright ] = useState("0")
     let dispatch = useDispatch()
     let classesInput = "border-2 py-2 px-2 rounded-md w-20"
@@ -20,11 +20,15 @@ export function FormBright(props: FormBrightProps){
 
     const onBrightChange = (e: React.FormEvent<HTMLInputElement>) => setBright(e.currentTarget.value)
     const onSetBright = () => {
-        dispatch(toggleLight({
-            topic: props.cmd_topic,
-            status: bright,
-            topic_type: 'integer_100',
-        }))        
+        dispatch({
+            type: actionTypes.CONTROL_DEVICE,
+            payload: {
+                topic: props.cmd_topic,
+                status: bright,
+                topic_type: 'integer_100',    
+            }
+        
+        })
     }
     useEffect(() => {
         setBright(props.bright ? props.bright : "0")
@@ -51,3 +55,4 @@ export function FormBright(props: FormBrightProps){
         </div>
     )
 }
+export default FormBright

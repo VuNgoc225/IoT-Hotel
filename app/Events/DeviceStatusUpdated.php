@@ -33,7 +33,8 @@ class DeviceStatusUpdated implements ShouldBroadcast
   public function broadcastWith()
   {
     return [
-      "device_id" => $this->device_id,
+      "id" => $this->device_id,
+      "stt_topic" => $this->stt_topic,
       "status" => $this->message,
     ];
   }
