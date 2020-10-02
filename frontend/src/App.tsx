@@ -1,5 +1,6 @@
 import React from 'react';
-import { Home } from './pages/Home'
+import WebSocket from './components/WebSocket/WebSocket'
+import Home from './pages/Home'
 
 function App() {
   return (
@@ -9,6 +10,7 @@ function App() {
           <img className="h-10" src="/logo-mansion.png" alt="Logo" />
         </a>
       </nav>
+      <WebSocket />
       <Home />
     </div>
   );
