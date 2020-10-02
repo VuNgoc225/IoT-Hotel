@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from 'react'
-import { useDispatch } from 'react-redux'
 
 interface FormRgbProps{
     red_status: string | null | undefined,
@@ -23,7 +22,6 @@ export function FormRgb(props: FormRgbProps){
         inputClasses += " cursor-not-allowed"
         classesSetBtn += " bg-blue-700 text-gray-300 cursor-not-allowed"
     }
-    let dispatch = useDispatch()
 
     const onRedBrightChange = (e: React.FormEvent<HTMLInputElement>) => setRedBright(e.currentTarget.value)
     const onGreenBrightChange = (e: React.FormEvent<HTMLInputElement>) => setGreenBright(e.currentTarget.value)
