@@ -1,4 +1,5 @@
 import React from 'react';
+import { AccordionData } from '../../components/shared/accordion';
 import {
   ButtonCircle,
   ButtonCircleData,
@@ -64,8 +65,9 @@ export function Scenario(): JSX.Element {
     },
   ];
 
-  function handleChangeOpen(): void {
+  function handleChangeOpen(data: AccordionData): void {
     // TODO:
+    console.log('clicked', data);
   }
 
   return (

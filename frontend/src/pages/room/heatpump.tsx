@@ -1,5 +1,5 @@
 import React from 'react';
-import { Toggle } from '../../components/shared/toggle';
+import { Toggle, ToggleData } from '../../components/shared/toggle';
 
 import './heatpump.scss';
 
@@ -24,13 +24,17 @@ export function Heatpump(): JSX.Element {
     },
   ];
 
+  function onChangeToggle(data: ToggleData) {
+    console.log('on change toggle', data);
+  }
+
   return (
     <div className="heatpump">
       {bathRooms.map(({ name, isOpen }, idx) => {
         return (
           <div key={idx} className="item">
             <div className="name">{name}</div>
-            <Toggle checked={isOpen} />
+            <Toggle checked={isOpen} onChange={onChangeToggle} />
           </div>
         );
       })}
