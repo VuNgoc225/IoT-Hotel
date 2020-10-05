@@ -26,7 +26,7 @@ export function Scenario(): JSX.Element {
         color: '#64D5FC',
       }),
       activeIcon: RelaxIcon({ color: '' }),
-      isActive: false,
+      isActive: true,
       text: 'Relax',
       borderColor: '#CA99FF',
     },

@@ -1,0 +1,35 @@
+.button-circle {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  width: fit-content;
+  text-align: center;
+
+  .button-circle-icon {
+    border-radius: 100%;
+    padding: 1px;
+
+    button {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 4rem;
+      height: 4rem;
+      border-radius: 9999px;
+
+      &:focus {
+        outline: 0;
+      }
+    }
+  }
+
+  .button-circle-text {
+    margin-top: 1rem;
+    p {
+      font-size: 0.875rem;
+      font-weight: 800;
+      line-height: 1.375rem;
+    }
+  }
+}

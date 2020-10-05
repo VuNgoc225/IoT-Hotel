@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
 
+import './index.scss';
+
 export interface ToggleData {
   checkedLabel?: string;
   uncheckedLabel?: string;
@@ -27,16 +29,13 @@ export function Toggle(props: ToggleData): JSX.Element {
   }
 
   return (
-    <button
-      className="flex items-center border-0 focus:outline-none"
-      onClick={onToggle}
-    >
+    <button className="toggle" onClick={onToggle}>
       {props?.checkedLabel && props?.uncheckedLabel && (
-        <p className="mr-3 mb-0 text-sm">{label}</p>
+        <p className="label">{label}</p>
       )}
 
       <div
-        className="w-12 h-6 relative rounded-full inline-block transition-all duration-200 ease-in-out"
+        className="toggle-wrap"
         style={{
           background: isToggle
             ? 'linear-gradient(106.72deg, #71E0FF 9.63%, #00BFF5 105.41%)'
@@ -46,7 +45,8 @@ export function Toggle(props: ToggleData): JSX.Element {
       >
         <span
           className={`
-            inline-block rounded-full absolute left-0 top-1/2 w-5 h-5 transform translate-y-1/10 transition-all duration-200 ease-in-out bg-white`}
+            toggle-circle
+            inline-block rounded-full absolute left-0 top-1/2 w-5 h-5 transform translate-y-1/10 transition-all duration-500 ease-in-out bg-white`}
           style={{ left: isToggle ? 'calc(100% - 1.25rem)' : '' }}
         ></span>
       </div>

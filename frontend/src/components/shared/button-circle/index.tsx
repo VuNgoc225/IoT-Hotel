@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 
+import './index.scss';
 export interface ButtonCircleData {
   isActive: boolean;
   icon: JSX.Element;
@@ -29,12 +30,10 @@ export function ButtonCircle(props: ButtonCircleData): JSX.Element {
   }
 
   return (
-    <div className="w-fit-content text-center flex items-center justify-center flex-col">
+    <div className="button-circle">
       <div
-        className="button-wrap"
+        className="button-circle-icon"
         style={{
-          borderRadius: '100%',
-          padding: '1px',
           background:
             isActive || !props.borderColor
               ? 'linear-gradient(135deg, #22C9F8 0%, #97E8FF 100%)'
@@ -42,7 +41,6 @@ export function ButtonCircle(props: ButtonCircleData): JSX.Element {
         }}
       >
         <button
-          className="flex items-center justify-center w-16 h-16 rounded-full focus:outline-none"
           style={{
             backgroundColor: isActive ? '#CFA3FF' : '#FFFFFF',
           }}
@@ -51,9 +49,8 @@ export function ButtonCircle(props: ButtonCircleData): JSX.Element {
           {icon}
         </button>
       </div>
-      <div className="mt-4">
+      <div className="button-circle-text">
         <p
-          className="text-sm font-extrabold"
           style={{
             color: !isActive ? '#333333' : '#C48EFF',
           }}
