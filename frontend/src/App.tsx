@@ -9,6 +9,7 @@ import WebSocket from './components/WebSocket/WebSocket';
 import { Example } from './pages/examples';
 import { Header } from './pages/headers';
 import Home from './pages/Home';
+import RoomPage from './pages/room/lazy';
 
 function App() {
   return (
@@ -25,6 +26,11 @@ function App() {
         <Route path="/examples">
           <div className="">
             <Example />
+          </div>
+        </Route>
+        <Route path="/room">
+          <div className="">
+            <RoomPage />
           </div>
         </Route>
       </Switch>

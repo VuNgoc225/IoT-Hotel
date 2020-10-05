@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { AccordionIcon } from './icon';
+import './index.scss';
 
 export interface AccordionData {
   title?: string;
@@ -33,25 +34,19 @@ export function Accordion(props: AccordionData): JSX.Element {
   }
 
   return (
-    <div className="flex flex-col">
-      <button
-        className={`flex p-2 items-center justify-between border-b-1 ${
-          isOpen ? '' : ''
-        }`}
-        onClick={toggleAccordion}
-      >
-        <p className="">{props.title}</p>
+    <div className="accordion">
+      <button className="title" onClick={toggleAccordion}>
+        <p className="title-text">{props.title}</p>
         <AccordionIcon isOpen={isOpen} />
       </button>
       <div
+        className="content-wrap"
         ref={content}
         style={{
           maxHeight: `${setHeight}`,
-          transition: 'max-height 0.6s ease',
         }}
-        className="overflow-hidden"
       >
-        <div className="">{props.content}</div>
+        <div className="content">{props.content}</div>
       </div>
     </div>
   );
