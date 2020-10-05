@@ -1,11 +1,14 @@
 import React from 'react';
-import { BrowserRouter as Router, Switch, Route } from 'react-router-dom';
-
-import Home from './pages/Home';
-import { Header } from './pages/headers';
-import { Example } from './pages/examples';
-
+import {
+  BrowserRouter as Router,
+  Redirect,
+  Route,
+  Switch,
+} from 'react-router-dom';
 import WebSocket from './components/WebSocket/WebSocket';
+import { Example } from './pages/examples';
+import { Header } from './pages/headers';
+import Home from './pages/Home';
 
 function App() {
   return (
@@ -18,6 +21,7 @@ function App() {
             <Home />
           </div>
         </Route>
+        <Redirect exact from="/examples" to="/examples/collapse" />
         <Route path="/examples">
           <div className="">
             <Example />

@@ -1,30 +1,35 @@
 import React, { useState } from 'react';
 
-interface Toggle {
+export interface ToggleData {
   checkedLabel?: string;
   uncheckedLabel?: string;
   checked: boolean;
+  onChange?: any;
 }
 
-export function Toggle(props: Toggle) {
+export function Toggle(props: ToggleData): JSX.Element {
   const [isToggle, setToggle] = useState(props.checked);
   const [label, setLabel] = useState(
     isToggle ? props.checkedLabel || '' : props.uncheckedLabel || ''
   );
 
-  function onChange() {
+  function onToggle() {
     setToggle(!isToggle);
     setLabel(
       !isToggle
         ? (props.checkedLabel as string)
         : (props.uncheckedLabel as string)
     );
+    props.onChange &&
+      props.onChange({
+        checked: !isToggle,
+      });
   }
 
   return (
     <button
       className="flex items-center border-0 focus:outline-none"
-      onClick={onChange}
+      onClick={onToggle}
     >
       {props?.checkedLabel && props?.uncheckedLabel && (
         <p className="mr-3 mb-0 text-sm">{label}</p>

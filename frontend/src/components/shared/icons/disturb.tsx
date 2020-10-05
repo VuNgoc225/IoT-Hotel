@@ -1,6 +1,8 @@
 import React from 'react';
+import { uniqueId } from '../../../utils/unique';
 
 export function DisturbIcon(props: { color?: string }) {
+  const id = uniqueId('icon-');
   return (
     <svg
       width="32"
@@ -11,36 +13,36 @@ export function DisturbIcon(props: { color?: string }) {
     >
       <path
         d="M9.42139 19.6632C9.2067 19.4483 9.20671 19.1001 9.4214 18.8851L12.3283 15.9749C12.5433 15.7596 12.8922 15.7596 13.1073 15.9749L16.0143 18.8851C16.229 19.1001 16.229 19.4483 16.0143 19.6633L13.1073 22.5737C12.8922 22.789 12.5433 22.789 12.3282 22.5736L9.42139 19.6632Z"
-        fill={props?.color ? props?.color : 'url(#paint0_linear)'}
+        fill={props?.color ? props?.color : `url(#${id}-0)`}
       />
       <path
-        fill-rule="evenodd"
-        clip-rule="evenodd"
+        fillRule="evenodd"
+        clipRule="evenodd"
         d="M29.2228 2.75781C30.8291 4.36562 31.8062 6.50311 31.9742 8.77577C32.1416 11.0457 31.4914 13.2972 30.1433 15.1156C29.9519 15.3738 29.6582 15.5353 29.3377 15.5588C29.0164 15.5822 28.7013 15.4652 28.4734 15.2373L25.7912 12.5517C25.4267 12.1873 25.3613 11.6269 25.6324 11.1892C25.9834 10.6232 26.1646 9.84198 26.1884 9.31874C26.2517 7.93007 25.3478 6.65409 23.8857 6.06796C22.4834 5.50546 20.941 5.83417 19.8599 6.92577C18.4791 8.3201 18.499 10.5992 19.9043 12.006L23.9093 16.0158C25.4205 17.5285 25.4205 19.99 23.9093 21.5027L14.5484 30.8634C13.8164 31.596 12.8428 32 11.8068 32C10.7713 32 9.79764 31.596 9.06522 30.8632L1.13496 22.924C0.403124 22.1912 0 21.217 0 20.1806C0 19.1445 0.403124 18.1703 1.13496 17.4375L15.7427 2.82402C17.5615 1.00293 19.9771 0 22.5437 0C25.0744 0 27.4464 0.979295 29.2228 2.75781ZM13.4459 24.8879L18.3263 20.0017C18.7273 19.6007 18.7275 18.9482 18.3267 18.547L13.4453 13.6601C13.251 13.4656 12.9928 13.3586 12.7178 13.3586C12.4431 13.3586 12.1846 13.4658 11.99 13.6603L7.10858 18.547C6.70858 18.948 6.70858 19.6004 7.10897 20.0015L11.99 24.8882C12.1844 25.0824 12.443 25.1896 12.7178 25.1896C12.9928 25.1896 13.2512 25.0824 13.4459 24.8879Z"
-        fill={props?.color ? props?.color : 'url(#paint1_linear)'}
+        fill={props?.color ? props?.color : `url(#${id}-1)`}
       />
       <defs>
         <linearGradient
-          id="paint0_linear"
+          id={`${id}-0`}
           x1="-6.5"
           y1="-3.54602e-07"
           x2="32"
           y2="36"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#F94646" />
-          <stop offset="1" stop-color="#FF9797" />
+          <stop stopColor="#F94646" />
+          <stop offset="1" stopColor="#FF9797" />
         </linearGradient>
         <linearGradient
-          id="paint1_linear"
+          id={`${id}-1`}
           x1="-6.5"
           y1="-3.54602e-07"
           x2="32"
           y2="36"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#F94646" />
-          <stop offset="1" stop-color="#FF9797" />
+          <stop stopColor="#F94646" />
+          <stop offset="1" stopColor="#FF9797" />
         </linearGradient>
       </defs>
     </svg>

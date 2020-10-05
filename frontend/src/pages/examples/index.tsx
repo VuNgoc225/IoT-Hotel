@@ -5,9 +5,27 @@ import {
   Route,
   NavLink,
 } from 'react-router-dom';
-import { ButtonCircleExample } from './button-circle';
-import { CollapseExample } from './collapse';
-import { ToggleExample } from './toggle';
+
+const LazyButtonCircleExample = React.lazy(() => import('./button-circle'));
+const ButtonCircleExample = () => (
+  <React.Suspense fallback="loading...">
+    <LazyButtonCircleExample />
+  </React.Suspense>
+);
+
+const LazyToggleExample = React.lazy(() => import('./toggle'));
+const ToggleExample = () => (
+  <React.Suspense fallback="loading...">
+    <LazyToggleExample />
+  </React.Suspense>
+);
+
+const LazyCollapseExample = React.lazy(() => import('./collapse'));
+const CollapseExample = () => (
+  <React.Suspense fallback="loading...">
+    <LazyCollapseExample />
+  </React.Suspense>
+);
 
 export function Example() {
   return (
