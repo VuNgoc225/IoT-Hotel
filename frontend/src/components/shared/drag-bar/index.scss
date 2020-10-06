@@ -2,23 +2,23 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  .seekbar-wrap {
+  .share-drag-bar-seekbar-wrap {
     padding: 0.5rem 0;
     background: transparent;
     width: 100%;
     cursor: pointer;
-    .seekbar {
+    .share-drag-bar-seekbar {
       display: flex;
       align-items: center;
       height: 0.25rem;
       border-radius: 10px;
       background: #efefef;
-      .fill {
+      .share-drag-bar-fill {
         height: 0.25rem;
         background: linear-gradient(106.72deg, #71e0ff 9.63%, #00bff5 105.41%);
         border-radius: 10px;
       }
-      .handle {
+      .share-drag-bar-handle {
         width: 1rem;
         height: 1rem;
         background: linear-gradient(106.72deg, #71e0ff 9.63%, #00bff5 105.41%);

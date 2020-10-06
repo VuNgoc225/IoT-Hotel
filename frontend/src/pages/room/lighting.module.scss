@@ -20,6 +20,15 @@
       text-align: -webkit-right;
     }
   }
+
+  .picker {
+    .name {
+      color: #333333;
+      font-size: 0.875rem;
+      line-height: 1.375rem;
+      margin: 1rem 0;
+    }
+  }
 }
 
 @media only screen and (min-width: 1024px) {
