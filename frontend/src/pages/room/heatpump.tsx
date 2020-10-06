@@ -24,8 +24,9 @@ export function Heatpump(): JSX.Element {
     },
   ];
 
-  function onChangeToggle(data: ToggleData) {
-    console.log('on change toggle', data);
+  function onChangeToggle(data: ToggleData, idx: number): void {
+    // TODO:
+    // console.log('on change toggle', data);
   }
 
   return (
@@ -34,7 +35,10 @@ export function Heatpump(): JSX.Element {
         return (
           <div key={idx} className={styles.item}>
             <div className={styles.name}>{name}</div>
-            <Toggle checked={isOpen} onChange={onChangeToggle} />
+            <Toggle
+              checked={isOpen}
+              onChange={(data) => onChangeToggle(data, idx)}
+            />
           </div>
         );
       })}

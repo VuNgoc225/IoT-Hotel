@@ -67,7 +67,7 @@ export function Scenario(): JSX.Element {
 
   function handleChangeOpen(data: AccordionData): void {
     // TODO:
-    console.log('clicked', data);
+    // console.log('clicked', data);
   }
 
   return (
