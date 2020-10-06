@@ -30,9 +30,9 @@ export function ButtonCircle(props: ButtonCircleData): JSX.Element {
   }
 
   return (
-    <div className="button-circle">
+    <div className="share-button-circle">
       <div
-        className="button-circle-icon"
+        className="share-button-circle-icon"
         style={{
           background:
             isActive || !props.borderColor
@@ -40,23 +40,12 @@ export function ButtonCircle(props: ButtonCircleData): JSX.Element {
               : props.borderColor,
         }}
       >
-        <button
-          style={{
-            backgroundColor: isActive ? '#CFA3FF' : '#FFFFFF',
-          }}
-          onClick={onClick}
-        >
+        <button className={isActive ? 'active' : ''} onClick={onClick}>
           {icon}
         </button>
       </div>
-      <div className="button-circle-text">
-        <p
-          style={{
-            color: !isActive ? '#333333' : '#C48EFF',
-          }}
-        >
-          {props.text}
-        </p>
+      <div className="share-button-circle-text">
+        <p className={isActive ? 'active' : ''}>{props.text}</p>
       </div>
     </div>
   );

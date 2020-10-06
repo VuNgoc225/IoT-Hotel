@@ -1,4 +1,4 @@
-.toggle {
+.share-toggle {
   display: flex;
   align-items: center;
   border-width: 0;
@@ -6,13 +6,13 @@
     outline: 0;
   }
 
-  .label {
+  .share-toggle-label {
     margin-right: 0.75rem;
     margin-bottom: 0;
     font-size: 0.875rem;
   }
 
-  .toggle-wrap {
+  .share-toggle-wrap {
     position: relative;
     transition-duration: 300ms;
     transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
@@ -21,7 +21,13 @@
     height: 1.5rem;
     display: inline-block;
     border-radius: 9999px;
-    .toggle-circle {
+    background: #efefef;
+
+    &.active {
+      background: linear-gradient(106.72deg, #71e0ff 9.63%, #00bff5 105.41%);
+    }
+
+    .share-toggle-circle {
       transition-duration: 300ms;
       transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
       transition-property: all;
@@ -33,6 +39,10 @@
       display: inline-block;
       border-radius: 9999px;
       background-color: #fff;
+
+      &.active {
+        left: calc(100% - 1.25rem);
+      }
     }
   }
 }

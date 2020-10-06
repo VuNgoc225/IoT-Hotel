@@ -1,7 +1,7 @@
 import React from 'react';
 import { Toggle, ToggleData } from '../../components/shared/toggle';
 
-import './heatpump.scss';
+import styles from './heatpump.module.scss';
 
 interface BathRoom {
   name: string;
@@ -29,11 +29,11 @@ export function Heatpump(): JSX.Element {
   }
 
   return (
-    <div className="heatpump">
+    <div className={styles.heatpump}>
       {bathRooms.map(({ name, isOpen }, idx) => {
         return (
-          <div key={idx} className="item">
-            <div className="name">{name}</div>
+          <div key={idx} className={styles.item}>
+            <div className={styles.name}>{name}</div>
             <Toggle checked={isOpen} onChange={onChangeToggle} />
           </div>
         );

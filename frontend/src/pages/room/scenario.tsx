@@ -11,7 +11,7 @@ import { EmergencyIcon } from '../../components/shared/icons/emergency';
 import { MoonIcon } from '../../components/shared/icons/moon';
 import { RelaxIcon } from '../../components/shared/icons/relax';
 
-import './scenario.scss';
+import styles from './scenario.module.scss';
 
 export function Scenario(): JSX.Element {
   const buttonCircles: ButtonCircleData[] = [
@@ -71,11 +71,11 @@ export function Scenario(): JSX.Element {
   }
 
   return (
-    <div className="scenario">
+    <div className={styles.scenario}>
       {buttonCircles.map(
         ({ icon, activeIcon, isActive, text, borderColor }, idx) => {
           return (
-            <div className="item" key={idx}>
+            <div className={styles.item} key={idx}>
               <ButtonCircle
                 icon={icon}
                 activeIcon={activeIcon}

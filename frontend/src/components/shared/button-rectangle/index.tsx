@@ -15,7 +15,7 @@ export function ButtonRectangle(props: any): JSX.Element {
 
   return (
     <button
-      className={`button-rectangle ${props.isActive ? 'active' : ''}`}
+      className={`share-button-rectangle ${props.isActive ? 'active' : ''}`}
       onClick={onClick}
     >
       {props.text}

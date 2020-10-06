@@ -1,4 +1,4 @@
-.button-circle {
+.share-button-circle {
   display: flex;
   justify-content: center;
   align-items: center;
@@ -6,7 +6,7 @@
   width: fit-content;
   text-align: center;
 
-  .button-circle-icon {
+  .share-button-circle-icon {
     border-radius: 100%;
     padding: 1px;
 
@@ -17,6 +17,11 @@
       width: 4rem;
       height: 4rem;
       border-radius: 9999px;
+      background-color: #ffffff;
+
+      &.active {
+        background-color: #cfa3ff;
+      }
 
       &:focus {
         outline: 0;
@@ -24,12 +29,17 @@
     }
   }
 
-  .button-circle-text {
+  .share-button-circle-text {
     margin-top: 1rem;
     p {
       font-size: 0.875rem;
       font-weight: 800;
       line-height: 1.375rem;
+      color: #333333;
+
+      &.active {
+        color: #c48eff;
+      }
     }
   }
 }

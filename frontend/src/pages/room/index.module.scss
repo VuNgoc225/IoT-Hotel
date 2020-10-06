@@ -1,0 +1,11 @@
+.roomPage {
+  padding: 1rem;
+
+  :global .share-accordion {
+    .share-accordion-content-wrap {
+      .share-accordion-content {
+        padding: 0;
+      }
+    }
+  }
+}

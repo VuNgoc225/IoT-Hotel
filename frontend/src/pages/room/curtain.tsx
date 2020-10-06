@@ -7,7 +7,7 @@ import { CloseIcon } from '../../components/shared/icons/close';
 import { OpenIcon } from '../../components/shared/icons/open';
 import { StopIcon } from '../../components/shared/icons/stop';
 
-import './curtain.scss';
+import styles from './curtain.module.scss';
 
 export function Curtain(): JSX.Element {
   const buttonCircles: ButtonCircleData[] = [
@@ -39,11 +39,11 @@ export function Curtain(): JSX.Element {
   }
 
   return (
-    <div className="curtain">
+    <div className={styles.curtain}>
       {buttonCircles.map(
         ({ icon, activeIcon, isActive, text, borderColor }, idx) => {
           return (
-            <div className="item" key={idx}>
+            <div className={styles.item} key={idx}>
               <ButtonCircle
                 icon={icon}
                 activeIcon={activeIcon}

@@ -34,19 +34,19 @@ export function Accordion(props: AccordionData): JSX.Element {
   }
 
   return (
-    <div className="accordion">
-      <button className="title" onClick={toggleAccordion}>
-        <p className="title-text">{props.title}</p>
+    <div className="share-accordion">
+      <button className="share-accordion-title" onClick={toggleAccordion}>
+        <p className="share-accordion-title-text">{props.title}</p>
         <AccordionIcon isOpen={isOpen} />
       </button>
       <div
-        className="content-wrap"
+        className="share-accordion-content-wrap"
         ref={content}
         style={{
           maxHeight: `${setHeight}`,
         }}
       >
-        <div className="content">{props.content}</div>
+        <div className="share-accordion-content">{props.content}</div>
       </div>
     </div>
   );

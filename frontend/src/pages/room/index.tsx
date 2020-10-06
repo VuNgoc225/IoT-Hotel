@@ -6,7 +6,8 @@ import { Door } from './door';
 import { Heatpump } from './heatpump';
 import { Lighting } from './lighting';
 import { Scenario } from './scenario';
-import './index.scss';
+
+import styles from './index.module.scss';
 
 function Room(): JSX.Element {
   const menus: AccordionData[] = [
@@ -42,12 +43,21 @@ function Room(): JSX.Element {
     },
   ];
 
+  function handleChangeOpen(data: AccordionData): void {
+    // TODO:
+  }
+
   return (
-    <div className="room-page">
+    <div className={styles.roomPage}>
       {menus.map(({ title, content, isOpen }, idx) => {
         return (
           <div key={idx}>
-            <Accordion title={title} content={content} isOpen={isOpen} />
+            <Accordion
+              title={title}
+              content={content}
+              isOpen={isOpen}
+              onChange={handleChangeOpen}
+            />
           </div>
         );
       })}
