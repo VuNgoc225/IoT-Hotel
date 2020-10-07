@@ -4,7 +4,7 @@ import { DragBar } from '../../components/shared/drag-bar';
 import { Toggle } from '../../components/shared/toggle'
 import * as actionTypes from '../../actionTypes'
 import styles from './light-bright.module.scss'
-import { RGB_LIGHT } from '../../constants'
+import { INTEGER_100, RGB_LIGHT } from '../../constants'
 
 
 type BrightLight = {
@@ -21,6 +21,11 @@ function BrightLight(props: BrightLight){
         return cmd_toggle + ',' + topic.cmd_topic;
     }, '')
     let status = device_topic_onoffs.every(dt_onoff => dt_onoff.status === '0') ? false : true;
+
+    let device_topic_bright: IDeviceTopic | undefined;
+    device_topic_bright = props.device.topics.find(dt => dt.type === INTEGER_100)
+    let bright = device_topic_bright?.status ? parseInt(device_topic_bright?.status) / 100 : 0;
+    
     const onToggleClicked = (data) => {
         dispatch({
             type: actionTypes.CONTROL_DEVICE,
@@ -36,14 +41,26 @@ function BrightLight(props: BrightLight){
 
     const onChangeDragBar = (data) => {
         console.log("onToggleClicked", data.ratio);
+        let new_bright = parseInt(data.ratio) | 0;
+
+        dispatch({
+            type: actionTypes.CONTROL_DEVICE,
+            payload: {
+                topic: device_topic_bright?.cmd_topic,
+                status: new_bright,
+                topic_type: 'integer_100',
+            }
+        })
     }
+    console.log("bright", bright);
+    
     return(
         <div className={styles.lighting}>
             <div className={styles.item}>
                 <div className={styles.name}>Light 02</div>
                 <div className={styles.drag}>
                     <DragBar
-                    ratio={0.5}
+                    ratio={bright}
                     color={'linear-gradient(106.72deg, #71e0ff 9.63%, #00bff5 105.41%)'}
                     onChange={(data) => onChangeDragBar(data)}
                     />
