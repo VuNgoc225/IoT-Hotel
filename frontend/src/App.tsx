@@ -9,6 +9,7 @@ import WebSocket from './components/WebSocket/WebSocket';
 import { Example } from './pages/examples';
 import { Header } from './pages/header';
 import Home from './pages/Home';
+import RealRoomPage from './pages/real-room/lazy';
 import RoomPage from './pages/room/lazy';
 
 function App() {
@@ -31,6 +32,12 @@ function App() {
         <Route path="/room">
           <div className="">
             <RoomPage />
+          </div>
+        </Route>
+        <Route path="/real-room">
+          <div className="">
+            <WebSocket />
+            <RealRoomPage />
           </div>
         </Route>
       </Switch>

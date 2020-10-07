@@ -42,7 +42,7 @@ export function DragBar(props: DragBarData): JSX.Element {
     const fill = getElementById(`${id}-fill`);
     props.onChange &&
       props.onChange({
-        ratio: fill.style.width,
+        ratio: fill.style.width.replace('%', ''),
       });
   }
 
