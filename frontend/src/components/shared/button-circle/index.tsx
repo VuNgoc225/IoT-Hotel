@@ -1,27 +1,49 @@
 import React, { useEffect, useState } from 'react';
-
+import { createUseStyles } from 'react-jss';
 import './index.scss';
+
 export interface ButtonCircleData {
   isActive: boolean;
-  icon: JSX.Element;
-  activeIcon: JSX.Element;
+  icon: any;
   borderColor?: string;
+  color?: string;
+  activeColor?: string;
   text?: string;
   onChange?: any;
 }
 
+const getColor = (color) => {
+  return color ? ({ fill: color } as any) : {};
+};
+
+const useStyles = (props) =>
+  createUseStyles({
+    svg: {
+      '& svg': {
+        '& path': { ...getColor(props?.color) },
+        '& g': { ...getColor(props?.color) },
+      },
+    },
+    activeSvg: {
+      '& svg': {
+        '& path': { ...getColor(props?.activeColor) },
+        '& g': {
+          fill: { ...getColor(props?.activeColor) },
+        },
+      },
+    },
+  })();
+
 export function ButtonCircle(props: ButtonCircleData): JSX.Element {
   const [isActive, setActive] = useState(props.isActive);
-  const [icon, setIcon] = useState(isActive ? props.activeIcon : props.icon);
+  const classes = useStyles(props);
 
   useEffect(() => {
     setActive(props.isActive);
-    setIcon(props.isActive ? props.activeIcon : props.icon);
   }, [props.isActive]); // eslint-disable-line react-hooks/exhaustive-deps
 
   function onClick() {
     setActive(!isActive);
-    setIcon(isActive ? props.icon : props.activeIcon);
     props.onChange &&
       props.onChange({
         isActive: !isActive,
@@ -41,7 +63,9 @@ export function ButtonCircle(props: ButtonCircleData): JSX.Element {
         }}
       >
         <button className={isActive ? 'active' : ''} onClick={onClick}>
-          {icon}
+          <div className={!isActive ? classes.svg : classes.activeSvg}>
+            {props.icon}
+          </div>
         </button>
       </div>
       <div className="share-button-circle-text">
