@@ -1,0 +1,16 @@
+.share-button-rectangle {
+  color: #979797;
+  background-color: #ffffff;
+  font-size: 0.8125rem;
+  line-height: 1.375rem;
+  text-align: center;
+  border-radius: 0.25rem;
+  border: 1px solid #979797;
+  width: 4.875rem;
+  height: 2rem;
+
+  &.active {
+    color: #ffffff;
+    background: linear-gradient(106.72deg, #71e0ff 9.63%, #00bff5 105.41%);
+  }
+}

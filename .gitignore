@@ -14,3 +14,4 @@ yarn-error.log
 dockers/mysql/*
 dockers/rabbitmq/*
 .idea/*
+.vscode/*

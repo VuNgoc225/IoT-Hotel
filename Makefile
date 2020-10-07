@@ -9,13 +9,13 @@ socket-daemon:
 	docker-compose exec -T web bash -c 'php artisan websockets:serve --port=6001 > /dev/null &'
 
 front:
-	docker-compose exec frontend bash -c "npm install && npm run start"
+	docker-compose exec frontend bash -c "npm install && npm rebuild node-sass && npm run start"
 
 front-bash:
 	docker-compose exec frontend bash
 
 front-deploy:
-	docker-compose exec frontend bash -c "npm install && npm run build"
+	docker-compose exec frontend bash -c "npm install && npm rebuild node-sass && npm run build"
 
 kill:
 	docker-compose kill
