@@ -3,31 +3,32 @@ import {
   ButtonCircle,
   ButtonCircleData,
 } from '../../components/shared/button-circle';
-import { CloseIcon } from '../../components/shared/icons/close';
-import { OpenIcon } from '../../components/shared/icons/open';
-import { StopIcon } from '../../components/shared/icons/stop';
+
+import { ReactComponent as CloseIcon } from '../../components/shared/icons/close.svg';
+import { ReactComponent as OpenIcon } from '../../components/shared/icons/open.svg';
+import { ReactComponent as StopIcon } from '../../components/shared/icons/stop.svg';
 
 import styles from './curtain.module.scss';
 
 export function Curtain(): JSX.Element {
   const buttonCircles: ButtonCircleData[] = [
     {
-      icon: OpenIcon({ color: '#64D5FC' }),
-      activeIcon: OpenIcon({ color: '' }),
+      icon: <OpenIcon />,
+      color: '#CFA3FF',
       isActive: true,
       text: 'Open',
       borderColor: 'linear-gradient(135deg, #71E0FF 0%, #00BFF5 100%)',
     },
     {
-      icon: CloseIcon({ color: '' }),
-      activeIcon: CloseIcon({ color: '#FFFFFF' }),
+      icon: <CloseIcon />,
+      activeColor: '#FFFFFF',
       isActive: false,
       text: 'Close',
       borderColor: 'linear-gradient(135deg, #22C9F8 0%, #97E8FF 100%)',
     },
     {
-      icon: StopIcon({ color: '' }),
-      activeIcon: StopIcon({ color: '#FFFFFF' }),
+      icon: <StopIcon />,
+      activeColor: '#FFFFFF',
       isActive: false,
       text: 'Stop',
       borderColor: 'linear-gradient(135deg, #22C9F8 0%, #97E8FF 100%)',
@@ -41,12 +42,13 @@ export function Curtain(): JSX.Element {
   return (
     <div className={styles.curtain}>
       {buttonCircles.map(
-        ({ icon, activeIcon, isActive, text, borderColor }, idx) => {
+        ({ icon, isActive, text, borderColor, color, activeColor }, idx) => {
           return (
             <div className={styles.item} key={idx}>
               <ButtonCircle
                 icon={icon}
-                activeIcon={activeIcon}
+                color={color}
+                activeColor={activeColor}
                 isActive={isActive}
                 text={text}
                 borderColor={borderColor}
