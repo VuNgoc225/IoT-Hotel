@@ -19,6 +19,11 @@
       border-radius: 9999px;
       background-color: #ffffff;
 
+      .share-button-circle-svg {
+        width: 2rem;
+        height: 2rem;
+      }
+
       &.active {
         background-color: #cfa3ff;
       }

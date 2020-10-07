@@ -1,42 +1,38 @@
 import React, { useEffect, useState } from 'react';
-import { createUseStyles } from 'react-jss';
 import './index.scss';
 
 export interface ButtonCircleData {
-  isActive: boolean;
-  icon: any;
+  isActive?: boolean;
   borderColor?: string;
   color?: string;
   activeColor?: string;
   text?: string;
   onChange?: any;
+  url?: string;
+  alt?: string;
 }
 
-const getColor = (color) => {
-  return color ? ({ fill: color } as any) : {};
+ButtonCircle.defaultProps = {
+  isActive: false,
+  activeColor: '#FFFFFF',
+  alt: 'scenario icon',
+  borderColor: 'linear-gradient(135deg, #22C9F8 0%, #97E8FF 100%)',
 };
-
-const useStyles = (props) =>
-  createUseStyles({
-    svg: {
-      '& svg': {
-        '& path': { ...getColor(props?.color) },
-        '& g': { ...getColor(props?.color) },
-      },
-    },
-    activeSvg: {
-      '& svg': {
-        '& path': { ...getColor(props?.activeColor) },
-        '& g': {
-          fill: { ...getColor(props?.activeColor) },
-        },
-      },
-    },
-  })();
 
 export function ButtonCircle(props: ButtonCircleData): JSX.Element {
   const [isActive, setActive] = useState(props.isActive);
-  const classes = useStyles(props);
+
+  const activeStyles = {
+    backgroundColor: `${props.activeColor}`,
+    mask: `url(${props.url}) no-repeat center / contain`,
+    WebkitMask: `url(${props.url}) no-repeat center / contain`,
+  };
+
+  const styles = {
+    backgroundColor: `${props.color}`,
+    mask: `url(${props.url}) no-repeat center / contain`,
+    WebkitMask: `url(${props.url}) no-repeat center / contain`,
+  };
 
   useEffect(() => {
     setActive(props.isActive);
@@ -63,14 +59,32 @@ export function ButtonCircle(props: ButtonCircleData): JSX.Element {
         }}
       >
         <button className={isActive ? 'active' : ''} onClick={onClick}>
-          <div className={!isActive ? classes.svg : classes.activeSvg}>
-            {props.icon}
+          <div>
+            {isActive && props.activeColor && (
+              <div
+                className="share-button-circle-svg"
+                style={activeStyles}
+              ></div>
+            )}
+            {((isActive && !props.activeColor) ||
+              (!isActive && !props.color)) && (
+              <img
+                className="share-button-circle-svg"
+                src={props.url}
+                alt={props.alt}
+              />
+            )}
+            {!isActive && props.color && (
+              <div className="share-button-circle-svg" style={styles}></div>
+            )}
           </div>
         </button>
       </div>
-      <div className="share-button-circle-text">
-        <p className={isActive ? 'active' : ''}>{props.text}</p>
-      </div>
+      {props.text && (
+        <div className="share-button-circle-text">
+          <p className={isActive ? 'active' : ''}>{props.text}</p>
+        </div>
+      )}
     </div>
   );
 }
