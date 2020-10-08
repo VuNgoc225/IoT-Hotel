@@ -32,6 +32,6 @@ class MQTTListener extends Command
      */
     public function handle()
     {
-        (new MQTTClient())->start();
+        (new MQTTClient(env('mqtt_client_id').'BackendListenerConnection'))->start();
     }
 }

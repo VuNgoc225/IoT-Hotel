@@ -11,15 +11,13 @@ import Home from './pages/Home';
 import RealRoomPage from './pages/real-room/lazy';
 import RoomPage from './pages/room/lazy';
 import './app.scss';
-import { Header } from './pages/header';
 
 function App() {
   return (
     <div className="main-container">
       <Router>
-        <Header />
         <Switch>
-          <Route exact path="/">
+          <Route exact path="/test">
             <div className="">
               <WebSocket />
               <Home />
@@ -31,12 +29,12 @@ function App() {
               <Example />
             </div>
           </Route>
-          <Route path="/room">
+          <Route path="/mock">
             <div className="">
               <RoomPage />
             </div>
           </Route>
-          <Route path="/real-room">
+          <Route path="/">
             <div className="">
               <WebSocket />
               <RealRoomPage />

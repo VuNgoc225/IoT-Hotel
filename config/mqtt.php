@@ -8,7 +8,7 @@
 
 return [
 
-    'host'     => env('mqtt_host','airhub.info'),
+    'host'     => env('mqtt_host','localhost'),
     'password' => env('mqtt_password','guest'),
     'username' => env('mqtt_username','guest'),
     'certfile' => env('mqtt_cert_file',''),
@@ -16,5 +16,5 @@ return [
     'debug'    => env('mqtt_debug',false), //Optional Parameter to enable debugging set it to True
     'qos'      => env('mqtt_qos', 0), // set quality of service here
     'retain'   => env('mqtt_retain', 0), // it should be 0 or 1 Whether the message should be retained.- Retain Flag
-    'clientId'   => env('mqtt_clientId', 'clientId-nmDlsdP6Ztre'), // it should be 0 or 1 Whether the message should be retained.- Retain Flag
+    'clientId' => env('mqtt_client_id', 'clientId-default'), // it should be 0 or 1 Whether the message should be retained.- Retain Flag
 ];

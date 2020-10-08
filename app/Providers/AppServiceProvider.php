@@ -23,7 +23,7 @@ class AppServiceProvider extends ServiceProvider
 
         $this->app->singleton('SingletonMQTTClient', function ($app) {
             return new MQTTClient(
-
+              env('mqtt_client_id').'BackendWriteConnection'
             );
         });
     }
@@ -38,7 +38,7 @@ class AppServiceProvider extends ServiceProvider
         DB::listen(function($query) {
             if(! Str::contains($query->sql, 'select * from `jobs` where `queue`'))
             {
-                Log::info(
+                Log::channel('requests')->info(
                     $query->sql,
                     [ 'bindings' => $query->bindings, 'time' => $query->time. 'ms']
                 );
@@ -46,17 +46,17 @@ class AppServiceProvider extends ServiceProvider
         });
         Event::listen(TransactionBeginning::class, function ($event) {
             if($event->connection->transactionLevel() == 1){
-                Log::info('START TRANSACTION');
+                Log::channel('requests')->info('START TRANSACTION');
             }
         });
         Event::listen(TransactionCommitted::class, function ($event) {
-            if($event->connection->transactionLevel() == 1){
-                Log::info('COMMIT');
+            if($event->connection->transactionLevel() == 0){
+                Log::channel('requests')->info('COMMIT');
             }
         });
         Event::listen(TransactionRolledBack::class, function ($event) {
-            if($event->connection->transactionLevel() == 1){
-                Log::info('ROLLBACK');
+            if($event->connection->transactionLevel() == 0){
+                Log::channel('requests')->info('ROLLBACK');
             }
         });
     }

@@ -6,7 +6,7 @@ socket:
 	docker-compose exec web php artisan websockets:serve --port=6001
 
 socket-daemon:
-	docker-compose exec -T web bash -c 'php artisan websockets:serve --port=6001 > /dev/null &'
+	docker-compose exec -T web bash -c 'php artisan websockets:serve --port=6001 >> storage/logs/websocket-standard.log &'
 
 front:
 	docker-compose exec frontend bash -c "npm install && npm rebuild node-sass && npm run start"
@@ -76,7 +76,7 @@ mqtt:
 	docker-compose exec web php artisan mqtt:listen
 
 mqtt-daemon:
-	docker-compose exec -T web bash -c 'php artisan mqtt:listen > /dev/null &'
+	docker-compose exec -T web bash -c 'php artisan mqtt:listen >> storage/logs/mqtt-listener-standard.log &'
 
 docker-link-storage:
 	docker-compose exec web php artisan storage:link

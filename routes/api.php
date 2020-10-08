@@ -20,4 +20,5 @@ Route::middleware('auth:api')->get('/user', function (Request $request) {
 });
 
 Route::get('/devices', [DeviceController::class, 'getAllStatus']);
+Route::get('/mqtt', [DeviceController::class, 'mqttListener']);
 Route::post('/devices/toggle_light', [DeviceController::class, 'toggle_light']);

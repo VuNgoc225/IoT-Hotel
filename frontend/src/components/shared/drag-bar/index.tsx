@@ -1,9 +1,10 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { getElementById } from '../../../utils/handle-dome';
 import { uniqueId } from '../../../utils/unique';
 import Hammer from 'react-hammerjs';
 
 import './index.scss';
+import { count } from 'console';
 
 export interface DragBarData {
   ratio: number;
@@ -12,37 +13,61 @@ export interface DragBarData {
   onChange?: any;
 }
 
+function usePrevious(value) {
+  const ref = useRef();
+  useEffect(() => {
+    ref.current = value;
+  });
+  return ref.current;
+}
+
+const useHasChanged= (val: any) => {
+  const prevVal = usePrevious(val)
+  return prevVal !== val
+}
+
 export function DragBar(props: DragBarData): JSX.Element {
-  const id = uniqueId('drag-bar-');
-  let mousedown = false;
+  const [uiRatio, setUiRatio] = useState(0);
+
+  const seekbar = useRef(null);;
+  const barFill = useRef(null);;
+
+  const hasRatioChanged = useHasChanged(props.ratio)
+
+  useEffect(() => {
+    if (hasRatioChanged) {
+      setUiRatio(props.ratio*100)
+    }
+  });
 
   function clamp(number, min, max): number {
     return Math.max(min, Math.min(number, max));
   }
 
   function onDown(e: HammerInput): void {
-    mousedown = true;
-    const seek = getElementById(`${id}-seekbar`);
-    const fill = getElementById(`${id}-fill`);
+    const seek: any = seekbar.current;
+    const fill: any = barFill.current;
     const p = (e.center.x - seek.offsetLeft) / seek.clientWidth;
-    fill.style.width = clamp(p, 0, 1) * 100 + '%';
-    emitToParent();
+    const width = clamp(p, 0, 1) * 100;
+    fill.style.width = width + '%';
+    setUiRatio(width);
+    emitToParent(width);
   }
 
   function onMove(e: HammerInput): void {
-    if (!mousedown) return;
-    const seek = getElementById(`${id}-seekbar`);
-    const fill = getElementById(`${id}-fill`);
+    const seek: any = seekbar.current;
+    const fill: any = barFill.current;
     const p = (e.center.x - seek.offsetLeft) / seek.clientWidth;
-    fill.style.width = clamp(0, p, 1) * 100 + '%';
-    emitToParent();
+    const width = clamp(p, 0, 1) * 100;
+    fill.style.width = width + '%';
+    setUiRatio(width);
+    emitToParent(width);
   }
 
-  function emitToParent() {
-    const fill = getElementById(`${id}-fill`);
+  function emitToParent(width) {
     props.onChange &&
       props.onChange({
-        ratio: fill.style.width.replace('%', ''),
+        ratio: `${width}`,
       });
   }
 
@@ -58,12 +83,12 @@ export function DragBar(props: DragBarData): JSX.Element {
         }}
       >
         <div className="share-drag-bar-seekbar-wrap">
-          <div id={`${id}-seekbar`} className="share-drag-bar-seekbar">
+          <div className="share-drag-bar-seekbar" ref={seekbar}>
             <div
-              id={`${id}-fill`}
+              ref={barFill}
               className="share-drag-bar-fill"
               style={{
-                width: `${props.ratio * 100}%`,
+                width: `${uiRatio}%`,
                 ...(props.color ? { background: `${props.color}` } : {}),
               }}
             ></div>
@@ -74,6 +99,16 @@ export function DragBar(props: DragBarData): JSX.Element {
               }}
             >
             </div>
+
+            {process.env.REACT_APP_DEBUG == "true" ?
+              <div className='slider-value'
+
+              >
+                {uiRatio}
+              </div>
+              : ''
+            }
+
           </div>
         </div>
       </Hammer>

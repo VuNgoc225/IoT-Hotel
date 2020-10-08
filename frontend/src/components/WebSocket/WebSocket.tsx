@@ -47,7 +47,7 @@ class WebSocket extends React.Component<Props, State> {
       });
     }
 
-    pusher.bind('connected', () => {
+    pusher.connection.bind('connected', () => {
       console.log(`Connected!`);
     });
 
