@@ -4,11 +4,10 @@
   background-color: #8ce0d1;
   width: 100px;
   height: 100px;
-
-  &.readonly {
-    pointer-events: none;
-    opacity: 0.3;
-  }
+  // &.readonly {
+  //   pointer-events: none;
+  //   opacity: 0.3;
+  // }
 
   .share-toggle-radial-color-picker-content {
     border-radius: 100%;
@@ -18,6 +17,9 @@
     display: flex;
     justify-content: center;
     align-items: center;
+    &.lightOff{
+      background-color: #cccccc;
+    }
   }
 
   &:focus {

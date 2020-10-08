@@ -135,6 +135,6 @@ function getDeviceLayout(device: IDevice){
         return (<BrightLight key={device.id} device={device}></BrightLight>)
     }
     if(device.type === constants.RGB_LIGHT){
-        return (<RgbLight key={device.id}></RgbLight>)
+        return (<RgbLight key={device.id} device={device}></RgbLight>)
     }
 }
