@@ -45,13 +45,13 @@ class Home extends Component<IHomeProps, IHomeState>{
                 let { device_status, cmd_topic_onoff } = getStatusAndCmdTopic(device)
                 let actions = getActions(device, {status: device_status, cmd_topic: cmd_topic_onoff})
                 return (
-                    <tr key={device.id}>
-                    <td className="border-b-2 px-4 py-2">{device.id}</td>
-                    <td className="border-b-2 px-4 py-2">{device.name}</td>
-                    <td className="border-b-2 px-4 py-2">{device.type}</td>
-                    <td className="border-b-2 px-4 py-2">{device_status ? 1 : 0}</td>
-                    <td className="border-b-2 px-4 py-2 flex">
-                        {actions}
+                    <tr key={device.id} role="row">
+                    <td data-label="ID" role="cell" className="px-4 py-2">{device.id}</td>
+                    <td data-label="Device" role="cell" className="px-4 py-2">{device.name}</td>
+                    <td data-label="Type" role="cell" className="px-4 py-2">{device.type}</td>
+                    <td data-label="Status" role="cell" className="px-4 py-2">{device_status ? 1 : 0}</td>
+                    <td data-label="Action" role="cell" className="px-4 py-2 flex action-buttons">
+                        <div className="action-container">{actions}</div>
                     </td>
                 </tr>
                 )
@@ -65,7 +65,7 @@ class Home extends Component<IHomeProps, IHomeState>{
         }
         return(
             <div className="container mx-auto">
-                <div className="flex border-b-2 border-gray-400 pb-2 mt-2 flex-col">
+                <div className="flex border-gray-400 pb-2 mt-2 flex-col">
                     <label className="font-bold">Select Room</label>
                     <select
                         className="bg-white border-gray-500 border-2  px-4 py-2 rounded-md max-w-xs"
@@ -77,17 +77,17 @@ class Home extends Component<IHomeProps, IHomeState>{
                     </select>
                 </div>
                 <h1 className="my-2 font-bold text-xl">Devices</h1>
-                <table className="table-auto w-full">
-                    <thead>
-                        <tr>
-                            <th className="text-left border-b-2 px-4 py-2">Id</th>
-                            <th className="text-left border-b-2 px-4 py-2">Device name</th>
-                            <th className="text-left border-b-2 px-4 py-2">Device type</th>
-                            <th className="text-left border-b-2 px-4 py-2">Status</th>
-                            <th className="text-left border-b-2 px-4 py-2">Actions</th>
+                <table className="w-full" role="table">
+                    <thead role="rowgroup">
+                        <tr role="row">
+                            <th scope="col" role="columnheader" className="text-left px-4 py-2">Id</th>
+                            <th scope="col" role="columnheader" className="text-left px-4 py-2">Device name</th>
+                            <th scope="col" role="columnheader" className="text-left px-4 py-2">Device type</th>
+                            <th scope="col" role="columnheader" className="text-left px-4 py-2">Status</th>
+                            <th scope="col" role="columnheader" className="text-left px-4 py-2">Actions</th>
                         </tr>
                     </thead>
-                    <tbody>
+                    <tbody role="rowgroup">
                         {listDeviceRendered}
                     </tbody>
                 </table>

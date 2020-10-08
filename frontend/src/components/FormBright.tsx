@@ -12,7 +12,7 @@ function FormBright(props: FormBrightProps){
     const [ bright, setBright ] = useState("0")
     let dispatch = useDispatch()
     let classesInput = "border-2 py-2 px-2 rounded-md w-20"
-    let classesSetBtn = "bg-blue-500 text-white rounded-md px-4 py-2 ml-2 font-bold"
+    let classesSetBtn = "bg-blue-500 text-white rounded-md px-4 py-2 font-bold"
     if(!props.status){
         classesInput += " cursor-not-allowed"
         classesSetBtn += " bg-blue-700 text-gray-300 cursor-not-allowed"
@@ -25,9 +25,9 @@ function FormBright(props: FormBrightProps){
             payload: {
                 topic: props.cmd_topic,
                 status: bright,
-                topic_type: 'integer_100',    
+                topic_type: 'integer_100',
             }
-        
+
         })
     }
     useEffect(() => {
@@ -35,10 +35,10 @@ function FormBright(props: FormBrightProps){
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [])
     return (
-        <div className="flex items-center mx-2">
+        <div className="bright-item items-center mx-2">
             <label className="mr-2">Bright: <span className="font-bold"> {props.bright ? props.bright : 'null'}</span></label>
-            <input 
-              type="number" 
+            <input
+              type="number"
                className={classesInput}
                min="0"
                max="100"

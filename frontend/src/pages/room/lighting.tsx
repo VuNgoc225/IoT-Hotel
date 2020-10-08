@@ -56,7 +56,7 @@ export function Lighting(): JSX.Element {
 
   function onChangeDragBar(data, idx): void {
     // TODO:
-    // console.log('change drag', data, idx);
+    console.log('change drag', data, idx);
   }
 
   return (
