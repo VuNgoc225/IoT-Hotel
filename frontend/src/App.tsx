@@ -7,11 +7,11 @@ import {
 } from 'react-router-dom';
 import WebSocket from './components/WebSocket/WebSocket';
 import { Example } from './pages/examples';
-import { Header } from './pages/header';
 import Home from './pages/Home';
 import RealRoomPage from './pages/real-room/lazy';
 import RoomPage from './pages/room/lazy';
 import './app.scss';
+import { Header } from './pages/header';
 
 function App() {
   return (
