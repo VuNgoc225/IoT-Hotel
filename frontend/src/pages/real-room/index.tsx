@@ -33,7 +33,7 @@ class RealRoom extends React.Component<IRealRoom>{
         })
         if(this.props.fetchDevices) this.props.fetchDevices();
     }
-    render(){        
+    render(){
         const devices: Array<IDevice> | undefined = this.props.devices;
         let content = (
             <div>
@@ -41,8 +41,8 @@ class RealRoom extends React.Component<IRealRoom>{
         )
 
         if(devices !== undefined){
-            let devicesLayouts = devices.map(device => 
-                getDeviceLayout(device)    
+            let devicesLayouts = devices.map(device =>
+                getDeviceLayout(device)
             )
             content = (
                 <div>
@@ -57,6 +57,11 @@ class RealRoom extends React.Component<IRealRoom>{
 
         return(
             <div>
+                <div className={styles.coverContainer}>
+                    <img src={process.env.PUBLIC_URL + "/cover3x.png"} alt=""/>
+                    <span className={styles.overLay}></span>
+                    <span className={styles.text}>Room control</span>
+                </div>
                 <select
                     className={styles.selectRoom}
                     value={this.state.room_id ? this.state.room_id : "3"}
@@ -66,12 +71,7 @@ class RealRoom extends React.Component<IRealRoom>{
                     <option value="2">Room 2</option>
                     <option value="3">Room 3</option>
                 </select>
-                
-                <div className={styles.coverContainer}>
-                    <img src={process.env.PUBLIC_URL + "/cover3x.png"} alt=""/>
-                    <span className={styles.overLay}></span>
-                    <span className={styles.text}>Room control</span>
-                </div>
+
                 <Accordion
                     title={`Scenario`}
                     content={Scenario()}
@@ -84,7 +84,7 @@ class RealRoom extends React.Component<IRealRoom>{
                     isOpen={false}
                     onChange={() => {}}
                 />
-                <Accordion 
+                <Accordion
                     title="Lights"
                     isOpen={true}
                     content={content}

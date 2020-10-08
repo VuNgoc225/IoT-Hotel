@@ -17,11 +17,12 @@ export const Api = {
         return res.data;
     },
     toggleLight: (cmd: CMD) => {
+        console.log(`Toogle light`, cmd.topic, cmd.status);
         axios.post(`${BACK_END_URL}/api/devices/toggle_light`,{
             topic: cmd.topic,
             status: cmd.status,
             topics: cmd.topics,
             topic_type: cmd.topic_type
-         });
+        });
     }
 }

@@ -13,6 +13,18 @@ use Illuminate\Support\Facades\Redis;
 
 class DeviceController extends Controller
 {
+    public function mqttListener(Request $request){
+
+        shell_exec("kill -9 $(pgrep -f mqtt:listen)");
+        $cmd = "php artisan mqtt:listen >> storage/logs/mqtt-listener-standard.log 2>&1 &";
+        shell_exec('cd /var/www/mansions_smart_hotel && '.$cmd);
+        $result = shell_exec("pgrep -f mqtt:listen");
+
+        return response()->json([
+            'result' => $result
+        ]);
+    }
+
     public function getAllStatus(Request $request){
         $equipment_info_id = $request->get('equipment_info_id');
 

@@ -54,15 +54,22 @@ return [
             'days' => 14,
         ],
 
+        'requests' => [
+            'driver' => 'daily',
+            'path' => storage_path('logs/requests.log'),
+            'level' => 'debug',
+            'days' => 7,
+        ],
+
         'mqtt' => [
-            'driver' => 'single',
+            'driver' => 'daily',
             'path' => storage_path('logs/mqtt.log'),
             'level' => 'debug',
             'days' => 14,
         ],
 
         'mqtt-listener' => [
-            'driver' => 'single',
+            'driver' => 'daily',
             'path' => storage_path('logs/mqtt-listener.log'),
             'level' => 'debug',
             'days' => 14,

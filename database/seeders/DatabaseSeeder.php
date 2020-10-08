@@ -24,16 +24,16 @@ class DatabaseSeeder extends Seeder
                 ["id" => 4, "equipment_info_id" => "1", "name" => "Light 04", "tag_name" =>  "KNX.Light 04", "type" => "light"],
                 ["id" => 5, "equipment_info_id" => "1", "name" => "Light 05", "tag_name" =>  "KNX.Light 05", "type" => "light"],
 
-                ["id" => 6, "equipment_info_id" => "2", "name" => "MQTT Light 01", "tag_name" =>  "null 01", "type" => "light"],
-                ["id" => 7, "equipment_info_id" => "2", "name" => "MQTT Light 02", "tag_name" =>  "null 02", "type" => "light"],
-                ["id" => 8, "equipment_info_id" => "2", "name" => "MQTT Light 03", "tag_name" =>  "null 03", "type" => "light"],
-                ["id" => 9, "equipment_info_id" => "2", "name" => "MQTT Light 04 - Bright Light", "tag_name" =>  "null 05", "type" => "bright_light"],
+                ["id" => 6, "equipment_info_id" => "2", "name" => "Light 01", "tag_name" =>  "null 01", "type" => "light"],
+                ["id" => 7, "equipment_info_id" => "2", "name" => "Light 02", "tag_name" =>  "null 02", "type" => "light"],
+                ["id" => 8, "equipment_info_id" => "2", "name" => "Light 03", "tag_name" =>  "null 03", "type" => "light"],
+                ["id" => 9, "equipment_info_id" => "2", "name" => "Light 04 - Bright Light", "tag_name" =>  "null 05", "type" => "bright_light"],
 
-                ["id" => 10, "equipment_info_id" => "3", "name" => "Vali-MQTT Light 01 Onoff", "tag_name" =>  "null 07", "type" => "light"],
-                ["id" => 11, "equipment_info_id" => "3", "name" => "Vali-MQTT Light 02 Onoff", "tag_name" =>  "null 08", "type" => "light"],
-                ["id" => 12, "equipment_info_id" => "3", "name" => "Vali-MQTT Light 03 Onoff", "tag_name" =>  "null 09", "type" => "light"],
-                ["id" => 13, "equipment_info_id" => "3", "name" => "Vali-MQTT Light 04 - Bright Light", "tag_name" =>  "null 10", "type" => "bright_light"],
-                ["id" => 14, "equipment_info_id" => "3", "name" => "Vali-MQTT Light 05 - RGB Light", "tag_name" =>  "null 11", "type" => "rgb_light"],
+                ["id" => 10, "equipment_info_id" => "3", "name" => "Light 01 Onoff", "tag_name" =>  "null 07", "type" => "light"],
+                ["id" => 11, "equipment_info_id" => "3", "name" => "Light 02 Onoff", "tag_name" =>  "null 08", "type" => "light"],
+                ["id" => 12, "equipment_info_id" => "3", "name" => "Light 03 Onoff", "tag_name" =>  "null 09", "type" => "light"],
+                ["id" => 13, "equipment_info_id" => "3", "name" => "Light 04 - Bright Light", "tag_name" =>  "null 10", "type" => "bright_light"],
+                ["id" => 14, "equipment_info_id" => "3", "name" => "Light 05 - RGB Light", "tag_name" =>  "null 11", "type" => "rgb_light"],
 
             ];
             foreach ($devices as $device) {
@@ -59,13 +59,13 @@ class DatabaseSeeder extends Seeder
                 ["device_id" => 8, "stt_topic" => "eec/light/light03/onoff/stt", "cmd_topic" =>  "eec/light/light03/onoff/cmd", "type" => "boolean"],
                 ["device_id" => 9, "stt_topic" => "eec/light/light04/onoff/stt", "cmd_topic" =>  "eec/light/light04/onoff/cmd", "type" => "boolean"],
                 ["device_id" => 9, "stt_topic" => "eec/light/light04/value/stt", "cmd_topic" =>  "eec/light/light04/value/cmd", "type" => "integer_100"],
-                
+
                 ["device_id" => 10, "stt_topic" => "vali/lights/light01/onoff/stt", "cmd_topic" =>  "vali/lights/light01/onoff/cmd", "type" => "boolean"],
                 ["device_id" => 11, "stt_topic" => "vali/lights/light02/onoff/stt", "cmd_topic" =>  "vali/lights/light02/onoff/cmd", "type" => "boolean"],
                 ["device_id" => 12, "stt_topic" => "vali/lights/light03/onoff/stt", "cmd_topic" =>  "vali/lights/light03/onoff/cmd", "type" => "boolean"],
                 ["device_id" => 13, "stt_topic" => "vali/lights/light04/onoff/stt", "cmd_topic" =>  "vali/lights/light04/onoff/cmd", "type" => "boolean"],
                 ["device_id" => 13, "stt_topic" => "vali/lights/light04/value/stt", "cmd_topic" =>  "vali/lights/light04/value/cmd", "type" => "integer_100"],
-                
+
                 ["device_id" => 14, "stt_topic" => "vali/rgb/red/onoff/stt", "cmd_topic" =>  "vali/rgb/red/onoff/cmd", "type" => "boolean"],
                 ["device_id" => 14, "stt_topic" => "vali/rgb/red/value/stt", "cmd_topic" =>  "vali/rgb/red/value/cmd", "type" => "integer_red"],
                 ["device_id" => 14, "stt_topic" => "vali/rgb/green/onoff/stt", "cmd_topic" =>  "vali/rgb/green/onoff/cmd", "type" => "boolean"],

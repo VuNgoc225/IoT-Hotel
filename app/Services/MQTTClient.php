@@ -8,6 +8,7 @@ use Illuminate\Support\Str;
 use App\Services\WebsocketService;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Redis;
+use PhpMqtt\Client\Exceptions\DataTransferException;
 
 class  MQTTClient
 {
@@ -22,7 +23,7 @@ class  MQTTClient
     protected $retain = 0;
     private $clientId;
 
-    public function __construct()
+    public function __construct($clientId)
     {
         $this->server    = config('mqtt.host');
         $this->port      = config('mqtt.host');
@@ -33,12 +34,12 @@ class  MQTTClient
         $this->debug     = config('mqtt.debug');
         $this->qos       = config('mqtt.qos');
         $this->retain    = config('mqtt.retain');
-        $this->clientId  = Str::random(10);
+        $this->clientId  = $clientId;
 
         $mqtt = new \PhpMqtt\Client\MQTTClient(
             config('mqtt.host'),
             config('mqtt.port'),
-            Str::random(10),
+            $this->clientId,
             null,
             new \PhpMqtt\Client\Repositories\MemoryRepository(),
             Log::channel('mqtt')
@@ -89,31 +90,35 @@ class  MQTTClient
     }
 
     public function start(){
+        try {
+            $mqtt = new \PhpMqtt\Client\MQTTClient(
+                $this->server,
+                $this->port,
+                $this->clientId,
+                null,
+                new \PhpMqtt\Client\Repositories\MemoryRepository(),
+                Log::channel('mqtt-listener')
+            );
 
-        $mqtt = new \PhpMqtt\Client\MQTTClient(
-            $this->server,
-            $this->port,
-            Str::random(10),
-            null,
-            new \PhpMqtt\Client\Repositories\MemoryRepository(),
-            Log::channel('mqtt-listener')
-        );
+            $mqtt->connect();
 
-        $mqtt->connect();
+            $device_topics = DeviceTopic::all();
+            $websocketService = new WebsocketService;
 
-        $device_topics = DeviceTopic::all();
-        $websocketService = new WebsocketService;
-
-        foreach ($device_topics as $device_topic){
-            $mqtt->subscribe($device_topic->stt_topic, function ($topic, $message) use($device_topic, $websocketService) {
-                Redis::set($topic, $message);
-                $websocketService->send($device_topic->device_id, $topic, $message);
-                Log::channel('mqtt')->debug("topic: $topic, msg: $message");
-            }, 0);
+            foreach ($device_topics as $device_topic){
+                $mqtt->subscribe($device_topic->stt_topic, function ($topic, $message) use($device_topic, $websocketService) {
+                    Redis::set($topic, $message);
+                    $websocketService->send($device_topic->device_id, $topic, $message);
+                    Log::channel('mqtt')->debug("topic: $topic, msg: $message");
+                }, 0);
+            }
+            $mqtt->loop(true);
+            $mqtt->close();
+        } catch (DataTransferException $e) {
+            // Start again on lost connection
+            Log::channel('mqtt')->debug("Reconnect to MQTT server");
+            $this->start();
         }
-
-        $mqtt->loop(true);
-        $mqtt->close();
     }
 }
 

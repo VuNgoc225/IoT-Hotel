@@ -19,21 +19,21 @@ class Logging
     ];
     public function handle($request, Closure $next)
     {
-        Log::info($request->method());
-        Log::info($request->fullUrl());
-        Log::info($request->ip());
-        Log::info($request->header());
+        Log::channel('requests')->info($request->method());
+        Log::channel('requests')->info($request->fullUrl());
+        Log::channel('requests')->info($request->ip());
+        Log::channel('requests')->info($request->header());
         $input = $request->all();
         foreach (self::FILTERS as $key => $value) {
             if(isset($input[$key])){
                 $input[$key] = $value;
             }
         }
-        Log::info($input);
+        Log::channel('requests')->info($input);
         return $next($request);
     }
     public function terminate($request, $response)
     {
-        Log::info($response);
+        Log::channel('requests')->info($response);
     }
 }
