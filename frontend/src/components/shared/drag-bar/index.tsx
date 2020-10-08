@@ -1,10 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { getElementById } from '../../../utils/handle-dome';
-import { uniqueId } from '../../../utils/unique';
 import Hammer from 'react-hammerjs';
 
 import './index.scss';
-import { count } from 'console';
 
 export interface DragBarData {
   ratio: number;
@@ -28,6 +25,7 @@ const useHasChanged= (val: any) => {
 
 export function DragBar(props: DragBarData): JSX.Element {
   const [uiRatio, setUiRatio] = useState(0);
+  const [moving, setMoving] = useState(false);
 
   const seekbar = useRef(null);;
   const barFill = useRef(null);;
@@ -35,7 +33,7 @@ export function DragBar(props: DragBarData): JSX.Element {
   const hasRatioChanged = useHasChanged(props.ratio)
 
   useEffect(() => {
-    if (hasRatioChanged) {
+    if (hasRatioChanged && moving) {
       setUiRatio(props.ratio*100)
     }
   });
@@ -55,6 +53,7 @@ export function DragBar(props: DragBarData): JSX.Element {
   }
 
   function onMove(e: HammerInput): void {
+    setMoving(true);
     const seek: any = seekbar.current;
     const fill: any = barFill.current;
     const p = (e.center.x - seek.offsetLeft) / seek.clientWidth;
@@ -62,6 +61,10 @@ export function DragBar(props: DragBarData): JSX.Element {
     fill.style.width = width + '%';
     setUiRatio(width);
     emitToParent(width);
+  }
+
+  function onEnd(e: HammerInput): void {
+    setMoving(false);
   }
 
   function emitToParent(width) {
@@ -76,6 +79,7 @@ export function DragBar(props: DragBarData): JSX.Element {
       <Hammer
         onPress={onDown}
         onPan={onMove}
+        onPanEnd={onEnd}
         options={{
           recognizers: {
             press: { time: 0 },
