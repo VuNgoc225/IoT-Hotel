@@ -33,7 +33,7 @@ export function DragBar(props: DragBarData): JSX.Element {
   const hasRatioChanged = useHasChanged(props.ratio)
 
   useEffect(() => {
-    if (hasRatioChanged && moving) {
+    if (hasRatioChanged && !moving) {
       setUiRatio(props.ratio*100)
     }
   });
