@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { DragBar } from '../../components/shared/drag-bar';
 import RadialColorPicker from '../../components/shared/radial-color-picker';
 import { Toggle } from '../../components/shared/toggle';
+import { ToggleRadialColorPicker } from '../../components/shared/toggle-radial-color-picker';
 import styles from './lighting.module.scss';
 
 export interface LightingData {
@@ -113,6 +114,9 @@ export function Lighting(): JSX.Element {
         <div className={styles.name}>RGB Picker</div>
         <div className={styles.colorPicker}>
           <RadialColorPicker {...color} onInput={onInput} />
+          <div className={styles.toggle}>
+            <ToggleRadialColorPicker readonly={false} />
+          </div>
         </div>
       </div>
     </div>
