@@ -1,0 +1,10 @@
+body {
+  font-family: 'ProximaNova Open Sans", sans-serif' !important;
+}
+
+@media (min-width: 1024px) {
+  .main-container {
+    margin: auto;
+    max-width: 375px;
+  }
+}
