@@ -7,6 +7,11 @@ import { connect } from 'react-redux'
 import * as constants from '../../constants'
 import RgbLight from './light-rgb'
 import styles from './index.module.scss'
+import { Scenario } from '../room/scenario'
+import { Door } from '../room/door'
+import { AirCondition } from '../room/air-condition'
+import { Curtain } from '../room/curtain'
+import { Heatpump } from '../room/heatpump'
 
 
 interface IRealRoom{
@@ -41,10 +46,45 @@ class RealRoom extends React.Component<IRealRoom>{
             <div>
                 {/* {TODO: Select room } */}
                 {/* {TODO: Lan dau tien load,  Accordion khong mo - max-height == 0} */}
+                <div className={styles.coverContainer}>
+                    <img src={process.env.PUBLIC_URL + "/cover3x.png"} alt=""/>
+                    <span className={styles.overLay}></span>
+                    <span className={styles.text}>Room control</span>
+                </div>
+                <Accordion
+                    title={`Scenario`}
+                    content={Scenario()}
+                    isOpen={true}
+                    onChange={() => {}}
+                />
+                <Accordion
+                    title={`Door`}
+                    content={Door()}
+                    isOpen={false}
+                    onChange={() => {}}
+                />
                 <Accordion 
                     title="Lights"
                     isOpen={true}
                     content={content}
+                />
+                <Accordion
+                    title={`Air Condition`}
+                    content={AirCondition()}
+                    isOpen={false}
+                    onChange={() => {}}
+                />
+                <Accordion
+                    title={`Curtain`}
+                    content={Curtain()}
+                    isOpen={false}
+                    onChange={() => {}}
+                />
+                <Accordion
+                    title={`Heatpump`}
+                    content={Heatpump()}
+                    isOpen={false}
+                    onChange={() => {}}
                 />
             </div>
         )

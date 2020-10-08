@@ -25,6 +25,7 @@ function BrightLight(props: BrightLight){
     let device_topic_bright: IDeviceTopic | undefined;
     device_topic_bright = props.device.topics.find(dt => dt.type === INTEGER_100)
     let bright = device_topic_bright?.status ? parseInt(device_topic_bright?.status) / 100 : 0;
+    console.log("bright", bright);
     
     const onToggleClicked = (data) => {
         dispatch({
@@ -41,8 +42,8 @@ function BrightLight(props: BrightLight){
 
     const onChangeDragBar = (data) => {
         console.log("onToggleClicked", data.ratio);
-        let new_bright = parseInt(data.ratio) | 0;
-
+        let new_bright = parseInt(data.ratio.substring(0,2)) | 0;
+        
         dispatch({
             type: actionTypes.CONTROL_DEVICE,
             payload: {

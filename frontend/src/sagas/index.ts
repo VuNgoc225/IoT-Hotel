@@ -1,4 +1,4 @@
-import { call, fork, put, takeLatest } from 'redux-saga/effects'
+import { call, fork, put, takeLatest, throttle } from 'redux-saga/effects'
 import { Api } from '../api'
 import * as actionTypes from '../actionTypes'
 
@@ -7,11 +7,13 @@ export function* startup(){
 }
 
 export function* toggleLight(action: any){
+    console.log("saga-toggleLight");
+    
     let cmd = action.payload;
     Api.toggleLight(cmd)
 }
 export function* watchToggleLight(){
-    yield takeLatest(actionTypes.CONTROL_DEVICE, toggleLight)
+    yield throttle(500, actionTypes.CONTROL_DEVICE, toggleLight)
 }
 
 export function* fetchDevices(){
