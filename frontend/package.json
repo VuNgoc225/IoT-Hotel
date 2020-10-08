@@ -17,6 +17,7 @@
     "@types/react-router-dom": "^5.1.5",
     "axios": "^0.20.0",
     "bootstrap": "^4.5.2",
+    "colorsys": "^1.0.22",
     "node-sass": "^4.14.1",
     "pusher-js": "^7.0.0",
     "react": "^16.13.1",

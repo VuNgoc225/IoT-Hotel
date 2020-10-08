@@ -28,6 +28,18 @@
       line-height: 1.375rem;
       margin: 1rem 0;
     }
+
+    .colorPicker {
+      text-align: center;
+      align-items: center;
+      justify-content: center;
+      display: flex;
+      position: relative;
+
+      .toggle {
+        position: absolute;
+      }
+    }
   }
 }
 

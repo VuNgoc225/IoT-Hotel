@@ -1,11 +1,8 @@
 import React, { useState } from 'react';
-import {
-  CirclePicker,
-  CirclePickerData,
-} from '../../components/shared/circle-picker';
 import { DragBar } from '../../components/shared/drag-bar';
+import RadialColorPicker from '../../components/shared/radial-color-picker';
 import { Toggle } from '../../components/shared/toggle';
-
+import { ToggleRadialColorPicker } from '../../components/shared/toggle-radial-color-picker';
 import styles from './lighting.module.scss';
 
 export interface LightingData {
@@ -24,7 +21,7 @@ export function Lighting(): JSX.Element {
     },
     {
       name: 'Light 02',
-      ratio: 0.3,
+      ratio: 0.28,
       dragColor: 'linear-gradient(135deg, #D5D5D5 0%, #929292 100%)',
       readonly: true,
     },
@@ -35,13 +32,34 @@ export function Lighting(): JSX.Element {
     },
   ];
 
-  const circlePickerData: CirclePickerData = {
-    ratio: 0.5,
-    color:
-      'linear-gradient(135.4deg, #40CBA5 13.06%, #40D0DB 27.3%, #D4D432 37.72%, #9B53B1 53.89%, #E5694A 71.77%, #C1236F 87.92%)',
-  };
+  const [topPicker, setTopPicker] = useState(
+    'linear-gradient(270.29deg, #40CCB2 -3.31%, rgba(64, 204, 178, 0) 101.61%)'
+  );
+
+  // const circlePickerData: CirclePickerData = {
+  //   ratio: 0.5,
+  //   color:
+  //     '  ',
+  // };
 
   const [storeData, setData] = useState(data);
+
+  const [color, setColor] = useState({
+    hue: 315,
+    saturation: 100,
+    luminosity: 50,
+    alpha: 1,
+  });
+
+  const onInput = (hue, rgb) => {
+    console.log('[rgb]', rgb);
+    setColor((prev) => {
+      return {
+        ...prev,
+        hue,
+      };
+    });
+  };
 
   function onChangeToggle(data, idx) {
     setData(
@@ -57,6 +75,16 @@ export function Lighting(): JSX.Element {
   function onChangeDragBar(data, idx): void {
     // TODO:
     console.log('change drag', data, idx);
+  }
+
+  const alphaStyles = {
+    background:
+      'linear-gradient(270.29deg, #40CCB2 -3.31%, rgba(64, 204, 178, 0) 101.61%)',
+  };
+
+  function onChangePicker(color) {
+    console.log('color', color);
+    setTopPicker(color.rgb);
   }
 
   return (
@@ -84,10 +112,12 @@ export function Lighting(): JSX.Element {
       })}
       <div className={styles.picker}>
         <div className={styles.name}>RGB Picker</div>
-        <CirclePicker
-          ratio={circlePickerData.ratio}
-          color={circlePickerData.color}
-        />
+        <div className={styles.colorPicker}>
+          <RadialColorPicker {...color} onInput={onInput} />
+          <div className={styles.toggle}>
+            <ToggleRadialColorPicker readonly={false} />
+          </div>
+        </div>
       </div>
     </div>
   );
