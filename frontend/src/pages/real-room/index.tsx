@@ -18,8 +18,21 @@ interface IRealRoom{
     devices?: Array<IDevice>;
     fetchDevices?: Function
 }
-
+interface IRealRoomState{
+    room_id: string | null;
+}
 class RealRoom extends React.Component<IRealRoom>{
+    state: IRealRoomState = {
+        room_id: localStorage.getItem(constants.EQUIPMENT_INFO_ID)
+    }
+    onSelectRoomChanged = (e: React.FormEvent<HTMLSelectElement>) => {
+        let new_room_id = e.currentTarget.value
+        localStorage.setItem(constants.EQUIPMENT_INFO_ID, new_room_id)
+        this.setState({
+            room_id: new_room_id
+        })
+        if(this.props.fetchDevices) this.props.fetchDevices();
+    }
     render(){        
         const devices: Array<IDevice> | undefined = this.props.devices;
         let content = (
@@ -44,8 +57,16 @@ class RealRoom extends React.Component<IRealRoom>{
 
         return(
             <div>
-                {/* {TODO: Select room } */}
-                {/* {TODO: Lan dau tien load,  Accordion khong mo - max-height == 0} */}
+                <select
+                    className={styles.selectRoom}
+                    value={this.state.room_id ? this.state.room_id : "3"}
+                    onChange={(e) => this.onSelectRoomChanged(e)}
+                >
+                    <option value="1">Room 1</option>
+                    <option value="2">Room 2</option>
+                    <option value="3">Room 3</option>
+                </select>
+                
                 <div className={styles.coverContainer}>
                     <img src={process.env.PUBLIC_URL + "/cover3x.png"} alt=""/>
                     <span className={styles.overLay}></span>
@@ -114,6 +135,6 @@ function getDeviceLayout(device: IDevice){
         return (<BrightLight key={device.id} device={device}></BrightLight>)
     }
     if(device.type === constants.RGB_LIGHT){
-        return (<RgbLight key={device.id}></RgbLight>)
+        return (<RgbLight key={device.id} device={device}></RgbLight>)
     }
 }
