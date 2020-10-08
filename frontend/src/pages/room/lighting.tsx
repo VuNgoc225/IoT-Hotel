@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import {
   CirclePicker,
   CirclePickerData,
@@ -41,9 +41,17 @@ export function Lighting(): JSX.Element {
       'linear-gradient(135.4deg, #40CBA5 13.06%, #40D0DB 27.3%, #D4D432 37.72%, #9B53B1 53.89%, #E5694A 71.77%, #C1236F 87.92%)',
   };
 
-  function onChangeToggle(data, idx): void {
-    // TODO:
-    // console.log('change toggle', data, idx);
+  const [storeData, setData] = useState(data);
+
+  function onChangeToggle(data, idx) {
+    setData(
+      storeData.map(({ name, ratio, readonly, dragColor }, index) => {
+        if (index === idx) {
+          readonly = !readonly;
+        }
+        return { name, ratio, readonly, dragColor };
+      })
+    );
   }
 
   function onChangeDragBar(data, idx): void {
@@ -53,7 +61,7 @@ export function Lighting(): JSX.Element {
 
   return (
     <div className={styles.lighting}>
-      {data.map(({ name, ratio, readonly, dragColor }, idx) => {
+      {storeData.map(({ name, ratio, readonly, dragColor }, idx) => {
         return (
           <div className={styles.item} key={idx}>
             <div className={styles.name}>{name}</div>
@@ -61,6 +69,7 @@ export function Lighting(): JSX.Element {
               <DragBar
                 ratio={ratio}
                 color={dragColor}
+                readonly={readonly}
                 onChange={(data) => onChangeDragBar(data, idx)}
               />
             </div>

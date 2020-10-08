@@ -47,7 +47,7 @@ export function DragBar(props: DragBarData): JSX.Element {
   }
 
   return (
-    <div className="share-drag-bar">
+    <div className={`share-drag-bar ${props.readonly ? 'readonly' : ''}`}>
       <Hammer
         onPress={onDown}
         onPan={onMove}
