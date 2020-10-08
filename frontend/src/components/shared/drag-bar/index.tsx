@@ -73,7 +73,7 @@ export function DragBar(props: DragBarData): JSX.Element {
                 ...(props.color ? { background: `${props.color}` } : {}),
               }}
             >
-              {props.ratio * 100}
+              {/* {props.ratio * 100} */}
             </div>
           </div>
         </div>

@@ -5,13 +5,14 @@
   -webkit-tap-highlight-color: transparent;
   user-select: none;
   box-sizing: border-box;
+  cursor: pointer;
 }
 
 .rcp {
   display: block;
   /* overflow: hidden; */
-  width: 334px;
-  height: 334px;
+  width: 320px;
+  height: 320px;
   position: relative;
   transform: scale(1.001);
   transition: transform 0.15s cubic-bezier(0.68, 0, 0.47, 2);
@@ -26,7 +27,7 @@
 }
 
 .rcp.dragging {
-  transform: scale(1.04);
+  transform: scale(1.02);
 }
 
 .rcp.disabled {
