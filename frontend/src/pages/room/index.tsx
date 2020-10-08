@@ -24,7 +24,7 @@ function Room(): JSX.Element {
     {
       title: 'Lighting',
       content: Lighting(),
-      isOpen: false,
+      isOpen: true,
     },
     {
       title: 'Air Condition',
