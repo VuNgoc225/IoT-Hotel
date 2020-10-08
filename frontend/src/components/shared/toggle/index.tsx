@@ -16,12 +16,6 @@ export function Toggle(props: ToggleData): JSX.Element {
   );
 
   function onToggle() {
-    setToggle(!isToggle);
-    setLabel(
-      !isToggle
-        ? (props.checkedLabel as string)
-        : (props.uncheckedLabel as string)
-    );
     props.onChange &&
       props.onChange({
         checked: !isToggle,
@@ -35,14 +29,14 @@ export function Toggle(props: ToggleData): JSX.Element {
       )}
 
       <div
-        className={`share-toggle-wrap ${isToggle ? 'active' : ''}`}
+        className={`share-toggle-wrap ${props.checked ? 'active' : ''}`}
         data-test="toggle-slider"
       >
         <span
           className={`
           share-toggle-circle
             inline-block rounded-full absolute left-0 top-1/2 w-5 h-5 transform translate-y-1/10 transition-all duration-500 ease-in-out bg-white
-            ${isToggle ? 'active' : ''}
+            ${props.checked ? 'active' : ''}
             `}
         ></span>
       </div>

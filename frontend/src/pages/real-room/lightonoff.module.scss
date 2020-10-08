@@ -1,0 +1,12 @@
+.deviceContainer{
+    display: flex;
+    justify-content: space-between;
+
+    .deviceName{
+        color: #333333;
+        font-weight: 800;
+        font-size: 0.875rem;
+        line-height: 1.375rem;
+    }
+    padding-top: 1rem;
+}
