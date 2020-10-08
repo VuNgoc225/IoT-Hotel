@@ -6,6 +6,8 @@ import { FETCH_DEVICES } from '../../actionTypes'
 import { connect } from 'react-redux'
 import * as constants from '../../constants'
 import RgbLight from './light-rgb'
+import styles from './index.module.scss'
+
 
 interface IRealRoom{
     devices?: Array<IDevice>;
@@ -37,6 +39,8 @@ class RealRoom extends React.Component<IRealRoom>{
 
         return(
             <div>
+                {/* {TODO: Select room } */}
+                {/* {TODO: Lan dau tien load,  Accordion khong mo - max-height == 0} */}
                 <Accordion 
                     title="Lights"
                     isOpen={true}

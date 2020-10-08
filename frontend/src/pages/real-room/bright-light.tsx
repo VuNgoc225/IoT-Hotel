@@ -52,8 +52,7 @@ function BrightLight(props: BrightLight){
             }
         })
     }
-    console.log("bright", bright);
-    
+    // TODO: ratio 1-100 | user keo thi lay gia tri cuoi cung
     return(
         <div className={styles.lighting}>
             <div className={styles.item}>
