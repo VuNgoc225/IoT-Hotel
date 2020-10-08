@@ -18,9 +18,6 @@ export function Accordion(props: AccordionData): JSX.Element {
 
   useEffect(() => {
     setOpen(props.isOpen ?? false);
-    setHeightState(
-      !props.isOpen ? '0px' : `${content?.current?.scrollHeight}px`
-    );
   }, [props.isOpen]);
 
   function toggleAccordion() {
