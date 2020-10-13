@@ -1,3 +1,28 @@
+## Install docker 
+https://docs.docker.com/engine/install/
+
+## Install docker-compose
+https://docs.docker.com/compose/install/  
+
+## Start php backend server
+
+docker-compose up -d
+
+## First time setup
+make init-app
+
+## Start backend server
+make dev
+
+## Start frontend server
+make front
+
+## Start MQTT listener
+make mqtt
+
+## Start websocket server
+make socket
+
 ## Debug
 
 write this code on line you want to set breakpoint. `ls` to show list of variables
