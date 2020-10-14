@@ -11,13 +11,13 @@ export interface AccordionData {
 
 export function Accordion(props: AccordionData): JSX.Element {
   const content = useRef<any>(null);
-  const [setHeight, setHeightState] = useState(
-    !!props.isOpen ? `${content?.current?.scrollHeight}px` : '0px'
-  );
+
+  const [setHeight, setHeightState] = useState('');
   const [isOpen, setOpen] = useState(props.isOpen ?? false);
 
   useEffect(() => {
     setOpen(props.isOpen ?? false);
+    !!props.isOpen ? setHeightState(`${content?.current?.scrollHeight}px`) : setHeightState('0px')
   }, [props.isOpen]);
 
   function toggleAccordion() {
