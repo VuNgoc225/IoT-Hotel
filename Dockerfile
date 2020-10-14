@@ -2,11 +2,12 @@ FROM php:7.3-fpm
 
 # Setup timezone
 ENV TZ=Asia/Saigon
-ENV PATH="~/.composer/vendor/bin:${PATH}"
+ENV PATH="/home/basicuser/.composer/vendor/bin:${PATH}"
 RUN ln -snf /usr/share/zoneinfo/$TZ /etc/localtime && echo $TZ > /etc/timezone
 RUN echo "date.timezone=$TZ" >> /usr/local/etc/php/conf.d/default.ini
 
 RUN apt-get update -y && apt-get upgrade -y\
+    && apt-get -y install sudo \
     && apt-get install -y --no-install-recommends apt-utils\
     && apt-get install -y procps \
     && apt-get install zip unzip
@@ -56,12 +57,28 @@ RUN docker-php-ext-install pdo pdo_mysql
 # RUN apt-get install -y zlib1g-dev
 RUN docker-php-ext-install zip
 
+# avoid using root user to resolve permisson deny problem
+
+RUN groupadd -g 1000 basicuser \
+    && useradd -r -u 1000 -g basicuser basicuser
+
+RUN usermod -a -G sudo basicuser
+
 RUN mkdir -p /var/www/mansions_smart_hotel
+RUN chown -R basicuser:basicuser /var/www/mansions_smart_hotel
+
+RUN mkdir -p /home/basicuser/.composer
+RUN chown -R basicuser:basicuser /home/basicuser/.composer
+
+USER basicuser
 
 VOLUME /var/www/mansions_smart_hotel
 
-ADD . /var/www/mansions_smart_hotel
-
 WORKDIR /var/www/mansions_smart_hotel
 
-RUN composer install
+# Cache composer install data and don't break if there are no necessary changes
+COPY composer.json /var/www/mansions_smart_hotel
+COPY composer.lock /var/www/mansions_smart_hotel
+RUN composer install --no-scripts
+
+COPY --chown=basicuser:basicuser . /var/www/mansions_smart_hotel
