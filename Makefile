@@ -34,9 +34,9 @@ docker-build:
 init-app:
 	cp .env.example .env
 	cp ./frontend/.env.example ./frontend/.env
+	docker-compose exec web composer install
 	docker-compose exec web php artisan db:wipe
 	docker-compose exec db bash -c 'mysql -uroot -p1 mansions_smart_hotel < db-backup.sql'
-	docker-compose exec web composer install
 	docker-compose exec web php artisan key:generate
 	docker-compose exec web php artisan migrate
 	docker-compose exec web php artisan db:seed
@@ -172,9 +172,9 @@ production:
 	make front-deploy
 
 production-init-app:
+	docker-compose exec web composer install
 	docker-compose exec web php artisan db:wipe
 	docker-compose exec db bash -c 'mysql -uroot -p1 mansions_smart_hotel < db-backup.sql'
-	docker-compose exec web composer install
 	docker-compose exec web php artisan key:generate
 	docker-compose exec web php artisan migrate
 	docker-compose exec web php artisan db:seed
