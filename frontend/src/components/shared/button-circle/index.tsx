@@ -58,7 +58,16 @@ export function ButtonCircle(props: ButtonCircleData): JSX.Element {
               : props.borderColor,
         }}
       >
-        <button className={isActive ? 'active' : ''} onClick={onClick}>
+        <button 
+          className={isActive ? 'active' : ''}
+          onClick={onClick}
+          style={{
+            background:
+              isActive
+                ? props.borderColor
+                : '',
+          }}
+        >
           <div>
             {isActive && props.activeColor && (
               <div

@@ -33,10 +33,36 @@
     }
 }
 .selectRoom{
-    width: 100%;
+    width: calc( 100% - 40px );
+    margin: 20px auto;
     padding: 0.5rem 0.5rem;
     border-width: 1px;
-    border-color: #e6e6e6;
+    height: 48px;
+    display: block;
     background-color: rgba(255, 255, 255, 1);
     font-size: 0.875rem;
+    font-weight: 400;
+    background: #FFFFFF;
+    border: 1px solid #929292;
+    box-sizing: border-box;
+    border-radius: 8px;
+    position: relative;
+    &::after{
+        position: absolute;
+        left: 0;
+        right: 0;
+        content: '';
+        width: 20px;
+        height: 20px;
+        background: red;
+
+    }
+    .option{
+        font-size: 1.4rem;
+    }
+}
+.scaret{
+    position: absolute;
+    right: 30px;
+    top: 21px;
 }
