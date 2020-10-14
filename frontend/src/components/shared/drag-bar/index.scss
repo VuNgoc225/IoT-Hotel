@@ -46,3 +46,9 @@
     }
   }
 }
+
+.share-accordion-content-wrap.closed {
+  .slider-value {
+    display: none;
+  }
+}

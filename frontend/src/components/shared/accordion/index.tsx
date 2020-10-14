@@ -37,7 +37,7 @@ export function Accordion(props: AccordionData): JSX.Element {
         <AccordionIcon isOpen={isOpen} />
       </button>
       <div
-        className="share-accordion-content-wrap"
+        className={`share-accordion-content-wrap ${isOpen ? 'open' : 'closed'}`}
         ref={content}
         style={{
           maxHeight: `${setHeight}`,
