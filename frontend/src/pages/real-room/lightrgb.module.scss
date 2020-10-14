@@ -4,60 +4,61 @@
       display: flex;
       padding: 0.5rem 0;
       .name {
+        font-family: var(--extraBold);
         color: #333333;
         font-weight: 800;
         font-size: 0.875rem;
         line-height: 1.375rem;
         width: 25%;
       }
-  
+
       .drag {
         width: 52%;
       }
-  
+
       .toggle {
         width: 23%;
         text-align: -webkit-right;
       }
     }
-  
+
     .picker {
       .name {
+        font-family: var(--extraBold);
         color: #333333;
         font-size: 0.875rem;
         line-height: 1.375rem;
         margin: 1rem 0;
       }
-  
+
       .colorPicker {
         text-align: center;
         align-items: center;
         justify-content: center;
         display: flex;
         position: relative;
-  
+
         .toggle {
           position: absolute;
         }
       }
     }
   }
-  
+
   @media only screen and (min-width: 1024px) {
     .lighting {
       .item {
         .name {
           width: 14%;
         }
-  
+
         .drag {
           width: 76%;
         }
-  
+
         .toggle {
           width: 10%;
         }
       }
     }
   }
-  

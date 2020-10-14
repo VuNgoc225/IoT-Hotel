@@ -1,0 +1,36 @@
+@import "src/assets/scss/scss-variables.scss";
+@import "src/assets/scss/css-variables.scss";
+
+@font-face {
+  font-family: 'Proxima Nova Extra Bold';
+  font-style: normal;
+  font-weight: 400;
+  src: local('Proxima Nova'), url('./assets/fonts/ProximaNova-Extrabld-05.otf');
+}
+
+@font-face {
+  font-family: 'Proxima Nova Semi bold';
+  font-style: normal;
+  font-weight: 400;
+  src: local('Proxima Nova'), url('./assets/fonts/ProximaNova-Semibold-11.otf');
+}
+
+@media (min-width: $ipad-width) {
+  .main-container {
+    margin: auto;
+    max-width: 375px;
+  }
+}
+
+body {
+  margin: 0;
+  font-family: var(--semiBold);
+  line-height: 1.25;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
+    monospace;
+}
