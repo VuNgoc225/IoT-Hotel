@@ -3,6 +3,8 @@ import { DragBar } from '../../components/shared/drag-bar';
 import RadialColorPicker from '../../components/shared/radial-color-picker';
 import { Toggle } from '../../components/shared/toggle';
 import { ToggleRadialColorPicker } from '../../components/shared/toggle-radial-color-picker';
+import {DragBarHsl} from '../../components/shared/drag-bar-hsl'
+
 import styles from './lighting.module.scss';
 
 export interface LightingData {
@@ -118,6 +120,9 @@ export function Lighting(): JSX.Element {
             <ToggleRadialColorPicker readonly={false} />
           </div>
         </div>
+        <br/>
+        <DragBarHsl ratio={0.8} type='s' hsl={{h: 184, l: 40}}></DragBarHsl>
+        <DragBarHsl ratio={0.4} type='l' hsl={{h: 184, s: 80}}></DragBarHsl>
       </div>
     </div>
   );
