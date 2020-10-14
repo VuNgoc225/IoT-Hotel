@@ -62,7 +62,7 @@ class RealRoom extends React.Component<IRealRoom>{
                     <span className={styles.overLay}></span>
                     <span className={styles.text}>Room control</span>
                 </div>
-                <select
+                {/* <select
                     className={styles.selectRoom}
                     value={this.state.room_id ? this.state.room_id : "3"}
                     onChange={(e) => this.onSelectRoomChanged(e)}
@@ -70,7 +70,24 @@ class RealRoom extends React.Component<IRealRoom>{
                     <option value="1">Room 1</option>
                     <option value="2">Room 2</option>
                     <option value="3">Room 3</option>
-                </select>
+                </select> */}
+
+                <div className="block relative">
+                    <select 
+                        className={`${styles.selectRoom} + block appearance-none w-full bg-white border `}
+                        value={this.state.room_id ? this.state.room_id : "3"}
+                        onChange={(e) => this.onSelectRoomChanged(e)}
+                    >
+                        <option value="1">Room 1</option>
+                        <option value="2">Room 2</option>
+                        <option value="3">Room 3</option>
+                    </select>
+                    <div className={styles.scaret}>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="12" height="8" viewBox="0 0 12 8" fill="none">
+                            <path fill-rule="evenodd" clip-rule="evenodd" d="M2.30565 0C1.01691 0 0.328148 1.51788 1.17679 2.48776L4.87114 6.70987C5.46875 7.39286 6.53125 7.39286 7.12887 6.70987L10.8232 2.48776C11.6719 1.51788 10.9831 0 9.69435 0H2.30565Z" fill="#929292"/>
+                        </svg>
+                    </div>
+                </div>
 
                 <Accordion
                     title={`Scenario`}
