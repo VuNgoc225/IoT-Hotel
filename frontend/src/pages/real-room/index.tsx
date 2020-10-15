@@ -73,7 +73,7 @@ class RealRoom extends React.Component<IRealRoom>{
                 </select> */}
 
                 <div className="block relative">
-                    <select 
+                    <select
                         className={`${styles.selectRoom} + block appearance-none w-full bg-white border `}
                         value={this.state.room_id ? this.state.room_id : "3"}
                         onChange={(e) => this.onSelectRoomChanged(e)}
@@ -91,39 +91,51 @@ class RealRoom extends React.Component<IRealRoom>{
 
                 <Accordion
                     title={`Scenario`}
-                    content={Scenario()}
                     isOpen={true}
                     onChange={() => {}}
-                />
+                >
+                    <Scenario/>
+                </Accordion>
+
                 <Accordion
                     title={`Door`}
-                    content={Door()}
                     isOpen={false}
                     onChange={() => {}}
-                />
+                >
+                    <Door/>
+                </Accordion>
+
                 <Accordion
                     title="Lights"
                     isOpen={true}
-                    content={content}
-                />
+                >
+                    {content}
+                </Accordion>
+
                 <Accordion
                     title={`Air Condition`}
-                    content={AirCondition()}
                     isOpen={false}
                     onChange={() => {}}
-                />
+                >
+                    <AirCondition/>
+                </Accordion>
+
                 <Accordion
                     title={`Curtain`}
-                    content={Curtain()}
                     isOpen={false}
                     onChange={() => {}}
-                />
+                >
+                    <Curtain/>
+                </Accordion>
+
                 <Accordion
                     title={`Heatpump`}
-                    content={Heatpump()}
                     isOpen={false}
                     onChange={() => {}}
-                />
+                >
+                    <Heatpump/>
+                </Accordion>
+
             </div>
         )
     }
