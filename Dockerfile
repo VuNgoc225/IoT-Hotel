@@ -7,7 +7,7 @@ RUN ln -snf /usr/share/zoneinfo/$TZ /etc/localtime && echo $TZ > /etc/timezone
 RUN echo "date.timezone=$TZ" >> /usr/local/etc/php/conf.d/default.ini
 
 RUN apt-get update -y && apt-get upgrade -y\
-    && apt-get -y install sudo \
+    && apt-get install -y sudo\
     && apt-get install -y --no-install-recommends apt-utils\
     && apt-get install -y procps \
     && apt-get install zip unzip
@@ -56,11 +56,13 @@ RUN docker-php-ext-install pdo pdo_mysql
 
 # RUN apt-get install -y zlib1g-dev
 RUN docker-php-ext-install zip
+RUN docker-php-ext-install pcntl
 
 # avoid using root user to resolve permisson deny problem
 
 RUN groupadd -g 1000 basicuser \
-    && useradd -r -u 1000 -g basicuser basicuser
+    && useradd -r -u 1000 -g basicuser basicuser\
+    && echo basicuser:password | chpasswd
 
 RUN usermod -a -G sudo basicuser
 
@@ -69,6 +71,9 @@ RUN chown -R basicuser:basicuser /var/www/mansions_smart_hotel
 
 RUN mkdir -p /home/basicuser/.composer
 RUN chown -R basicuser:basicuser /home/basicuser/.composer
+
+RUN mkdir -p /home/basicuser/.config
+RUN chown -R basicuser:basicuser /home/basicuser/.config
 
 USER basicuser
 
