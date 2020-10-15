@@ -35,11 +35,10 @@ export function DragBarHsl(props: DragBarHslProps): JSX.Element {
   const [uiRatio, setUiRatio] = useState(0);
   const [moving, setMoving] = useState(false);
   const [bg, setBg] = useState(generateHsl(props.hsl));
-  console.log("bg", bg);
   
 
-  const seekbar = useRef(null);;
-  const barFill = useRef(null);;
+  const seekbar = useRef(null);
+  const barFill = useRef(null);
 
   const hasRatioChanged = useHasChanged(props.ratio)
 
@@ -56,7 +55,7 @@ export function DragBarHsl(props: DragBarHslProps): JSX.Element {
   function onDown(e: HammerInput): void {
     const seek: any = seekbar.current;
     const fill: any = barFill.current;
-    const p = (e.center.x - seek.offsetLeft) / seek.clientWidth;
+    const p = (e.center.x - seek.getBoundingClientRect().x) / seek.clientWidth;
     const width = clamp(p, 0, 1) * 100;
     fill.style.width = width + '%';
     setUiRatio(width);
@@ -67,7 +66,7 @@ export function DragBarHsl(props: DragBarHslProps): JSX.Element {
     setMoving(true);
     const seek: any = seekbar.current;
     const fill: any = barFill.current;
-    const p = (e.center.x - seek.offsetLeft) / seek.clientWidth;
+    const p = (e.center.x - seek.getBoundingClientRect().x) / seek.clientWidth;
     const width = clamp(p, 0, 1) * 100;
     fill.style.width = width + '%';
     setUiRatio(width);
@@ -78,7 +77,7 @@ export function DragBarHsl(props: DragBarHslProps): JSX.Element {
     setMoving(false);
   }
 
-  function emitToParent(width) {
+  function emitToParent(width) {    
     props.onChange &&
       props.onChange({
         ratio: `${width}`,
