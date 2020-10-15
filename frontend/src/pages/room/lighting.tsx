@@ -117,12 +117,11 @@ export function Lighting(): JSX.Element {
         <div className={styles.colorPicker}>
           <RadialColorPicker {...color} onInput={onInput} />
           <div className={styles.toggle}>
+            <DragBarHsl ratio={0.8} type='s' hsl={{h: 184, l: 40}}></DragBarHsl>
             <ToggleRadialColorPicker readonly={false} />
+            <DragBarHsl ratio={0.4} type='s' hsl={{h: 184, s: 80}}></DragBarHsl>
           </div>
         </div>
-        <br/>
-        <DragBarHsl ratio={0.8} type='s' hsl={{h: 184, l: 40}}></DragBarHsl>
-        <DragBarHsl ratio={0.4} type='l' hsl={{h: 184, s: 80}}></DragBarHsl>
       </div>
     </div>
   );
