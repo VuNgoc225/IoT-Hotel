@@ -1,21 +1,16 @@
 import React, { useEffect, useRef, useState } from 'react';
 import Hammer from 'react-hammerjs';
+import { generateHsl, hsltoString } from '../../../helpers/color.helper'
+import { HSL_S, HSL_L } from '../../../constants'
 
 import './index.scss';
 
-interface Hsl {
-    h: number,
-    s?: number,
-    l?: number,
-}
-
 export interface DragBarHslProps {
   ratio: number;
-  color?: string;
+  color: Hsl;
   readonly?: boolean;
   onChange?: any;
-  type: 's' | 'l',
-  hsl: Hsl
+  type: typeof HSL_S | typeof HSL_L,
 }
 
 function usePrevious(value) {
@@ -34,7 +29,8 @@ const useHasChanged= (val: any) => {
 export function DragBarHsl(props: DragBarHslProps): JSX.Element {
   const [uiRatio, setUiRatio] = useState(0);
   const [moving, setMoving] = useState(false);
-  const [bg, setBg] = useState(generateHsl(props.hsl));
+  const [bg, setBg] = useState(generateHsl(props.color, props.type));
+  const [hslBg, setHslBg] = useState(hsltoString(props.color));
   
 
   const seekbar = useRef(null);
@@ -46,7 +42,9 @@ export function DragBarHsl(props: DragBarHslProps): JSX.Element {
     if (hasRatioChanged && !moving) {
       setUiRatio(props.ratio*100)
     }
-  });
+    setHslBg(hsltoString(props.color));
+    setBg(generateHsl(props.color, props.type));
+  }, [props.color]);
 
   function clamp(number, min, max): number {
     return Math.max(min, Math.min(number, max));
@@ -81,9 +79,11 @@ export function DragBarHsl(props: DragBarHslProps): JSX.Element {
     props.onChange &&
       props.onChange({
         ratio: `${width}`,
+        type: props.type
       });
   }
-
+  // console.log("props.color.hsltoString", hsltoString(props.color));
+  
   return (
     <div className={`share-drag-bar-hsl ${props.readonly ? 'readonly' : ''}`}>
       <Hammer
@@ -103,13 +103,13 @@ export function DragBarHsl(props: DragBarHslProps): JSX.Element {
               className="share-drag-bar-fill"
               style={{
                 width: `${uiRatio}%`,
-                ...(props.color ? { background: `${props.color}` } : {}),
+                ...(props.color ? { backgroundColor: `${props.color}` } : {}),
               }}
             ></div>
             <div
-              className="share-drag-bar-handle"
+              className={`share-drag-bar-handle type-${props.type}`}
               style={{
-                ...(props.color ? { background: `${props.color}` } : {}),
+                ...(props.color ? { backgroundColor: `${hslBg}`} : {}),
               }}
             >
             </div>
@@ -128,24 +128,4 @@ export function DragBarHsl(props: DragBarHslProps): JSX.Element {
       </Hammer>
     </div>
   );
-}
-
-function generateHsl(hsl: Hsl){
-    let color_range = [0, 20, 40, 60, 80, 100];
-    if(hsl.s){
-        return color_range.reduce((acc, l, idx) => {
-            if(idx === color_range.length - 1){
-                return acc += `hsl(${hsl.h}, ${hsl.s}%, ${l}%))`
-            }
-            return acc += `hsl(${hsl.h}, ${hsl.s}%, ${l}%),`
-        }, 'linear-gradient(to right, ');
-    }
-    if(hsl.l){
-        return color_range.reduce((acc, s, idx) => {
-            if(idx === color_range.length - 1){
-                return acc += `hsl(${hsl.h}, ${s}%, ${hsl.l}%))`
-            }
-            return acc += `hsl(${hsl.h}, ${s}%, ${hsl.l}%),`
-        }, 'linear-gradient(to right, ')
-    }
 }
