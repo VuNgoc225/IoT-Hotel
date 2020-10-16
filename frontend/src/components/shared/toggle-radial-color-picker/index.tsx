@@ -15,6 +15,7 @@ export function ToggleRadialColorPicker(props: ToggleRadialColorPickerData): JSX
   const [bgColorAlpha, setBgColorAlpha] = useState(hsltoString(props.color, 0.5));
 
   useEffect(() => {
+    setIsOn(props.readonly);
     setBgColor(hsltoString(props.color));
     setBgColorAlpha(hsltoString(props.color, 0.5));
   }, [props.color])
@@ -37,7 +38,7 @@ export function ToggleRadialColorPicker(props: ToggleRadialColorPickerData): JSX
         className={`share-toggle-radial-color-picker-content ${isOn ? '' : ''}` }
         style={{backgroundColor: bgColor}}
         >
-        { isOn 
+        { props.readonly 
           ? (<img src="/icons/choose.svg" alt="choose icon" />) : 
           (<img src="/icons/sub.svg" alt="choose icon" />)}
         
