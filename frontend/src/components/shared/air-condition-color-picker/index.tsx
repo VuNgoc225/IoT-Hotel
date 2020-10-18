@@ -218,6 +218,7 @@ export default function RadialColorPicker(props: IMyComponentProps): JSX.Element
               width={increaseImageWidth}
               height={increaseImageHeight}
               onClick={handleDecreaseTemparature}
+              onTap={handleDecreaseTemparature}
             />
 
 
@@ -237,6 +238,7 @@ export default function RadialColorPicker(props: IMyComponentProps): JSX.Element
               width={increaseImageWidth}
               height={increaseImageHeight}
               onClick={handleIncreaseTemparature}
+              onTap={handleIncreaseTemparature}
             />
 
 
