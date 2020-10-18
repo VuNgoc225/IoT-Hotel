@@ -1,15 +1,16 @@
 .aircondition {
+  display: flex;
+  flex-wrap: wrap;
+
+  .item {
     display: flex;
-    flex-wrap: wrap;
-  
-    .item {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      width: 25%;
-      padding: 0.5rem 0;
-    }
+    justify-content: center;
+    align-items: center;
+    width: 25%;
+    padding: 0.5rem 0;
   }
-  .mgt20{
+
+  .temperatureCircle{
     margin-top: 20px;
   }
+}

@@ -58,12 +58,12 @@ export function AirCondition(): JSX.Element {
 
   return (
     <div className={styles.aircondition}>
-       <div className={styles.picker}>
-                <div className={styles.name}></div>
-                <div className={styles.mgt20}>
-                <RadialColorPicker {...color} onInput={onInput} />
-                </div>
-            </div>
+      <div className={styles.picker}>
+        <div className={styles.name}></div>
+        <div className={styles.temperatureCircle}>
+          <RadialColorPicker {...color} onInput={onInput} />
+        </div>
+      </div>
       {buttonCircles.map(
         (
           { url, isActive, text, borderColor, color, activeColor, alt },

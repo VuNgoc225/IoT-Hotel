@@ -24,12 +24,12 @@ function Room(): JSX.Element {
     {
       title: 'Lighting',
       content: Lighting(),
-      isOpen: true,
+      isOpen: false,
     },
     {
       title: 'Air Condition',
       content: AirCondition(),
-      isOpen: false,
+      isOpen: true,
     },
     {
       title: 'Curtain',
