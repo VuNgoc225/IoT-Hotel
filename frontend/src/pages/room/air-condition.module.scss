@@ -1,7 +1,4 @@
 .aircondition {
-  display: flex;
-  flex-wrap: wrap;
-
   .item {
     display: flex;
     justify-content: center;
@@ -12,5 +9,10 @@
 
   .temperatureCircle{
     margin-top: 20px;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
   }
 }

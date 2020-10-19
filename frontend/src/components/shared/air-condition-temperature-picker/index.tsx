@@ -1,9 +1,5 @@
-import React, { useEffect, useRef, useState }  from 'react';
-import fillColorWheel from './color-wheel';
-import Rotator from './rotator';
-import colorsys from 'colorsys';
+import React, { useEffect, useState }  from 'react';
 import './style.css';
-import { setTemp } from './setTemp';
 import { pickHexFromGradient } from './utils';
 import { Stage, Layer, Rect, Circle, Image, Text} from 'react-konva';
 import useImage from 'use-image';
@@ -73,7 +69,7 @@ interface IMyComponentProps extends Record<any, any> {}
 
 interface IMyComponentState extends Record<any, any> {}
 
-export default function RadialColorPicker(props: IMyComponentProps): JSX.Element {
+export default function AirConditionTemperaturePicker(props: IMyComponentProps): JSX.Element {
   const temparatureText = React.createRef() as any;
   const [temp, setTemp] = useState(defaultTemp);
   const [tempColor, setTempColor] = useState("hsl(100, 100%, 50%)");
@@ -240,31 +236,8 @@ export default function RadialColorPicker(props: IMyComponentProps): JSX.Element
               onClick={handleIncreaseTemparature}
               onTap={handleIncreaseTemparature}
             />
-
-
           </Layer>
         </Stage>
-
-        {/* <canvas className="air_condition__palette" ref={temparatureCanvas} />
-        <p className="air-temp">{temp}°C</p>
-        <div></div>
-        <div
-          ref={rotatorRef}
-          className="rcp__rotator"
-          style={{
-            pointerEvents:
-              disabled || isPressed || !isKnobIn ? 'none' : (null as any),
-          }}
-          onDoubleClick={rotateToMouse}
-        >
-          <div
-            className={`rcp__knob ${isKnobIn ? 'in' : 'out'}`}
-            style={{
-              backgroundColor: getBgKnob() || '#40ccb2',
-            }}
-            onTransitionEnd={hidePalette}
-          />
-        </div> */}
       </div>
     );
 }

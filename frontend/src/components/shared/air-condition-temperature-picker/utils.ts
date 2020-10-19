@@ -1,22 +1,5 @@
 import * as _ from "lodash";
 
-const TO_DEGREES = 180 / Math.PI;
-
-export const normalizeAngle = (angle) => {
-  const mod = angle % 360;
-
-  return mod < 0 ? 360 + mod : mod;
-};
-
-export const getRotationFromCoords = ({ x, y }, rect) => {
-  const cx = rect.left + rect.width / 2;
-  const cy = rect.top + rect.height / 2;
-
-  return Math.atan2(y - cy, x - cx) * TO_DEGREES;
-};
-
-export const noop = () => {};
-
 export const pickHexFromGradient = (gradientsHex, angleRange, angle) => {
   var value = angle/angleRange*100;
   var gradient: any = []
@@ -33,20 +16,20 @@ export const pickHexFromGradient = (gradientsHex, angleRange, angle) => {
   //Get the two closest colors
   var firstcolor = gradient[firstIndex][1];
   var secondcolor = gradient[secondIndex][1];
-  
+
   //Calculate ratio between the two closest colors
   var firstcolor_x = angleRange*(gradient[firstIndex][0]/100);
   var secondcolor_x = angleRange*(gradient[secondIndex][0]/100) - firstcolor_x;
   var slider_x = angleRange*(value/100) - firstcolor_x;
   var ratio = slider_x/secondcolor_x
-  
+
   var range = (gradient[secondIndex][0] - gradient[firstIndex][0])/100*angleRange;
   var valueAngle = angle - gradient[firstIndex][0]/100*angleRange;
   var ratio = valueAngle/range
 
   //Get the color with pickHex(thx, less.js's mix function!)
   var result = pickHex( secondcolor, firstcolor, ratio );
-                 
+
   return 'rgb('+result.join()+')';
 }
 

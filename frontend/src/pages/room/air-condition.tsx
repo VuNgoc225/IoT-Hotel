@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { AccordionData } from '../../components/shared/accordion';
-import RadialColorPicker from '../../components/shared/air-condition-color-picker';
+import TemperaturePicker from '../../components/shared/air-condition-temperature-picker';
 import {
   ButtonCircle,
   ButtonCircleData,
@@ -61,30 +61,32 @@ export function AirCondition(): JSX.Element {
       <div className={styles.picker}>
         <div className={styles.name}></div>
         <div className={styles.temperatureCircle}>
-          <RadialColorPicker {...color} onInput={onInput} />
+          <TemperaturePicker {...color} onInput={onInput} />
         </div>
       </div>
-      {buttonCircles.map(
-        (
-          { url, isActive, text, borderColor, color, activeColor, alt },
-          idx
-        ) => {
-          return (
-            <div className={styles.item} key={idx}>
-              <ButtonCircle
-                url={url}
-                isActive={isActive}
-                text={text}
-                color={color}
-                activeColor={activeColor}
-                borderColor={borderColor}
-                alt={alt}
-                onChange={handleChangeOpen}
-              />
-            </div>
-          );
-        }
-      )}
+      <div className={styles.actions}>
+        {buttonCircles.map(
+          (
+            { url, isActive, text, borderColor, color, activeColor, alt },
+            idx
+          ) => {
+            return (
+              <div className={styles.item} key={idx}>
+                <ButtonCircle
+                  url={url}
+                  isActive={isActive}
+                  text={text}
+                  color={color}
+                  activeColor={activeColor}
+                  borderColor={borderColor}
+                  alt={alt}
+                  onChange={handleChangeOpen}
+                />
+              </div>
+            );
+          }
+        )}
+      </div>
     </div>
   );
 }
