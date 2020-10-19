@@ -13,7 +13,6 @@ import { AirCondition } from '../room/air-condition'
 import { Curtain } from '../room/curtain'
 import { Heatpump } from '../room/heatpump'
 
-
 interface IRealRoom{
     devices?: Array<IDevice>;
     fetchDevices?: Function
