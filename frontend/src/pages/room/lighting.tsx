@@ -52,7 +52,7 @@ export function Lighting(): JSX.Element {
   });
 
   const onInput = (hue, rgb) => {
-    console.log('[rgb]', rgb);
+    // console.log('[rgb]', rgb);
     setColor((prev) => {
       return {
         ...prev,
