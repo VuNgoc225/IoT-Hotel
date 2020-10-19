@@ -2,11 +2,11 @@
 
 namespace App\Services;
 
-use App\Models\Device;
+use Exception;
 use App\Models\DeviceTopic;
-use Illuminate\Support\Str;
 use App\Services\WebsocketService;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Redis;
 use PhpMqtt\Client\Exceptions\DataTransferException;
 
@@ -91,6 +91,7 @@ class  MQTTClient
 
     public function start(){
         try {
+
             $mqtt = new \PhpMqtt\Client\MQTTClient(
                 $this->server,
                 $this->port,
@@ -99,6 +100,20 @@ class  MQTTClient
                 new \PhpMqtt\Client\Repositories\MemoryRepository(),
                 Log::channel('mqtt-listener')
             );
+
+            if ($this->supportsAsyncSignals()) {
+                pcntl_async_signals(true);
+
+                pcntl_signal(SIGINT, function (int $signal, $info) use ($mqtt) {
+                    Log::channel('mqtt')->debug("terminated by SIGINT (SIGINT is sent via CTRL+C or CTRL+BREAK)");
+                    $mqtt->interrupt();
+                });
+
+                pcntl_signal(SIGTERM, function (int $signal, $info) use ($mqtt) {
+                    Log::channel('mqtt')->debug("terminated by SIGTERM (process be killed");
+                    $mqtt->interrupt();
+                });
+            }
 
             $mqtt->connect();
 
@@ -114,10 +129,35 @@ class  MQTTClient
             }
             $mqtt->loop(true);
             $mqtt->close();
+
+            $this->sendNotificationEmail('Safety closed');
         } catch (DataTransferException $e) {
             // Start again on lost connection
-            Log::channel('mqtt')->debug("Reconnect to MQTT server");
+            Log::channel('mqtt')->error("Reconnect to MQTT server");
             $this->start();
+        } catch (Exception $e) {
+            Log::channel('mqtt')->error("Mqtt listener exception: ".$e->getMessage());
+            $this->sendNotificationEmail($e->getMessage());
+            throw $e;
+        }
+    }
+
+    private function supportsAsyncSignals()
+    {
+        return extension_loaded('pcntl');
+    }
+
+    private function sendNotificationEmail($reason)
+    {
+        if(!blank(env('SYSTEM_ERROR_NOTIFICATION_EMAIL'))){
+
+            Log::channel('mqtt')->debug("Connection closed");
+
+            Mail::raw($reason, function ($message) {
+                $message->from(env('MAIL_FROM_ADDRESS'), env('MAIL_FROM_NAME'));
+
+                $message->to(env('SYSTEM_ERROR_NOTIFICATION_EMAIL'), 'Admin')->subject('MQTT listener down');
+            });
         }
     }
 }

@@ -13,32 +13,32 @@ function Room(): JSX.Element {
   const menus: AccordionData[] = [
     {
       title: 'Scenario',
-      content: Scenario(),
+      children: Scenario(),
       isOpen: false,
     },
     {
       title: 'Door',
-      content: Door(),
+      children: Door(),
       isOpen: false,
     },
     {
       title: 'Lighting',
-      content: Lighting(),
+      children: Lighting(),
       isOpen: false,
     },
     {
       title: 'Air Condition',
-      content: AirCondition(),
+      children: AirCondition(),
       isOpen: true,
     },
     {
       title: 'Curtain',
-      content: Curtain(),
+      children: Curtain(),
       isOpen: false,
     },
     {
       title: 'Heatpump',
-      content: Heatpump(),
+      children: Heatpump(),
       isOpen: false,
     },
   ];
@@ -49,15 +49,16 @@ function Room(): JSX.Element {
 
   return (
     <div className={styles.roomPage}>
-      {menus.map(({ title, content, isOpen }, idx) => {
+      {menus.map(({ title, children, isOpen }, idx) => {
         return (
           <div key={idx}>
             <Accordion
               title={title}
-              content={content}
               isOpen={isOpen}
               onChange={handleChangeOpen}
-            />
+            >
+              {children}
+            </Accordion>
           </div>
         );
       })}

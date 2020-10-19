@@ -83,7 +83,7 @@ export default function RadialColorPicker(props: IMyComponentProps): JSX.Element
   const [dragCircleX, setDragCircleX] = useState(dotRadius+circleThickness/2);
   const [dragCircleY, setDragCircleY] = useState(circleWidth/2);
 
-  
+
   const dragBoundFunc: any = (pos) => {
     var x = xCenterOfCicleImage;
     var y = yCenterOfCicleImage;
@@ -120,7 +120,7 @@ export default function RadialColorPicker(props: IMyComponentProps): JSX.Element
     var value = Math.round(minValue + (angle360-minAngle)/ delta)
 
     setTemp(value);
-  
+
     setTempColor(`${pickHexFromGradient(gradient, maxAngle-minAngle, angle360-minAngle)}`);
   }
 
@@ -161,11 +161,11 @@ export default function RadialColorPicker(props: IMyComponentProps): JSX.Element
     setDragCircleX(newDragCircleX);
     setDragCircleY(newDragCircleY);
   }
- 
+
   useEffect(() => {
     const temperatureTextX = xCenterOfCicleImage - (temparatureText.current ? temparatureText.current.textWidth/2 : 0);
     const temperatureTextY = yCenterOfCicleImage - (temparatureText.current ? temparatureText.current.textHeight/2 : 0);
-    
+
     setTemperatureTextX(temperatureTextX);
     setTemperatureTextY(temperatureTextY);
 
@@ -179,42 +179,42 @@ export default function RadialColorPicker(props: IMyComponentProps): JSX.Element
         <Stage width={300} height={300}>
           <Layer>
             <CircleImage x={dotRadius} y={dotRadius} />
-            <Text 
+            <Text
               ref={temparatureText}
-              text={`${temp? temp+ "°C" : ''}`} 
+              text={`${temp? temp+ "°C" : ''}`}
 
               x={temperatureTextX}
               y={temperatureTextY}
-              fontSize={80} 
-              fontFamily={"Proxima Nova Semi bold"} 
-              fill={tempColor} 
-              align={`center`} 
-            />
-            <Circle 
-              draggable={true} 
-              x={dragCircleX}
-              y={dragCircleY} 
-              radius={dotRadius-2} 
-              stroke="#FFFFFF" 
-              strokeWidth={strokeWidth} 
+              fontSize={80}
+              fontFamily={"Proxima Nova Semi bold"}
               fill={tempColor}
-              dragBoundFunc={dragBoundFunc} 
+              align={`center`}
+            />
+            <Circle
+              draggable={true}
+              x={dragCircleX}
+              y={dragCircleY}
+              radius={dotRadius-2}
+              stroke="#FFFFFF"
+              strokeWidth={strokeWidth}
+              fill={tempColor}
+              dragBoundFunc={dragBoundFunc}
               onDragMove={handleOnDragMove}
             />
 
-            <DecreaseImage 
-              x={dotRadius + 40} 
-              y={dotRadius + circleHeight + 4} 
+            <DecreaseImage
+              x={dotRadius + 40}
+              y={dotRadius + circleHeight + 4}
             />
-            <MinusImage 
-              x={dotRadius + 40 + increaseImageWidth/2} 
-              y={dotRadius + circleHeight + 4} 
+            <MinusImage
+              x={dotRadius + 40 + increaseImageWidth/2}
+              y={dotRadius + circleHeight + 4}
             />
-            <Rect 
-              x={dotRadius + 40} 
-              y={dotRadius + circleHeight + 4} 
+            <Rect
+              x={dotRadius + 40}
+              y={dotRadius + circleHeight + 4}
 
-              // stroke="black" 
+              // stroke="black"
               width={increaseImageWidth}
               height={increaseImageHeight}
               onClick={handleDecreaseTemparature}
@@ -222,19 +222,19 @@ export default function RadialColorPicker(props: IMyComponentProps): JSX.Element
             />
 
 
-            <IncreaseImage 
-              x={dotRadius + circleWidth - increaseImageWidth - 40} 
-              y={dotRadius + circleHeight + 4} 
+            <IncreaseImage
+              x={dotRadius + circleWidth - increaseImageWidth - 40}
+              y={dotRadius + circleHeight + 4}
             />
-            <PlusImage 
-              x={dotRadius + circleWidth - increaseImageWidth/2 - 55} 
-              y={dotRadius + circleHeight - 6} 
+            <PlusImage
+              x={dotRadius + circleWidth - increaseImageWidth/2 - 55}
+              y={dotRadius + circleHeight - 6}
             />
-            <Rect 
-              x={dotRadius + circleWidth - increaseImageWidth - 40} 
-              y={dotRadius + circleHeight + 4} 
+            <Rect
+              x={dotRadius + circleWidth - increaseImageWidth - 40}
+              y={dotRadius + circleHeight + 4}
 
-              // stroke="black" 
+              // stroke="black"
               width={increaseImageWidth}
               height={increaseImageHeight}
               onClick={handleIncreaseTemparature}
