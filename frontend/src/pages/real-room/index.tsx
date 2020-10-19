@@ -71,7 +71,7 @@ class RealRoom extends React.Component<IRealRoom>{
                     <option value="2">Room 2</option>
                     <option value="3">Room 3</option>
                 </select> */}
-
+                <div className={styles.homeTitle}>Select room</div>
                 <div className="block relative">
                     <select
                         className={`${styles.selectRoom} + block appearance-none w-full bg-white border `}

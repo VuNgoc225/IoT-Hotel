@@ -10,6 +10,7 @@ export interface ButtonCircleData {
   onChange?: any;
   url?: string;
   alt?: string;
+  isFlash?: boolean;
 }
 
 ButtonCircle.defaultProps = {
@@ -17,11 +18,11 @@ ButtonCircle.defaultProps = {
   activeColor: '#FFFFFF',
   alt: 'scenario icon',
   borderColor: 'linear-gradient(135deg, #22C9F8 0%, #97E8FF 100%)',
+  isFlash: false,
 };
 
 export function ButtonCircle(props: ButtonCircleData): JSX.Element {
   const [isActive, setActive] = useState(props.isActive);
-
   const activeStyles = {
     backgroundColor: `${props.activeColor}`,
     mask: `url(${props.url}) no-repeat center / contain`,
@@ -35,17 +36,20 @@ export function ButtonCircle(props: ButtonCircleData): JSX.Element {
   };
 
   useEffect(() => {
-    setActive(props.isActive);
+    setActive(props.isActive);  
   }, [props.isActive]); // eslint-disable-line react-hooks/exhaustive-deps
 
   function onClick() {
-    setActive(!isActive);
+    if (!props.isFlash) {
+      setActive(!isActive);
+    }
     props.onChange &&
       props.onChange({
         isActive: !isActive,
         text: props.text,
       });
   }
+
 
   return (
     <div className="share-button-circle">
@@ -59,7 +63,7 @@ export function ButtonCircle(props: ButtonCircleData): JSX.Element {
         }}
       >
         <button 
-          className={isActive ? 'active' : ''}
+          className={`${isActive && 'active'} ${props.isFlash && 'isFlash'}`}
           onClick={onClick}
           style={{
             background:
