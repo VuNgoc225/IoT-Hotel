@@ -4,6 +4,7 @@ import * as actionTypes from '../actionTypes'
 
 export function* startup(){
     yield fork(fetchDevices)
+    yield fork(fetchScenarios)
 }
 
 export function* toggleLight(action: any){
@@ -31,6 +32,15 @@ export function* watchFetchDevices(){
 
 export function* watchDevices(){
     yield takeLatest(actionTypes.DEVICE_BACKEND_STATUS_UPDATED, updateDeviceStatus)
+}
+
+export function* fetchScenarios(){
+    const data = yield call(Api.fetchScenarios)
+    yield put({type: actionTypes.SET_SCENARIOS, payload: {scenarios: data}})
+}
+
+export function* watchFetchScenarios(){
+    yield takeLatest(actionTypes.FETCH_SCENARIOS, fetchScenarios)
 }
 
 export function* rootSaga(){

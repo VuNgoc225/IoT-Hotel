@@ -38,4 +38,14 @@ type Hsl = {
     hue: number,
     saturation?: number,
     luminosity?: number,
-  }
+}
+
+type IScenario = {
+    name: string,
+    stt_topic: string,
+    cmd_topic: string,
+    color: string,
+    icon: string,
+    group: string,
+    priority: number | null
+}

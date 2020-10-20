@@ -19,3 +19,16 @@ function controlLight(cmd: ICmd){
         cmd,
     }
 }
+
+function fetchScenarios(){
+    return{
+        type: actionTypes.FETCH_SCENARIOS,
+    }
+}
+
+function setScenarios(scenarios: Array<IScenario>){
+    return{
+        type: actionTypes.SET_SCENARIOS,
+        scenarios,
+    }
+}

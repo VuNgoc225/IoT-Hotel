@@ -2,7 +2,10 @@ import React from 'react'
 import { Accordion } from '../../components/shared/accordion'
 import OnOffLight from './light-on-off'
 import BrightLight from './bright-light'
-import { FETCH_DEVICES } from '../../actionTypes'
+import { 
+    FETCH_DEVICES,
+    FETCH_SCENARIOS,
+} from '../../actionTypes'
 import { connect } from 'react-redux'
 import * as constants from '../../constants'
 import RgbLight from './rgb-light'
@@ -15,7 +18,9 @@ import { Heatpump } from '../room/heatpump'
 
 interface IRealRoom{
     devices?: Array<IDevice>;
-    fetchDevices?: Function
+    scenarios?: Array<IScenario>;
+    fetchDevices?: Function;
+    fetchScenarios?: Function;
 }
 interface IRealRoomState{
     room_id: string | null;
@@ -31,26 +36,26 @@ class RealRoom extends React.Component<IRealRoom>{
             room_id: new_room_id
         })
         if(this.props.fetchDevices) this.props.fetchDevices();
+        if(this.props.fetchScenarios) this.props.fetchScenarios();
     }
     render(){
         const devices: Array<IDevice> | undefined = this.props.devices;
+        const lights = devices?.filter(device => constants.LIGHTS.includes(device.type));
+        const heatpumps = devices?.filter(device => device.type === constants.HEATPUMP);
+        const scenarios: Array<IScenario> | undefined = this.props.scenarios;
+
         let content = (
-            <div>
-            </div>
+            <div>Lights not found!</div>
         )
 
-        if(devices !== undefined){
-            let devicesLayouts = devices.map(device =>
-                getDeviceLayout(device)
+        if(lights !== undefined){
+            let lightsLayouts = lights.map(device =>
+                getLightsLayout(device)
             )
             content = (
                 <div>
-                    {devicesLayouts}
+                    {lightsLayouts}
                 </div>
-            )
-        }else{
-            content = (
-                <div>Devices not found!</div>
             )
         }
 
@@ -61,16 +66,6 @@ class RealRoom extends React.Component<IRealRoom>{
                     <span className={styles.overLay}></span>
                     <span className={styles.text}>Room control</span>
                 </div>
-                {/* <select
-                    className={styles.selectRoom}
-                    value={this.state.room_id ? this.state.room_id : "3"}
-                    onChange={(e) => this.onSelectRoomChanged(e)}
-                >
-                    <option value="1">Room 1</option>
-                    <option value="2">Room 2</option>
-                    <option value="3">Room 3</option>
-                </select> */}
-
                 <div className="block relative">
                     <select
                         className={`${styles.selectRoom} + block appearance-none w-full bg-white border `}
@@ -141,21 +136,23 @@ class RealRoom extends React.Component<IRealRoom>{
 }
 
 function mapStateToProps(state: any){
-    const { devices } = state.deviceReducer;
+    const { devices, scenarios } = state.deviceReducer;
     return {
-      devices: devices ? devices : []
+      devices: devices ? devices : [],
+      scenarios: scenarios ? scenarios : [],
     }
 }
 
 const mapDispatchToProps = (dispatch: any) => {
     return {
-      fetchDevices: () => dispatch({ type: FETCH_DEVICES})
+      fetchDevices: () => dispatch({ type: FETCH_DEVICES}),
+      fetchScenarios: () => dispatch({ type: FETCH_SCENARIOS}),
     }
   }
 
 export default connect(mapStateToProps, mapDispatchToProps)(RealRoom);
 
-function getDeviceLayout(device: IDevice){
+function getLightsLayout(device: IDevice){
     if(device.type === constants.LIGHT){
         return (<OnOffLight key={device.id} device={device} ></OnOffLight>)
     }

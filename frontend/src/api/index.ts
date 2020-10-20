@@ -24,5 +24,10 @@ export const Api = {
             topics: cmd.topics,
             topic_type: cmd.topic_type
         });
+    },
+    fetchScenarios: async () => {
+        let equipment_info_id = localStorage.getItem(EQUIPMENT_INFO_ID) || 1;
+        const res = await axios.get(`${BACK_END_URL}/api/scenarios?equipment_info_id=${equipment_info_id}`,);
+        return res.data;
     }
 }
