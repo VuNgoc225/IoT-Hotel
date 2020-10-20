@@ -90,51 +90,58 @@ class  MQTTClient
     }
 
     public function start(){
+        $this->mqtt = new \PhpMqtt\Client\MQTTClient(
+            $this->server,
+            $this->port,
+            $this->clientId,
+            null,
+            new \PhpMqtt\Client\Repositories\MemoryRepository(),
+            Log::channel('mqtt-listener')
+        );
+
+        if ($this->supportsAsyncSignals()) {
+            pcntl_async_signals(true);
+
+            pcntl_signal(SIGINT, function (int $signal, $info) {
+                Log::channel('mqtt')->debug("terminated by SIGINT (SIGINT is sent via CTRL+C or CTRL+BREAK)");
+                $this->mqtt->interrupt();
+            });
+
+            pcntl_signal(SIGTERM, function (int $signal, $info) {
+                Log::channel('mqtt')->debug("terminated by SIGTERM (process be killed");
+                $this->mqtt->interrupt();
+            });
+        }
+
+        $this->mqtt->connect();
+        $this->device_topics = DeviceTopic::all();
+        $this->websocketService = new WebsocketService;
+
+        $this->loop();
+    }
+
+    private function loop(){
+        // Don't use local variable to avoid leak of memory
+
         try {
-
-            $mqtt = new \PhpMqtt\Client\MQTTClient(
-                $this->server,
-                $this->port,
-                $this->clientId,
-                null,
-                new \PhpMqtt\Client\Repositories\MemoryRepository(),
-                Log::channel('mqtt-listener')
-            );
-
-            if ($this->supportsAsyncSignals()) {
-                pcntl_async_signals(true);
-
-                pcntl_signal(SIGINT, function (int $signal, $info) use ($mqtt) {
-                    Log::channel('mqtt')->debug("terminated by SIGINT (SIGINT is sent via CTRL+C or CTRL+BREAK)");
-                    $mqtt->interrupt();
-                });
-
-                pcntl_signal(SIGTERM, function (int $signal, $info) use ($mqtt) {
-                    Log::channel('mqtt')->debug("terminated by SIGTERM (process be killed");
-                    $mqtt->interrupt();
-                });
-            }
-
-            $mqtt->connect();
-
-            $device_topics = DeviceTopic::all();
-            $websocketService = new WebsocketService;
-
-            foreach ($device_topics as $device_topic){
-                $mqtt->subscribe($device_topic->stt_topic, function ($topic, $message) use($device_topic, $websocketService) {
+            foreach ($this->device_topics as $device_topic){
+                $this->mqtt->subscribe($device_topic->stt_topic, function ($topic, $message) use($device_topic) {
                     Redis::set($topic, $message);
-                    $websocketService->send($device_topic->device_id, $topic, $message);
+                    $this->websocketService->send($device_topic->device_id, $topic, $message);
                     Log::channel('mqtt')->debug("topic: $topic, msg: $message");
                 }, 0);
             }
-            $mqtt->loop(true);
-            $mqtt->close();
 
+            $this->mqtt->loop(true);
+            $this->mqtt->close();
             $this->sendNotificationEmail('Safety closed');
+
         } catch (DataTransferException $e) {
             // Start again on lost connection
             Log::channel('mqtt')->error("Reconnect to MQTT server");
-            $this->start();
+
+            $this->mqtt->connect();
+            $this->loop();
         } catch (Exception $e) {
             Log::channel('mqtt')->error("Mqtt listener exception: ".$e->getMessage());
             $this->sendNotificationEmail($e->getMessage());
