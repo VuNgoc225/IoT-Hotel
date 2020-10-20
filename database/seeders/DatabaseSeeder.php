@@ -4,6 +4,7 @@ namespace Database\Seeders;
 
 use App\Models\Device;
 use App\Models\DeviceTopic;
+use App\Models\Scenario;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 
@@ -34,6 +35,10 @@ class DatabaseSeeder extends Seeder
                 ["id" => 12, "equipment_info_id" => "3", "name" => "Light 03 Onoff", "tag_name" =>  "null 09", "type" => "light"],
                 ["id" => 13, "equipment_info_id" => "3", "name" => "Light 04 - Bright Light", "tag_name" =>  "null 10", "type" => "bright_light"],
                 ["id" => 14, "equipment_info_id" => "3", "name" => "Light 05 - RGB Light", "tag_name" =>  "null 11", "type" => "rgb_light"],
+                // heatpump
+                ["id" => 15, "equipment_info_id" => "3", "name" => "Bath Room 01", "tag_name" =>  "null 12", "type" => "heatpump"],
+                ["id" => 16, "equipment_info_id" => "3", "name" => "Bath Room 02", "tag_name" =>  "null 13", "type" => "heatpump"],
+                ["id" => 17, "equipment_info_id" => "3", "name" => "Bath Room 03", "tag_name" =>  "null 14", "type" => "heatpump"],
 
             ];
             foreach ($devices as $device) {
@@ -72,7 +77,10 @@ class DatabaseSeeder extends Seeder
                 ["device_id" => 14, "stt_topic" => "vali/rgb/green/value/stt", "cmd_topic" =>  "vali/rgb/green/value/cmd", "type" => "integer_green"],
                 ["device_id" => 14, "stt_topic" => "vali/rgb/blue/onoff/stt", "cmd_topic" =>  "vali/rgb/blue/onoff/cmd", "type" => "boolean"],
                 ["device_id" => 14, "stt_topic" => "vali/rgb/blue/value/stt", "cmd_topic" =>  "vali/rgb/blue/value/cmd", "type" => "integer_blue"],
-
+                // heatpump
+                ["device_id" => 15, "stt_topic" => "vali/heatpump/bathroom01/stt", "cmd_topic" =>  "vali/heatpump/bathroom01/cmd", "type" => "boolean"],
+                ["device_id" => 16, "stt_topic" => "vali/heatpump/bathroom02/stt", "cmd_topic" =>  "vali/heatpump/bathroom02/cmd", "type" => "boolean"],
+                ["device_id" => 17, "stt_topic" => "vali/heatpump/bathroom03/stt", "cmd_topic" =>  "vali/heatpump/bathroom03/cmd", "type" => "boolean"],
 
             ];
             foreach ($device_topics as $device_topic) {
@@ -82,6 +90,37 @@ class DatabaseSeeder extends Seeder
                 $new_device_topic->cmd_topic = $device_topic['cmd_topic'];
                 $new_device_topic->type = $device_topic['type'];
                 $new_device_topic->save();
+            }
+        });
+
+        DB::transaction(function () {
+            $scenarios = [
+                ['name' => 'Sleeping', 'stt_topic' => '', 'cmd_topic' => '', 'color' => '#71E0FF', 'icon' => 'sleep.svg', 'group' => 'scenario-1', 'priority' => 1, 'equipment_info_id' => 3],
+                ['name' => 'Relax', 'stt_topic' => '', 'cmd_topic' => '', 'color' => '#CFA3FF', 'icon' => 'relax.svg', 'group' => 'scenario-1', 'priority' => 2, 'equipment_info_id' => 3],
+                ['name' => 'Cinema', 'stt_topic' => '', 'cmd_topic' => '', 'color' => '#FFCBE2', 'icon' => 'cinema.svg', 'group' => 'scenario-1', 'priority' => 3, 'equipment_info_id' => 3],
+                ['name' => 'Clean Up', 'stt_topic' => '', 'cmd_topic' => '', 'color' => '#51E9DD', 'icon' => 'clean-up.svg', 'equipment_info_id' => 3],
+                ['name' => 'Emergency', 'stt_topic' => '', 'cmd_topic' => '', 'color' => '#FFE28A', 'icon' => 'emergency.svg', 'equipment_info_id' => 3],
+                ['name' => 'Do Not Disturb', 'stt_topic' => '', 'cmd_topic' => '', 'color' => '#F94646', 'icon' => 'disturb.svg', 'equipment_info_id' => 3],
+
+                ['name' => 'Open', 'stt_topic' => '', 'cmd_topic' => '', 'color' => '#71E0FF', 'icon' => 'open.svg', 'group' => 'scenario-curtain', 'priority' => 1, 'equipment_info_id' => 3],
+                ['name' => 'Close', 'stt_topic' => '', 'cmd_topic' => '', 'color' => '#71E0FF', 'icon' => 'close.svg', 'group' => 'scenario-curtain', 'priority' => 2, 'equipment_info_id' => 3],
+                ['name' => 'Stop', 'stt_topic' => '', 'cmd_topic' => '', 'color' => '#71E0FF', 'icon' => 'stop.svg', 'group' => 'scenario-curtain', 'priority' => 3, 'equipment_info_id' => 3],
+            ];
+            foreach ($scenarios as $scenario) {
+                $new_scenario = new Scenario();
+                $new_scenario->name = $scenario['name'];
+                $new_scenario->stt_topic = $scenario['stt_topic'];
+                $new_scenario->cmd_topic = $scenario['cmd_topic'];
+                $new_scenario->color = $scenario['color'];
+                $new_scenario->icon = $scenario['icon'];
+                if(isset($scenario['group'])){
+                    $new_scenario->group = $scenario['group'];
+                }
+                if(isset($scenario['priority'])){
+                    $new_scenario->group = $scenario['priority'];
+                }
+                $new_scenario->equipment_info_id = $scenario['equipment_info_id'];
+                $new_scenario->save();
             }
         });
     }
