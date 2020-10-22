@@ -2,7 +2,7 @@ import React from 'react'
 import { Accordion } from '../../components/shared/accordion'
 import OnOffLight from './light-on-off'
 import BrightLight from './bright-light'
-import { 
+import {
     FETCH_DEVICES,
     FETCH_SCENARIOS,
 } from '../../actionTypes'
@@ -15,6 +15,7 @@ import { Door } from '../room/door'
 import { AirCondition } from '../room/air-condition'
 import { Curtain } from '../room/curtain'
 import { Heatpump } from '../room/heatpump'
+import {ButtonCircle} from "../../components/shared/button-circle";
 
 interface IRealRoom{
     devices?: Array<IDevice>;
@@ -43,6 +44,36 @@ class RealRoom extends React.Component<IRealRoom>{
         const lights = devices?.filter(device => constants.LIGHTS.includes(device.type));
         const heatpumps = devices?.filter(device => device.type === constants.HEATPUMP);
         const scenarios: Array<IScenario> | undefined = this.props.scenarios;
+        const scenarios_1 = scenarios?.filter(scenario => scenario.group === 'scenario-1')
+          .sort((a,b) => {
+            if(a.priority !== null && b.priority !== null) {
+              return a.priority - b.priority
+            }else{
+              return 0
+            }
+          })
+        const single_scenarios = scenarios?.filter(scenario => scenario.group === null)
+
+        const curtain_scenarios = scenarios?.filter(scenario => scenario.group === 'scenario-curtain')
+
+        let contentScenario = (
+          <div>Scenarios not found</div>
+        )
+        if(scenarios_1 !== undefined){
+          let contentScenario_1Layout = scenarios_1.map(scenario => getScenarioLayout(scenario))
+          let contentScenario_Single = single_scenarios?.map(scenario => getScenarioLayout(scenario))
+
+          contentScenario = (
+            <React.Fragment>
+              <div className="row mt-2">
+                {contentScenario_1Layout}
+              </div>
+              <div className="row mt-2">
+                {contentScenario_Single}
+              </div>
+            </React.Fragment>
+          )
+        }
 
         let content = (
             <div>Lights not found!</div>
@@ -88,7 +119,7 @@ class RealRoom extends React.Component<IRealRoom>{
                     isOpen={true}
                     onChange={() => {}}
                 >
-                    <Scenario/>
+                  {contentScenario}
                 </Accordion>
 
                 <Accordion
@@ -162,4 +193,20 @@ function getLightsLayout(device: IDevice){
     if(device.type === constants.RGB_LIGHT){
         return (<RgbLight key={device.id} device={device}></RgbLight>)
     }
+}
+
+function getScenarioLayout(scenario: IScenario){
+  return (
+    <div className="col-4 d-flex justify-content-center">
+      <ButtonCircle
+        text={scenario.name}
+        color={scenario.color}
+        borderColor={scenario.color}
+        icon={scenario.icon}
+        onChange={() => {
+          console.log("scenario clicked")
+        }}
+      />
+    </div>
+  )
 }

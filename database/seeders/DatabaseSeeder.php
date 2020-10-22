@@ -95,16 +95,16 @@ class DatabaseSeeder extends Seeder
 
         DB::transaction(function () {
             $scenarios = [
-                ['name' => 'Sleeping', 'stt_topic' => '', 'cmd_topic' => '', 'color' => '#71E0FF', 'icon' => 'sleep.svg', 'group' => 'scenario-1', 'priority' => 1, 'equipment_info_id' => 3],
-                ['name' => 'Relax', 'stt_topic' => '', 'cmd_topic' => '', 'color' => '#CFA3FF', 'icon' => 'relax.svg', 'group' => 'scenario-1', 'priority' => 2, 'equipment_info_id' => 3],
-                ['name' => 'Cinema', 'stt_topic' => '', 'cmd_topic' => '', 'color' => '#FFCBE2', 'icon' => 'cinema.svg', 'group' => 'scenario-1', 'priority' => 3, 'equipment_info_id' => 3],
-                ['name' => 'Clean Up', 'stt_topic' => '', 'cmd_topic' => '', 'color' => '#51E9DD', 'icon' => 'clean-up.svg', 'equipment_info_id' => 3],
-                ['name' => 'Emergency', 'stt_topic' => '', 'cmd_topic' => '', 'color' => '#FFE28A', 'icon' => 'emergency.svg', 'equipment_info_id' => 3],
-                ['name' => 'Do Not Disturb', 'stt_topic' => '', 'cmd_topic' => '', 'color' => '#F94646', 'icon' => 'disturb.svg', 'equipment_info_id' => 3],
+                ['name' => 'Sleeping', 'stt_topic' => '', 'cmd_topic' => '', 'color' => '#71E0FF', 'icon' => 'icons/sleep.svg', 'group' => 'scenario-1', 'priority' => 1, 'equipment_info_id' => 3],
+                ['name' => 'Relax', 'stt_topic' => '', 'cmd_topic' => '', 'color' => '#CFA3FF', 'icon' => 'icons/relax.svg', 'group' => 'scenario-1', 'priority' => 2, 'equipment_info_id' => 3],
+                ['name' => 'Cinema', 'stt_topic' => '', 'cmd_topic' => '', 'color' => '#FFCBE2', 'icon' => 'icons/cinema.svg', 'group' => 'scenario-1', 'priority' => 3, 'equipment_info_id' => 3],
+                ['name' => 'Clean Up', 'stt_topic' => '', 'cmd_topic' => '', 'color' => '#51E9DD', 'icon' => 'icons/clean-up.svg', 'equipment_info_id' => 3],
+                ['name' => 'Emergency', 'stt_topic' => '', 'cmd_topic' => '', 'color' => '#FFE28A', 'icon' => 'icons/emergency.svg', 'equipment_info_id' => 3],
+                ['name' => 'Do Not Disturb', 'stt_topic' => '', 'cmd_topic' => '', 'color' => '#F94646', 'icon' => 'icons/disturb.svg', 'equipment_info_id' => 3],
 
-                ['name' => 'Open', 'stt_topic' => '', 'cmd_topic' => '', 'color' => '#71E0FF', 'icon' => 'open.svg', 'group' => 'scenario-curtain', 'priority' => 1, 'equipment_info_id' => 3],
-                ['name' => 'Close', 'stt_topic' => '', 'cmd_topic' => '', 'color' => '#71E0FF', 'icon' => 'close.svg', 'group' => 'scenario-curtain', 'priority' => 2, 'equipment_info_id' => 3],
-                ['name' => 'Stop', 'stt_topic' => '', 'cmd_topic' => '', 'color' => '#71E0FF', 'icon' => 'stop.svg', 'group' => 'scenario-curtain', 'priority' => 3, 'equipment_info_id' => 3],
+                ['name' => 'Open', 'stt_topic' => '', 'cmd_topic' => '', 'color' => '#71E0FF', 'icon' => 'icons/open.svg', 'group' => 'scenario-curtain', 'priority' => 1, 'equipment_info_id' => 3],
+                ['name' => 'Close', 'stt_topic' => '', 'cmd_topic' => '', 'color' => '#71E0FF', 'icon' => 'icons/close.svg', 'group' => 'scenario-curtain', 'priority' => 2, 'equipment_info_id' => 3],
+                ['name' => 'Stop', 'stt_topic' => '', 'cmd_topic' => '', 'color' => '#71E0FF', 'icon' => 'icons/stop.svg', 'group' => 'scenario-curtain', 'priority' => 3, 'equipment_info_id' => 3],
             ];
             foreach ($scenarios as $scenario) {
                 $new_scenario = new Scenario();
@@ -117,7 +117,7 @@ class DatabaseSeeder extends Seeder
                     $new_scenario->group = $scenario['group'];
                 }
                 if(isset($scenario['priority'])){
-                    $new_scenario->group = $scenario['priority'];
+                    $new_scenario->priority = $scenario['priority'];
                 }
                 $new_scenario->equipment_info_id = $scenario['equipment_info_id'];
                 $new_scenario->save();

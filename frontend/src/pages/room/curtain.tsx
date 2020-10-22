@@ -8,14 +8,14 @@ import styles from './curtain.module.scss';
 export function Curtain(): JSX.Element {
   const buttonCircles: ButtonCircleData[] = [
     {
-      url: '/icons/open.svg',
+      icon: '/icons/open.svg',
       color: '#CFA3FF',
       isActive: true,
       text: 'Open',
       borderColor: 'linear-gradient(135deg, #71E0FF 0%, #00BFF5 100%)',
     },
     {
-      url: '/icons/close.svg',
+      icon: '/icons/close.svg',
       activeColor: '#FFFFFF',
       isActive: false,
       text: 'Close',
@@ -26,7 +26,7 @@ export function Curtain(): JSX.Element {
       isActive: false,
       text: 'Stop',
       borderColor: 'linear-gradient(135deg, #22C9F8 0%, #97E8FF 100%)',
-      url: '/icons/stop.svg',
+      icon: '/icons/stop.svg',
     },
   ];
 
@@ -38,13 +38,13 @@ export function Curtain(): JSX.Element {
     <div className={styles.curtain}>
       {buttonCircles.map(
         (
-          { url, isActive, text, borderColor, color, activeColor, alt },
+          { icon, isActive, text, borderColor, color, activeColor, alt },
           idx
         ) => {
           return (
             <div className={styles.item} key={idx}>
               <ButtonCircle
-                url={url}
+                icon={icon}
                 color={color}
                 activeColor={activeColor}
                 isActive={isActive}

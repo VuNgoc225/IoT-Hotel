@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import './index.scss';
+import { hexToRgbA } from '../../../helpers/color.helper'
 
 export interface ButtonCircleData {
   isActive?: boolean;
@@ -8,7 +9,7 @@ export interface ButtonCircleData {
   activeColor?: string;
   text?: string;
   onChange?: any;
-  url?: string;
+  icon?: string;
   alt?: string;
 }
 
@@ -21,17 +22,18 @@ ButtonCircle.defaultProps = {
 
 export function ButtonCircle(props: ButtonCircleData): JSX.Element {
   const [isActive, setActive] = useState(props.isActive);
+  const [backgroundColorMouseDown, setBackgroundColorMouseDown] = useState(hexToRgbA(undefined, 0.5));
 
   const activeStyles = {
     backgroundColor: `${props.activeColor}`,
-    mask: `url(${props.url}) no-repeat center / contain`,
-    WebkitMask: `url(${props.url}) no-repeat center / contain`,
+    mask: `url(${props.icon}) no-repeat center / contain`,
+    WebkitMask: `url(${props.icon}) no-repeat center / contain`,
   };
 
   const styles = {
     backgroundColor: `${props.color}`,
-    mask: `url(${props.url}) no-repeat center / contain`,
-    WebkitMask: `url(${props.url}) no-repeat center / contain`,
+    mask: `url(${props.icon}) no-repeat center / contain`,
+    WebkitMask: `url(${props.icon}) no-repeat center / contain`,
   };
 
   useEffect(() => {
@@ -39,12 +41,19 @@ export function ButtonCircle(props: ButtonCircleData): JSX.Element {
   }, [props.isActive]); // eslint-disable-line react-hooks/exhaustive-deps
 
   function onClick() {
-    setActive(!isActive);
+    // setActive(!isActive);
     props.onChange &&
       props.onChange({
-        isActive: !isActive,
-        text: props.text,
+        // isActive: !isActive,
+        // text: props.text,
       });
+  }
+
+  function handleOnMouseDown(){
+    setBackgroundColorMouseDown(hexToRgbA(props.color, 0.8));
+  }
+  function handleOnMouseUp(){
+    setBackgroundColorMouseDown(hexToRgbA(undefined, 0.5));
   }
 
   return (
@@ -58,15 +67,14 @@ export function ButtonCircle(props: ButtonCircleData): JSX.Element {
               : props.borderColor,
         }}
       >
-        <button 
+        <button
           className={isActive ? 'active' : ''}
           onClick={onClick}
           style={{
-            background:
-              isActive
-                ? props.borderColor
-                : '',
+            backgroundColor: backgroundColorMouseDown
           }}
+          onMouseDown={() => handleOnMouseDown()}
+          onMouseUp={() => handleOnMouseUp()}
         >
           <div>
             {isActive && props.activeColor && (
@@ -79,7 +87,7 @@ export function ButtonCircle(props: ButtonCircleData): JSX.Element {
               (!isActive && !props.color)) && (
               <img
                 className="share-button-circle-svg"
-                src={props.url}
+                src={props.icon}
                 alt={props.alt}
               />
             )}
