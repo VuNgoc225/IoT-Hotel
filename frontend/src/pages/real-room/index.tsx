@@ -10,12 +10,11 @@ import { connect } from 'react-redux'
 import * as constants from '../../constants'
 import RgbLight from './rgb-light'
 import styles from './index.module.scss'
-import { Scenario } from '../room/scenario'
 import { Door } from '../room/door'
 import { AirCondition } from '../room/air-condition'
 import { Curtain } from '../room/curtain'
 import { Heatpump } from '../room/heatpump'
-import {ButtonCircle} from "../../components/shared/button-circle";
+import {Scenario} from "./scenario";
 
 interface IRealRoom{
     devices?: Array<IDevice>;
@@ -42,7 +41,6 @@ class RealRoom extends React.Component<IRealRoom>{
     render(){
         const devices: Array<IDevice> | undefined = this.props.devices;
         const lights = devices?.filter(device => constants.LIGHTS.includes(device.type));
-        const heatpumps = devices?.filter(device => device.type === constants.HEATPUMP);
         const scenarios: Array<IScenario> | undefined = this.props.scenarios;
         const scenarios_1 = scenarios?.filter(scenario => scenario.group === 'scenario-1')
           .sort((a,b) => {
@@ -89,6 +87,17 @@ class RealRoom extends React.Component<IRealRoom>{
                 </div>
             )
         }
+        let curtainsLayout = (
+          <div>Scenarios not found!</div>
+        )
+        if(curtain_scenarios !== undefined){
+          curtainsLayout = (
+            <div className="row mt-2">
+              {curtain_scenarios?.map(scenario => getScenarioLayout(scenario))}
+            </div>
+          )
+        }
+
 
         return(
             <div>
@@ -109,7 +118,7 @@ class RealRoom extends React.Component<IRealRoom>{
                     </select>
                     <div className={styles.scaret}>
                         <svg xmlns="http://www.w3.org/2000/svg" width="12" height="8" viewBox="0 0 12 8" fill="none">
-                            <path fill-rule="evenodd" clip-rule="evenodd" d="M2.30565 0C1.01691 0 0.328148 1.51788 1.17679 2.48776L4.87114 6.70987C5.46875 7.39286 6.53125 7.39286 7.12887 6.70987L10.8232 2.48776C11.6719 1.51788 10.9831 0 9.69435 0H2.30565Z" fill="#929292"/>
+                            <path fillRule="evenodd" clipRule="evenodd" d="M2.30565 0C1.01691 0 0.328148 1.51788 1.17679 2.48776L4.87114 6.70987C5.46875 7.39286 6.53125 7.39286 7.12887 6.70987L10.8232 2.48776C11.6719 1.51788 10.9831 0 9.69435 0H2.30565Z" fill="#929292"/>
                         </svg>
                     </div>
                 </div>
@@ -147,10 +156,10 @@ class RealRoom extends React.Component<IRealRoom>{
 
                 <Accordion
                     title={`Curtain`}
-                    isOpen={false}
+                    isOpen={true}
                     onChange={() => {}}
                 >
-                    <Curtain/>
+                  {curtainsLayout}
                 </Accordion>
 
                 <Accordion
@@ -197,16 +206,6 @@ function getLightsLayout(device: IDevice){
 
 function getScenarioLayout(scenario: IScenario){
   return (
-    <div className="col-4 d-flex justify-content-center">
-      <ButtonCircle
-        text={scenario.name}
-        color={scenario.color}
-        borderColor={scenario.color}
-        icon={scenario.icon}
-        onChange={() => {
-          console.log("scenario clicked")
-        }}
-      />
-    </div>
+    <Scenario scenario={scenario} key={scenario.id} />
   )
 }

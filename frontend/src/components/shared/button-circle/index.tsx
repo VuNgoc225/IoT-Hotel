@@ -23,6 +23,7 @@ ButtonCircle.defaultProps = {
 export function ButtonCircle(props: ButtonCircleData): JSX.Element {
   const [isActive, setActive] = useState(props.isActive);
   const [backgroundColorMouseDown, setBackgroundColorMouseDown] = useState(hexToRgbA(undefined, 0.5));
+  const [iconColor, setIconColor] = useState(props.color);
 
   const activeStyles = {
     backgroundColor: `${props.activeColor}`,
@@ -31,7 +32,7 @@ export function ButtonCircle(props: ButtonCircleData): JSX.Element {
   };
 
   const styles = {
-    backgroundColor: `${props.color}`,
+    backgroundColor: `${iconColor}`,
     mask: `url(${props.icon}) no-repeat center / contain`,
     WebkitMask: `url(${props.icon}) no-repeat center / contain`,
   };
@@ -51,9 +52,11 @@ export function ButtonCircle(props: ButtonCircleData): JSX.Element {
 
   function handleOnMouseDown(){
     setBackgroundColorMouseDown(hexToRgbA(props.color, 0.8));
+    setIconColor(hexToRgbA(undefined, 0.8));
   }
   function handleOnMouseUp(){
     setBackgroundColorMouseDown(hexToRgbA(undefined, 0.5));
+    setIconColor(hexToRgbA(props.color, 0.8));
   }
 
   return (

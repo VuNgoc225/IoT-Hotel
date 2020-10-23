@@ -7,7 +7,7 @@ import {
 
 import styles from './scenario.module.scss';
 
-export function Scenario(): JSX.Element {
+export function ScenarioList(): JSX.Element {
   const buttonCircles: ButtonCircleData[] = [
     {
       text: 'Sleeping',

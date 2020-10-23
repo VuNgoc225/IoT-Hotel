@@ -5,7 +5,7 @@ import { Curtain } from './curtain';
 import { Door } from './door';
 import { Heatpump } from './heatpump';
 import { Lighting } from './lighting';
-import { Scenario } from './scenario';
+import { ScenarioList } from './scenarioList';
 
 import styles from './index.module.scss';
 
@@ -13,7 +13,7 @@ function Room(): JSX.Element {
   const menus: AccordionData[] = [
     {
       title: 'Scenario',
-      children: Scenario(),
+      children: ScenarioList(),
       isOpen: false,
     },
     {

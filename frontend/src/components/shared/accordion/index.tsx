@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useState } from 'react';
 import { Collapse } from 'reactstrap';
 import { AccordionIcon } from './icon';
 import './index.scss';

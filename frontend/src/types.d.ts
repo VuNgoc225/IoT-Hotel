@@ -8,7 +8,7 @@ type IDevice = {
     updated_at: string,
     topics: Array<DeviceTopic>,
  }
- 
+
  type IDeviceTopic = {
     stt_topic: string,
     cmd_topic: string,
@@ -41,6 +41,7 @@ type Hsl = {
 }
 
 type IScenario = {
+    id?: number,
     name: string,
     stt_topic: string,
     cmd_topic: string,
