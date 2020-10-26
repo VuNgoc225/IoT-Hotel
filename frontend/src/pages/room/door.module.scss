@@ -1,14 +1,14 @@
 .door {
   display: flex;
   justify-content: space-between;
-  padding: 1rem 0;
+  padding: 1.5rem 0;
 
   .text {
-    font-family: var(--extraBold);
+    // font-family: var(--extraBold);
     color: '#333333';
     font-weight: 800;
     font-size: 0.875rem;
-    line-height: 1.375rem;
+    line-height: 2rem;
   }
 
   .action {

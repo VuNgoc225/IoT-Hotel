@@ -57,9 +57,9 @@ export function ButtonCircle(props: ButtonCircleData): JSX.Element {
         className="share-button-circle-icon"
         style={{
           background:
-            isActive || !props.borderColor
-              ? 'linear-gradient(135deg, #22C9F8 0%, #97E8FF 100%)'
-              : props.borderColor,
+          !isActive
+          ? props.borderColor
+          : '',
         }}
       >
         <button 

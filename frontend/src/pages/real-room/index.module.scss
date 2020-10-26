@@ -33,11 +33,14 @@
     }
 }
 .selectRoom{
-    width: calc( 100% - 40px );
-    margin: 20px auto;
-    padding: 0.5rem 0.5rem;
+    width: calc( 100% - 1rem );
+    margin: auto;
+    margin-bottom: 1.25rem;
+    padding-left: 1rem;
+    padding-right: 1rem;
     border-width: 1px;
     height: 48px;
+    line-height: 48px;
     display: block;
     background-color: rgba(255, 255, 255, 1);
     font-size: 0.875rem;
@@ -63,14 +66,15 @@
 }
 .scaret{
     position: absolute;
-    right: 30px;
-    top: 21px;
+    right: 1.5rem;
+    top: 1.3rem;
 }
 .homeTitle{
-    font-family: 'Proxima Nova';
-    font-style: normal;
+    font-family: var(--extraBold);
+    font-size: 0.875rem;
     font-weight: 800;
-    font-size: 14px;
-    line-height: 14px;
-    padding: 8px;
+    line-height: 1.375rem;
+    color: #333333;
+    padding: 0 0.5rem;
+    margin: 1.25rem 0;
 }
