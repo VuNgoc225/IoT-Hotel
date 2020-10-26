@@ -5,7 +5,8 @@ import { ToggleRadialColorPicker } from '../../components/shared/toggle-radial-c
 import colorsys from 'colorsys';
 import styles from './lightrgb.module.scss'
 import * as actionTypes from '../../actionTypes'
-import { INTEGER_RED, INTEGER_GREEN, INTEGER_BLUE, RGB_LIGHT } from '../../constants'
+import { INTEGER_RED, INTEGER_GREEN, INTEGER_BLUE, RGB_LIGHT, HSL_S, HSL_L } from '../../constants'
+import { DragBarHsl } from '../../components/shared/drag-bar-hsl';
 
 
 type RgbLightProps = {
@@ -85,18 +86,80 @@ function RgbLight(props: RgbLightProps){
 
         })
       };
+		function onDragbarHslChange({ratio, type}){
+			console.log('onDragbarHslChange', ratio, type);
+			let ratioInt = ratio | 0;
+			let new_hsl;
 
+			if(type === HSL_S){
+				setColor((prev) => {
+					new_hsl = {
+						...prev,
+						saturation: ratioInt
+					};
+					return new_hsl;
+				});
+			}
+			if(type === HSL_L){
+				setColor((prev) => {
+					new_hsl = {
+						...prev,
+						luminosity: ratioInt
+					};
+					return new_hsl;
+				});
+			}
+			const rgb = colorsys.hslToRgb({
+				h: new_hsl.hue,
+				s: new_hsl.saturation,
+				l: new_hsl.luminosity,
+			});
+			dispatch({
+				type: actionTypes.CONTROL_DEVICE,
+				payload: {
+						topics: [
+								{
+										topic: device_topic_red.cmd_topic,
+										value: rgb.r
+								},
+								{
+										topic: device_topic_green.cmd_topic,
+										value: rgb.g
+								},
+								{
+										topic: device_topic_blue.cmd_topic,
+										value: rgb.b
+								}
+						],
+						topic_type: 'rgb',
+				}
+
+			})
+		}
+		
     return(
         <div className={styles.lighting}>
-            <div className={styles.picker}>
-                <div className={styles.name}>RGB Picker</div>
-                <div className={styles.colorPicker}>
-                <RadialColorPicker {...color} onInput={onInput} />
-                <div className={styles.toggle}>
-                    <ToggleRadialColorPicker readonly={status} onChange={(data) => onToggleClicked(data)} />
-                </div>
-                </div>
-            </div>
+					<div className={styles.picker}>
+							<div className={styles.name}>RGB Picker</div>
+							<div className={styles.colorPicker}>
+							<RadialColorPicker {...color} onInput={onInput} />
+							<div className={styles.toggle}>
+									<DragBarHsl
+									ratio={color.saturation / 100}
+									type={HSL_S}
+									color={color}
+									onChange={onDragbarHslChange}
+									/>
+									<ToggleRadialColorPicker readonly={false} color={color} />
+									<DragBarHsl 
+									ratio={color.luminosity / 100}
+									type={HSL_L}
+									color={color}
+									onChange={onDragbarHslChange}
+									/>
+							</div>
+							</div>
+					</div>
         </div>
     )
 }

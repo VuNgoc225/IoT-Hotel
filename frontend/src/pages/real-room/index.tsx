@@ -5,14 +5,13 @@ import BrightLight from './bright-light'
 import { FETCH_DEVICES } from '../../actionTypes'
 import { connect } from 'react-redux'
 import * as constants from '../../constants'
-import RgbLight from './light-rgb'
+import RgbLight from './rgb-light'
 import styles from './index.module.scss'
 import { Scenario } from '../room/scenario'
 import { Door } from '../room/door'
 import { AirCondition } from '../room/air-condition'
 import { Curtain } from '../room/curtain'
 import { Heatpump } from '../room/heatpump'
-
 
 interface IRealRoom{
     devices?: Array<IDevice>;

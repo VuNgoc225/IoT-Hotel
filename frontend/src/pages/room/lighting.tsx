@@ -3,6 +3,9 @@ import { DragBar } from '../../components/shared/drag-bar';
 import RadialColorPicker from '../../components/shared/radial-color-picker';
 import { Toggle } from '../../components/shared/toggle';
 import { ToggleRadialColorPicker } from '../../components/shared/toggle-radial-color-picker';
+import {DragBarHsl} from '../../components/shared/drag-bar-hsl'
+import { HSL_S, HSL_L } from '../../constants'
+
 import styles from './lighting.module.scss';
 
 export interface LightingData {
@@ -45,18 +48,18 @@ export function Lighting(): JSX.Element {
   const [storeData, setData] = useState(data);
 
   const [color, setColor] = useState({
-    hue: 315,
-    saturation: 100,
-    luminosity: 50,
+    hue: 169,
+    saturation: 58,
+    luminosity: 53,
     alpha: 1,
   });
 
   const onInput = (hue, rgb) => {
-    console.log('[rgb]', rgb);
+    // console.log('[rgb]', rgb);
     setColor((prev) => {
       return {
         ...prev,
-        hue,
+        hue: hue | 0,
       };
     });
   };
@@ -75,6 +78,28 @@ export function Lighting(): JSX.Element {
   function onChangeDragBar(data, idx): void {
     // TODO:
     console.log('change drag', data, idx);
+  }
+
+  function onDragbarHslChange({ratio, type}){
+    console.log('onDragbarHslChange', ratio, type);
+    let new_value = ratio | 0;
+    if(type === HSL_S){
+      setColor((prev) => {
+        return {
+          ...prev,
+          saturation: new_value
+        };
+      });
+    }
+    if(type === HSL_L){
+      setColor((prev) => {
+        return {
+          ...prev,
+          luminosity: new_value
+        };
+      });
+    }
+    
   }
 
   const alphaStyles = {
@@ -115,7 +140,19 @@ export function Lighting(): JSX.Element {
         <div className={styles.colorPicker}>
           <RadialColorPicker {...color} onInput={onInput} />
           <div className={styles.toggle}>
-            <ToggleRadialColorPicker readonly={false} />
+            <DragBarHsl
+              ratio={color.saturation / 100}
+              type={HSL_S}
+              color={color}
+              onChange={onDragbarHslChange}
+            />
+            <ToggleRadialColorPicker readonly={false} color={color} />
+            <DragBarHsl 
+              ratio={color.luminosity / 100}
+              type={HSL_L}
+              color={color}
+              onChange={onDragbarHslChange}
+            />
           </div>
         </div>
       </div>

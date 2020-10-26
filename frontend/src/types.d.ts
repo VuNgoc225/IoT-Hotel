@@ -33,3 +33,9 @@ type IActionType = {
     type: string,
     payload: any
 }
+
+type Hsl = {
+    hue: number,
+    saturation?: number,
+    luminosity?: number,
+  }
