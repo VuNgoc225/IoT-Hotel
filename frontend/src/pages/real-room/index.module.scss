@@ -50,6 +50,7 @@
     box-sizing: border-box;
     border-radius: 8px;
     position: relative;
+    cursor: pointer;
     &::after{
         position: absolute;
         left: 0;
