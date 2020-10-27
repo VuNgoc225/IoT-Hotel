@@ -1,0 +1,148 @@
+.media{
+    padding: 1.5rem 0;
+    button{
+        outline: none;
+    }
+    .sound{
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        // position: relative;
+        // z-index: 2;
+        .soundBtn{
+            border: none;
+            outline: none;
+            width: 2rem;
+            height: 2rem;
+            border: dashed 1px #EFEFEF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .drag{
+            width: calc(100% - 5.5rem);
+        }
+    }
+    .player{
+        overflow: hidden;
+        .playerThumb{
+            position: relative;
+            overflow: hidden;
+            margin: -1.5rem 0;
+            z-index: 1;
+            img{
+                margin: auto;
+            }
+        }
+        .playerInfor{
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            margin-bottom: 1.25rem;
+            h6{
+                font-family: var(--extraBold);
+                color: #333333;
+                font-weight: 800;
+                font-size: 1.25rem;
+                line-height: 1.375rem;
+                margin-bottom: 0.5rem;
+            }
+            p{
+                color: #929292;
+                font-weight: 400;
+                font-size: 1rem;
+                line-height: 1.375rem;
+            }
+        }
+    }
+    .time{
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        .soundBtn{
+            border: none;
+            outline: none;
+            width: 2rem;
+            height: 2rem;
+            border: dashed 1px #EFEFEF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .drag{
+            width: calc(100% - 7rem);
+        }
+        .timeText{
+            font-size: 1rem;
+            line-height: 1rem;
+            color: #333333;
+        }
+    }
+    .flexCenter{
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+    .btnPlay{
+        width: 4rem;
+        height: 4rem;
+        background: linear-gradient(135deg, #71E0FF 0%, #00BFF5 100%);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin:  0 2rem;
+    }
+    .controlPlayer{
+        margin-top: 1.875rem;
+        margin-bottom: 1.875rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+    .scenario{
+        .item{
+            cursor: pointer;
+            border-bottom: solid 1px #f2f2f2;
+            padding: 0.75rem 1rem;
+            display: flex;
+            align-items: center;
+            &:last-child{
+                border-bottom: none;
+            }
+            .icon{
+                width: 2.5rem;
+                height: 2.5rem;
+                background: linear-gradient(135deg, #DFC2FF 0%, #BC7FFF 100%);
+                border-radius: 0.5rem;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                margin-right: 0.625rem;
+            }
+            .content{
+                h6{
+                    font-size: 1rem;
+                    line-height: 1rem;
+                    font-weight: 500;
+                    color: #112432;
+                    margin-bottom: 0.5rem;
+                }
+                p{
+                    color: #929292;
+                    font-size: 0.75rem;
+                    line-height: 0.75rem;
+                }
+            }
+        }
+    }
+}
+
+.spin{
+    -webkit-animation:spin 8s linear infinite;
+    -moz-animation:spin 8s linear infinite;
+    animation:spin 8s linear infinite;
+}
+@-moz-keyframes spin { 100% { -moz-transform: rotate(360deg); } }
+@-webkit-keyframes spin { 100% { -webkit-transform: rotate(360deg); } }
+@keyframes spin { 100% { -webkit-transform: rotate(360deg); transform:rotate(360deg); } }

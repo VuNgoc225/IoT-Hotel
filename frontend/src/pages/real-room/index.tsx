@@ -12,6 +12,7 @@ import { Door } from '../room/door'
 import { AirCondition } from '../room/air-condition'
 import { Curtain } from '../room/curtain'
 import { Heatpump } from '../room/heatpump'
+import { Media } from '../room/media'
 
 interface IRealRoom{
     devices?: Array<IDevice>;
@@ -133,6 +134,14 @@ class RealRoom extends React.Component<IRealRoom>{
                     onChange={() => {}}
                 >
                     <Heatpump/>
+                </Accordion>
+
+                <Accordion
+                    title={`Sound And Music`}
+                    isOpen={true}
+                    onChange={() => {}}
+                >
+                    <Media/>
                 </Accordion>
 
             </div>
