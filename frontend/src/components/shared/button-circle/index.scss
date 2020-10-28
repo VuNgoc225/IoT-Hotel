@@ -32,6 +32,32 @@
         outline: 0;
       }
     }
+    .isFlash{
+      position: relative;
+      color: #FFFFFF;
+      -webkit-transition-duration: 0.4s; /* Safari */
+      transition-duration: 0.4s;
+      overflow: hidden;
+      cursor: pointer;
+      }
+      .isFlash::after{
+        content: "";
+        background: #85ffa3;
+        display: block;
+        position: absolute;
+        padding-top: 300%;
+        padding-left: 350%;
+        margin-left: 0!important;
+        margin-top: 0;
+        opacity: 0;
+        transition: all 1s;
+      }
+      .isFlash:active::after{
+        padding: 0;
+        margin: 0;
+        opacity: 1;
+        transition: 0s
+      }
   }
 
   .share-button-circle-text {
@@ -49,3 +75,4 @@
     }
   }
 }
+

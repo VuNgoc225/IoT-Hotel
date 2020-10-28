@@ -10,9 +10,10 @@ export function Curtain(): JSX.Element {
     {
       url: '/icons/open.svg',
       color: '#CFA3FF',
-      isActive: true,
+      isActive: false,
       text: 'Open',
       borderColor: 'linear-gradient(135deg, #71E0FF 0%, #00BFF5 100%)',
+      isFlash: true
     },
     {
       url: '/icons/close.svg',
@@ -20,6 +21,7 @@ export function Curtain(): JSX.Element {
       isActive: false,
       text: 'Close',
       borderColor: 'linear-gradient(135deg, #22C9F8 0%, #97E8FF 100%)',
+      isFlash: true
     },
     {
       activeColor: '#FFFFFF',
@@ -27,6 +29,7 @@ export function Curtain(): JSX.Element {
       text: 'Stop',
       borderColor: 'linear-gradient(135deg, #22C9F8 0%, #97E8FF 100%)',
       url: '/icons/stop.svg',
+      isFlash: true
     },
   ];
 
@@ -38,7 +41,7 @@ export function Curtain(): JSX.Element {
     <div className={styles.curtain}>
       {buttonCircles.map(
         (
-          { url, isActive, text, borderColor, color, activeColor, alt },
+          { url, isActive, text, borderColor, color, activeColor, alt, isFlash },
           idx
         ) => {
           return (
@@ -49,6 +52,7 @@ export function Curtain(): JSX.Element {
                 activeColor={activeColor}
                 isActive={isActive}
                 text={text}
+                isFlash={isFlash}
                 alt={alt}
                 borderColor={borderColor}
                 onChange={handleChangeOpen}

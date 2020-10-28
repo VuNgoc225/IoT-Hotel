@@ -1,0 +1,157 @@
+.media-control{
+    button{
+        outline: none;
+        &:active{
+            opacity: 0.5;
+        }
+    }
+    .sound{
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        // position: relative;
+        // z-index: 2;
+        .soundBtn{
+            border: none;
+            outline: none;
+            width: 2rem;
+            height: 2rem;
+            border: dashed 1px #EFEFEF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .drag{
+            width: calc(100% - 5.5rem);
+        }
+    }
+    .player{
+        overflow: hidden;
+        .playerThumb{
+            position: relative;
+            overflow: hidden;
+            margin: -1.5rem 0;
+            z-index: 1;
+            img{
+                margin: auto;
+                -webkit-animation:spin 8s linear infinite;
+                -moz-animation:spin 8s linear infinite;
+                animation:spin 8s linear infinite;
+                // animation-play-state: paused;
+                transition: all 0.23s;
+            }
+            img.pause{
+                animation-play-state: paused;
+            }
+            img.playing{
+                animation-play-state: start;
+            }
+        }
+        .playerInfor{
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            margin-bottom: 1.25rem;
+            h6{
+                font-family: var(--extraBold);
+                color: #333333;
+                font-weight: 800;
+                font-size: 1.25rem;
+                line-height: 1.375rem;
+                margin-bottom: 0.5rem;
+            }
+            p{
+                color: #929292;
+                font-weight: 400;
+                font-size: 1rem;
+                line-height: 1.375rem;
+            }
+        }
+    }
+    .time{
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        .soundBtn{
+            border: none;
+            outline: none;
+            width: 2rem;
+            height: 2rem;
+            border: dashed 1px #EFEFEF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .drag{
+            width: calc(100% - 7rem);
+        }
+        .timeText{
+            font-size: 1rem;
+            line-height: 1rem;
+            color: #333333;
+        }
+    }
+    .flexCenter{
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+    .btnPlay{
+        width: 4rem;
+        height: 4rem;
+        background: linear-gradient(135deg, #71E0FF 0%, #00BFF5 100%);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin:  0 2rem;
+    }
+    .btnRepeat{
+        position: relative;
+        span{
+            top: -0.5rem;
+            right: -0.2rem;
+            position: absolute;
+            display: block;
+            width: 0.875rem;
+            height: 0.875rem;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #71E0FF 0%, #00BFF5 100%);
+            color: #ffffff;
+            font-size: 0.625rem;
+            line-height: 0.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+    }
+    .controlPlayer{
+        // margin-top: 1.875rem;
+        margin-top: 0.5rem;
+        margin-bottom: 1.875rem;
+        display: flex;
+        align-items: center;
+        // justify-content: space-between;
+        justify-content: center;
+    }
+    .active{
+        svg{
+            path{
+                fill: #00BFF5;
+            }
+        }
+    }
+    .disable{
+        svg{
+            path{
+                fill: #929292, 100% !important;
+            }
+        }
+    }
+}
+.spin{
+  
+}
+@-moz-keyframes spin { 100% { -moz-transform: rotate(360deg); } }
+@-webkit-keyframes spin { 100% { -webkit-transform: rotate(360deg); } }
+@keyframes spin { 100% { -webkit-transform: rotate(360deg); transform:rotate(360deg); } }

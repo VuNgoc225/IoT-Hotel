@@ -12,6 +12,8 @@ import { Door } from '../room/door'
 import { AirCondition } from '../room/air-condition'
 import { Curtain } from '../room/curtain'
 import { Heatpump } from '../room/heatpump'
+import { Media } from '../room/media'
+import { MediaProvider } from '../../context/media-context'
 
 interface IRealRoom{
     devices?: Array<IDevice>;
@@ -70,7 +72,7 @@ class RealRoom extends React.Component<IRealRoom>{
                     <option value="2">Room 2</option>
                     <option value="3">Room 3</option>
                 </select> */}
-
+                <div className={styles.homeTitle}>Select room</div>
                 <div className="block relative">
                     <select
                         className={`${styles.selectRoom} + block appearance-none w-full bg-white border `}
@@ -133,6 +135,16 @@ class RealRoom extends React.Component<IRealRoom>{
                     onChange={() => {}}
                 >
                     <Heatpump/>
+                </Accordion>
+
+                <Accordion
+                    title={`Sound And Music`}
+                    isOpen={true}
+                    onChange={() => {}}
+                >
+                    <MediaProvider>
+                        <Media/>
+                    </MediaProvider>
                 </Accordion>
 
             </div>

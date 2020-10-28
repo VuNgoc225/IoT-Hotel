@@ -1,4 +1,5 @@
-import React from 'react';
+import React, { useState } from 'react';
+import { propTypes } from 'react-bootstrap/esm/Image';
 import { Toggle, ToggleData } from '../../components/shared/toggle';
 
 import styles from './heatpump.module.scss';
@@ -9,6 +10,7 @@ interface BathRoom {
 }
 
 export function Heatpump(): JSX.Element {
+
   const bathRooms: BathRoom[] = [
     {
       name: 'Bath Room 01',
@@ -24,14 +26,22 @@ export function Heatpump(): JSX.Element {
     },
   ];
 
-  function onChangeToggle(data: ToggleData, idx: number): void {
-    // TODO:
-    // console.log('on change toggle', data);
-  }
+  const [storeData, setData] = useState(bathRooms);
 
+
+  function onChangeToggle(data, idx) {
+    setData(
+      storeData.map(({ name, isOpen}, index) => {
+        if (index === idx) {
+          isOpen = !isOpen;
+        }
+        return { name, isOpen };
+      })
+    );
+  }
   return (
     <div className={styles.heatpump}>
-      {bathRooms.map(({ name, isOpen }, idx) => {
+      {storeData.map(({ name, isOpen }, idx) => {
         return (
           <div key={idx} className={styles.item}>
             <div className={styles.name}>{name}</div>
