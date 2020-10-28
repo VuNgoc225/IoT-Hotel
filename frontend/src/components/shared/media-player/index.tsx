@@ -81,7 +81,7 @@ export function MediaPlayer(): JSX.Element {
                 </button> */}
                 
                 <div className="flexCenter">
-                    <button className="btnPrev disable" disabled>
+                    <button type="button" className="btnPrev disable" disabled>
                         <img src="./icons/prev_disable.svg" alt=""/>
                     </button>
                     <button className="btnPlay" onClick={mediaContext.handlePlay}>

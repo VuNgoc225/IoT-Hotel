@@ -1,10 +1,4 @@
 .media-control{
-    button{
-        outline: none;
-        &:active{
-            opacity: 0.5;
-        }
-    }
     .sound{
         display: flex;
         align-items: center;
@@ -16,7 +10,6 @@
             outline: none;
             width: 2rem;
             height: 2rem;
-            border: dashed 1px #EFEFEF;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -141,16 +134,25 @@
             }
         }
     }
+    button{
+        outline: none;
+        transition: ease-in-out 0.25s;
+        &:active{
+            transform: scale(0.7);
+            transition: ease-in-out 0.25s;
+        }
+    }
     .disable{
         svg{
             path{
                 fill: #929292, 100% !important;
             }
         }
+        &:active{
+            transform: scale(1);
+            transition: ease-in-out 0.25s;
+        }
     }
-}
-.spin{
-  
 }
 @-moz-keyframes spin { 100% { -moz-transform: rotate(360deg); } }
 @-webkit-keyframes spin { 100% { -webkit-transform: rotate(360deg); } }

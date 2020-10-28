@@ -60,6 +60,7 @@ export function ButtonCircle(props: ButtonCircleData): JSX.Element {
           !isActive
           ? props.borderColor
           : '',
+          transition: 'all 0.25s'
         }}
       >
         <button 
@@ -70,6 +71,7 @@ export function ButtonCircle(props: ButtonCircleData): JSX.Element {
               isActive
                 ? props.borderColor
                 : '',
+            transition: 'all 0.25s'
           }}
         >
           <div>

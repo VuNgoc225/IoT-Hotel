@@ -2,12 +2,16 @@
   display: flex;
   align-items: center;
   border-width: 0;
+  transition: ease-in-out 0.25s;
   &:focus {
     outline: none;
     box-shadow: none;
     background-color: none;
   }
-
+  &:active{
+    transform: scale(0.7);
+    transition: ease-in-out 0.25s;
+  }
   .share-toggle-label {
     margin-right: 0.75rem;
     margin-bottom: 0;
