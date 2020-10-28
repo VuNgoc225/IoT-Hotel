@@ -1,6 +1,9 @@
 .media-control{
     button{
         outline: none;
+        &:active{
+            opacity: 0.5;
+        }
     }
     .sound{
         display: flex;
@@ -31,6 +34,17 @@
             z-index: 1;
             img{
                 margin: auto;
+                -webkit-animation:spin 8s linear infinite;
+                -moz-animation:spin 8s linear infinite;
+                animation:spin 8s linear infinite;
+                // animation-play-state: paused;
+                transition: all 0.23s;
+            }
+            img.pause{
+                animation-play-state: paused;
+            }
+            img.playing{
+                animation-play-state: start;
             }
         }
         .playerInfor{
@@ -118,12 +132,23 @@
         align-items: center;
         justify-content: space-between;
     }
+    .active{
+        svg{
+            path{
+                fill: #00BFF5;
+            }
+        }
+    }
+    .disable{
+        svg{
+            path{
+                fill: #929292, 100% !important;
+            }
+        }
+    }
 }
 .spin{
-    -webkit-animation:spin 8s linear infinite;
-    -moz-animation:spin 8s linear infinite;
-    animation:spin 8s linear infinite;
-    transition: all 0.23s;
+  
 }
 @-moz-keyframes spin { 100% { -moz-transform: rotate(360deg); } }
 @-webkit-keyframes spin { 100% { -webkit-transform: rotate(360deg); } }

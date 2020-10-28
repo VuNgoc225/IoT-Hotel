@@ -1,5 +1,5 @@
 import classes from '*.module.css';
-import React, { useState } from 'react';
+import React, { useContext, useState } from 'react';
 import { Accordion } from '../../components/shared/accordion';
 import { AccordionArrow } from '../../components/shared/accordion-arrow';
 import { DragBar } from '../../components/shared/drag-bar';
@@ -9,6 +9,7 @@ import { MediaItem } from '../../components/shared/media-item';
 import styles from './media.module.scss';
 import { MediaPlayer } from '../../components/shared/media-player';
 import { flatMap } from 'lodash';
+import { MediaContext } from '../../context/media-context';
 
 interface PlayList {
   name: string;
@@ -57,6 +58,9 @@ export function Media(): JSX.Element {
   ];
   const [playing, setPlaying] = useState(false)
   const [storeData, setData] = useState(playList);
+  
+  // Get context data
+  const mediaContext = useContext(MediaContext)
 
   const playMedia = () => {
     setPlaying(!playing)
@@ -73,13 +77,7 @@ export function Media(): JSX.Element {
   return (
     <div className={styles.media}>
 
-      <MediaPlayer
-        time={300}
-        random={false}
-        repeat={false}
-        isPlaying={playing}
-        onClick={playMedia}
-      />
+      <MediaPlayer />
 
       {/* Playlist */}
       <AccordionArrow
