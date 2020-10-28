@@ -1,0 +1,53 @@
+.media-item{
+    position: relative;
+    cursor: pointer;
+    border-bottom: solid 1px #f2f2f2;
+    padding: 0.75rem 1rem;
+    display: flex;
+    align-items: center;
+    // &:last-child{
+    //     border-bottom: none;
+    // }
+    .icon{
+        width: 2.5rem;
+        height: 2.5rem;
+        background: linear-gradient(135deg, #DFC2FF 0%, #BC7FFF 100%);
+        border-radius: 0.5rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-right: 0.625rem;
+    }
+    .playing{
+        position: absolute;
+        top: 50%;
+        right: 1.5rem;
+        transform: translateY(-50%);
+        width: 1.5rem;
+        height: 1.5rem;
+        border: dashed 1px #EFEFEF;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        display: none;
+    }
+    .content{
+        h6{
+            font-size: 1rem;
+            line-height: 1rem;
+            font-weight: 500;
+            color: #112432;
+            margin-bottom: 0.5rem;
+        }
+        p{
+            color: #929292;
+            font-size: 0.75rem;
+            line-height: 0.75rem;
+        }
+    }
+}
+.active{
+    .playing{
+        display: flex;
+    }
+}
