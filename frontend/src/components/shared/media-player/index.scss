@@ -126,11 +126,13 @@
         }
     }
     .controlPlayer{
-        margin-top: 1.875rem;
+        // margin-top: 1.875rem;
+        margin-top: 0.5rem;
         margin-bottom: 1.875rem;
         display: flex;
         align-items: center;
-        justify-content: space-between;
+        // justify-content: space-between;
+        justify-content: center;
     }
     .active{
         svg{

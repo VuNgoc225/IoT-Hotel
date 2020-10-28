@@ -9,9 +9,6 @@ export function MediaPlayer(): JSX.Element {
     // Get context data
     const mediaContext = useContext(MediaContext) as any
 
-    // function onClick() {
-    //     props.onClick && props.onClick();
-    // }
 
     function onChangeDragBar(data): void {
         // TODO:
@@ -45,14 +42,16 @@ export function MediaPlayer(): JSX.Element {
                 <div className="playerThumb">
                     <img className={`spin ${mediaContext.playing ? 'playing' : 'pause'}`} src="/icons/cover.svg" alt="" />
                 </div>
-                <div className="playerInfor">
+
+                {/* <div className="playerInfor">
                     <h6>Floating Flow</h6>
                     <p>Foxtail Grasss</p>
-                </div>
+                </div> */}
+
             </div>
 
             {/* Time */}
-            <div className="time">
+            {/* <div className="time">
                 <div className="timeText">
                     00:00
             </div>
@@ -68,18 +67,19 @@ export function MediaPlayer(): JSX.Element {
                 <div className="timeText">
                     04:26
             </div>
-            </div>
+            </div> */}
 
             {/* Control player */}
             <div className="controlPlayer">
-                <button 
+                {/* <button 
                     className={`${mediaContext.shuffle ? 'active' : ''}`}
                     onClick={mediaContext.handleChangeShuffle}
                 >
                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="22" viewBox="0 0 24 22" fill="none">
                         <path d="M20.3525 0.255502C20.0291 -0.0850565 19.5038 -0.0852483 19.1804 0.255412C18.8578 0.594781 18.8579 1.14443 19.1804 1.48392L21.1766 3.58603L18.2618 3.58603C16.54 3.59055 14.919 4.44142 13.8788 5.88437L11.2478 9.55362L8.61642 5.88384C7.57622 4.44089 5.95494 3.59055 4.23297 3.58603H0.82793C0.368804 3.58603 0 3.9773 0 4.45574C0 4.93418 0.368804 5.32545 0.82793 5.32545H4.23249C5.43436 5.32873 6.56684 5.92237 7.29435 6.93141L10.2112 10.999L7.29435 15.067C6.56677 16.076 5.43432 16.6695 4.23236 16.6726H0.82793C0.368805 16.6726 0 17.0639 0 17.5423C0 18.0208 0.368804 18.412 0.82793 18.412H4.23336C5.95533 18.4075 7.57636 17.5567 8.61656 16.1137L11.2478 12.4447L13.8792 16.1145C14.9194 17.5574 16.5407 18.4078 18.2626 18.4123H21.1767L19.1806 20.5136C18.9706 20.7332 18.8885 21.0536 18.9644 21.3537C19.0404 21.6539 19.2635 21.89 19.5511 21.9706C19.8383 22.0512 20.1446 21.9633 20.3533 21.7417L23.758 18.1565C24.0796 17.818 24.0804 17.2706 23.7606 16.9308L20.3569 13.3165L20.3558 13.3154C20.1489 13.0911 19.8425 13 19.5534 13.079C19.2639 13.1579 19.0385 13.3941 18.9616 13.696C18.8848 13.9972 18.9676 14.3188 19.1787 14.5385L19.1799 14.5398L21.1885 16.6726H18.263C17.0611 16.6695 15.9284 16.0757 15.2008 15.0667L12.2842 10.999L15.201 6.9311C15.9285 5.92212 17.0608 5.32873 18.2627 5.32545H21.1883L19.1778 7.46047C18.8567 7.80134 18.8589 8.35089 19.1826 8.68884C19.5076 9.02822 20.0329 9.02569 20.3551 8.68374L23.7605 5.0673C24.0806 4.72753 24.0798 4.17985 23.7582 3.84144L20.3525 0.255502Z" fill="#333333" />
                     </svg>
-                </button>
+                </button> */}
+                
                 <div className="flexCenter">
                     <button className="btnPrev disable" disabled>
                         <img src="./icons/prev_disable.svg" alt=""/>
@@ -101,7 +101,8 @@ export function MediaPlayer(): JSX.Element {
                         </svg>
                     </button>
                 </div>
-                <button 
+
+                {/* <button 
                     className={`btnRepeat ${mediaContext.repeat ? 'active' : ''}`}
                     onClick={mediaContext.handleChangeRepeat}
                 >
@@ -109,7 +110,8 @@ export function MediaPlayer(): JSX.Element {
                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="20" viewBox="0 0 24 20" fill="none">
                         <path fill-rule="evenodd" clip-rule="evenodd" d="M6.14292 2.57024H16.663C20.7086 2.57024 24 5.95198 24 10.1087C24 10.6009 23.6116 11 23.1325 11C22.6535 11 22.265 10.601 22.265 10.1087C22.265 6.93486 19.752 4.35283 16.663 4.35283H6.14292V5.72956C6.14292 6.64666 5.17446 7.21971 4.40267 6.76189L0.579317 4.49381C-0.193786 4.03519 -0.192426 2.88693 0.579317 2.42916L4.40267 0.161133C5.17572 -0.297492 6.14292 0.27786 6.14292 1.19346V2.57024ZM18.7808 13.2382L22.4448 15.5062C23.1857 15.9649 23.1844 17.1131 22.4448 17.5708L18.7807 19.8389C18.0399 20.2975 17.113 19.7221 17.113 18.8065V17.4298H7.03132C3.15427 17.4298 1.16514e-08 14.0481 1.16514e-08 9.8913C1.16514e-08 9.39909 0.372191 9 0.831332 9C1.29043 9 1.66266 9.39904 1.66266 9.8913C1.66266 13.0651 4.07101 15.6472 7.03127 15.6472H17.1131V14.2705C17.1131 13.3533 18.0412 12.7803 18.7808 13.2382Z" fill="#333333"/>
                     </svg>
-                </button>
+                </button> */}
+
             </div>
         </div>
     );

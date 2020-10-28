@@ -80,7 +80,7 @@ export function Media(): JSX.Element {
       <MediaPlayer />
 
       {/* Playlist */}
-      <AccordionArrow
+      {/* <AccordionArrow
         title={`Playlist`}
         isOpen={true}
         onChange={() => {}}
@@ -104,7 +104,7 @@ export function Media(): JSX.Element {
             }
           )}
         </div>
-      </AccordionArrow>
+      </AccordionArrow> */}
     </div>
   );
 }
