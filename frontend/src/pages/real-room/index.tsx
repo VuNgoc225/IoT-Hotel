@@ -115,7 +115,7 @@ class RealRoom extends React.Component<IRealRoom>{
 
                 <Accordion
                     title={`Air Condition`}
-                    isOpen={false}
+                    isOpen={true}
                     onChange={() => {}}
                 >
                     <AirCondition/>
