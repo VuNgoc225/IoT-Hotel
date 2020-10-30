@@ -40,14 +40,25 @@ class RealRoom extends React.Component<IRealRoom>{
             <div>
             </div>
         )
+        let contentMedia = (
+            <div></div>
+        )
 
         if(devices !== undefined){
             let devicesLayouts = devices.map(device =>
                 getDeviceLayout(device)
             )
+            let deviceMedia = devices.map(device => 
+                getDeviceMedia(device)
+            )
             content = (
                 <div>
                     {devicesLayouts}
+                </div>
+            )
+            contentMedia = (
+                <div>
+                    {deviceMedia}
                 </div>
             )
         }else{
@@ -85,7 +96,7 @@ class RealRoom extends React.Component<IRealRoom>{
                     </select>
                     <div className={styles.scaret}>
                         <svg xmlns="http://www.w3.org/2000/svg" width="12" height="8" viewBox="0 0 12 8" fill="none">
-                            <path fill-rule="evenodd" clip-rule="evenodd" d="M2.30565 0C1.01691 0 0.328148 1.51788 1.17679 2.48776L4.87114 6.70987C5.46875 7.39286 6.53125 7.39286 7.12887 6.70987L10.8232 2.48776C11.6719 1.51788 10.9831 0 9.69435 0H2.30565Z" fill="#929292"/>
+                            <path fill-rule="evenodd" clipRule="evenodd" d="M2.30565 0C1.01691 0 0.328148 1.51788 1.17679 2.48776L4.87114 6.70987C5.46875 7.39286 6.53125 7.39286 7.12887 6.70987L10.8232 2.48776C11.6719 1.51788 10.9831 0 9.69435 0H2.30565Z" fill="#929292"/>
                         </svg>
                     </div>
                 </div>
@@ -142,11 +153,8 @@ class RealRoom extends React.Component<IRealRoom>{
                     isOpen={true}
                     onChange={() => {}}
                 >
-                    <MediaProvider>
-                        <Media/>
-                    </MediaProvider>
+                    {contentMedia}
                 </Accordion>
-
             </div>
         )
     }
@@ -176,5 +184,14 @@ function getDeviceLayout(device: IDevice){
     }
     if(device.type === constants.RGB_LIGHT){
         return (<RgbLight key={device.id} device={device}></RgbLight>)
+    }
+}
+function getDeviceMedia(device: IDevice){
+    if(device.type === constants.MEDIA_PLAYER){
+        return (
+            <MediaProvider>
+                <Media key={device.id} device={device}/>
+            </MediaProvider>
+        )
     }
 }
