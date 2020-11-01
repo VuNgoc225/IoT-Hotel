@@ -75,6 +75,9 @@ queue:
 mqtt:
 	docker-compose exec web php artisan mqtt:listen
 
+server:
+	docker-compose exec -T web bash -c "php artisan server:start &"
+
 mqtt-daemon:
 	docker-compose exec -T web bash -c 'php artisan mqtt:listen >> storage/logs/mqtt-listener-standard.log &'
 

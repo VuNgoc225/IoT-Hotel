@@ -116,13 +116,13 @@ class  MQTTClient
         $this->mqtt->connect();
         $this->device_topics = DeviceTopic::all();
         $this->websocketService = new WebsocketService;
+        echo "Start listening";
 
         $this->loop();
     }
 
     private function loop(){
         // Don't use local variable to avoid leak of memory
-
         try {
             foreach ($this->device_topics as $device_topic){
                 $this->mqtt->subscribe($device_topic->stt_topic, function ($topic, $message) use($device_topic) {
