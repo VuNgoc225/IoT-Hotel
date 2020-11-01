@@ -15,6 +15,13 @@
   src: local('Proxima Nova'), url('./assets/fonts/ProximaNova-Semibold-11.otf');
 }
 
+@font-face {
+  font-family: 'Proxima Nova Medium';
+  font-style: normal;
+  font-weight: 400;
+  src: local('Proxima Nova'), url('./assets/fonts/ProximaNova-Medium-07.otf');
+}
+
 @media (min-width: $ipad-width) {
   .main-container {
     margin: auto;

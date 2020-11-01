@@ -2,6 +2,7 @@
 namespace App\Console\Commands;
 use App\Services\MQTTClient;
 use Illuminate\Console\Command;
+
 class MQTTListener extends Command
 {
     /**

@@ -1,4 +1,5 @@
 .share-button-rectangle {
+  font-weight: 500;
   color: #979797;
   background-color: #ffffff;
   font-size: 0.8125rem;
@@ -8,9 +9,14 @@
   border: 1px solid #979797;
   width: 4.875rem;
   height: 2rem;
-
+  transition: ease-in-out 0.25s;
   &.active {
     color: #ffffff;
     background: linear-gradient(106.72deg, #71e0ff 9.63%, #00bff5 105.41%);
+    border: none;
   }
+  &:active{
+    transform: scale(0.8);
+    transition: ease-in-out 0.25s;
+}
 }
