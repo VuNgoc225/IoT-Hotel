@@ -1,11 +1,35 @@
 import React from 'react';
+import { useDispatch } from 'react-redux';
 import {
   ButtonCircle,
   ButtonCircleData,
 } from '../../components/shared/button-circle';
 import styles from './curtain.module.scss';
+import * as actionTypes from '../../actionTypes'
 
-export function Curtain(): JSX.Element {
+export function Curtain(props): JSX.Element {
+  let dispatch = useDispatch()
+
+  // Curtain close
+  let device_topic_close = props.device.topics.filter(dt => dt.type === 'boolean');
+  let cmd_topics_close = device_topic_close.reduce((cmd_toggle, topic) =>{
+      if(cmd_toggle === ''){
+          return cmd_toggle + topic.cmd_topic;
+      }
+      return cmd_toggle + ',' + topic.cmd_topic;
+  }, '')
+  let statusClose = device_topic_close.every(dt_close => dt_close.status === '0') ? false : true;
+  
+  // Curtain open
+  let device_topic_open = props.device.topics.filter(dt => dt.type === 'boolean');
+  let cmd_topics_open = device_topic_open.reduce((cmd_toggle, topic) =>{
+      if(cmd_toggle === ''){
+          return cmd_toggle + topic.cmd_topic;
+      }
+      return cmd_toggle + ',' + topic.cmd_topic;
+  }, '')
+  let statusOpen = device_topic_open.every(dt_open => dt_open.status === '0') ? false : true;
+
   const buttonCircles: ButtonCircleData[] = [
     {
       url: '/icons/open.svg',
@@ -33,8 +57,32 @@ export function Curtain(): JSX.Element {
     },
   ];
 
-  function handleChangeOpen(): void {
+  function handleChangeOpen(data): void {
     // TODO:
+    switch (data.text) {
+      case "Open":
+        dispatch({
+          type: actionTypes.CONTROL_DEVICE,
+          payload: {
+              topic: cmd_topics_open,
+              status: statusOpen,
+              topics: cmd_topics_open
+          }
+        })
+        break;
+      case "Close":
+        dispatch({
+          type: actionTypes.CONTROL_DEVICE,
+          payload: {
+              topic: cmd_topics_close,
+              status: statusClose,
+              topics: cmd_topics_close
+          }
+        })
+        break;
+      default:
+        break;
+    }
   }
 
   return (

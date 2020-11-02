@@ -40,7 +40,16 @@ class RealRoom extends React.Component<IRealRoom>{
             <div>
             </div>
         )
+
         let contentMedia = (
+            <div></div>
+        )
+
+        let contentAirCondition = (
+            <div></div>
+        )
+
+        let contentCurtain = (
             <div></div>
         )
 
@@ -51,14 +60,34 @@ class RealRoom extends React.Component<IRealRoom>{
             let deviceMedia = devices.map(device => 
                 getDeviceMedia(device)
             )
+            let deviceAirCondition = devices.map(device => 
+                getDeviceAirCondition(device)
+            )
+            let deviceCurtain = devices.map(device => 
+                getCurtainn(device)
+            )
+            
             content = (
                 <div>
                     {devicesLayouts}
                 </div>
             )
+
             contentMedia = (
                 <div>
                     {deviceMedia}
+                </div>
+            )
+
+            contentAirCondition = (
+                <div>
+                    {deviceAirCondition}
+                </div>
+            )
+
+            contentCurtain = (
+                <div>
+                    {deviceCurtain}
                 </div>
             )
         }else{
@@ -96,7 +125,7 @@ class RealRoom extends React.Component<IRealRoom>{
                     </select>
                     <div className={styles.scaret}>
                         <svg xmlns="http://www.w3.org/2000/svg" width="12" height="8" viewBox="0 0 12 8" fill="none">
-                            <path fill-rule="evenodd" clipRule="evenodd" d="M2.30565 0C1.01691 0 0.328148 1.51788 1.17679 2.48776L4.87114 6.70987C5.46875 7.39286 6.53125 7.39286 7.12887 6.70987L10.8232 2.48776C11.6719 1.51788 10.9831 0 9.69435 0H2.30565Z" fill="#929292"/>
+                            <path fillRule="evenodd" clipRule="evenodd" d="M2.30565 0C1.01691 0 0.328148 1.51788 1.17679 2.48776L4.87114 6.70987C5.46875 7.39286 6.53125 7.39286 7.12887 6.70987L10.8232 2.48776C11.6719 1.51788 10.9831 0 9.69435 0H2.30565Z" fill="#929292"/>
                         </svg>
                     </div>
                 </div>
@@ -129,7 +158,7 @@ class RealRoom extends React.Component<IRealRoom>{
                     isOpen={true}
                     onChange={() => {}}
                 >
-                    <AirCondition/>
+                    {contentAirCondition}
                 </Accordion>
 
                 <Accordion
@@ -137,7 +166,7 @@ class RealRoom extends React.Component<IRealRoom>{
                     isOpen={false}
                     onChange={() => {}}
                 >
-                    <Curtain/>
+                    {contentCurtain}
                 </Accordion>
 
                 <Accordion
@@ -192,6 +221,20 @@ function getDeviceMedia(device: IDevice){
             <MediaProvider>
                 <Media key={device.id} device={device}/>
             </MediaProvider>
+        )
+    }
+}
+function getDeviceAirCondition(device: IDevice){
+    if(device.type === constants.AIR_CONDITION){
+        return (
+            <AirCondition key={device.id} device={device}/>
+        )
+    }
+}
+function getCurtainn(device: IDevice){
+    if(device.type === constants.CURTAIN){
+        return (
+            <Curtain key={device.id} device={device}/>
         )
     }
 }

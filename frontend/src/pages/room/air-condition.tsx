@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
+import { useDispatch } from 'react-redux';
 import { AccordionData } from '../../components/shared/accordion';
+import * as actionTypes from '../../actionTypes'
 import TemperaturePicker from '../../components/shared/air-condition-temperature-picker';
 import {
   ButtonCircle,
@@ -8,7 +10,22 @@ import {
 
 import styles from './air-condition.module.scss';
 
-export function AirCondition(): JSX.Element {
+type AirConditionProps = {
+  device: IDevice
+}
+
+export function AirCondition(props:AirConditionProps): JSX.Element {
+  let dispatch = useDispatch()
+
+  // Air Condition on/off
+  let device_topic_onoffs = props.device.topics.filter(dt => dt.type === 'boolean');
+  let cmd_topics_onoff = device_topic_onoffs.reduce((cmd_toggle, topic) =>{
+      if(cmd_toggle === ''){
+          return cmd_toggle + topic.cmd_topic;
+      }
+      return cmd_toggle + ',' + topic.cmd_topic;
+  }, '')
+  let status = device_topic_onoffs.every(dt_onoff => dt_onoff.status === '0') ? false : true;
   const buttonCircles: ButtonCircleData[] = [
     {
       text: 'Off',
@@ -51,9 +68,31 @@ export function AirCondition(): JSX.Element {
   };
 
 
-  function handleChangeOpen(data: AccordionData): void {
+  function handleChangeOpen(data): void {
     // TODO:
-    // console.log('clicked', data);
+    switch (data.text) {
+      case "Off":
+        dispatch({
+          type: actionTypes.CONTROL_DEVICE,
+          payload: {
+              topic: cmd_topics_onoff,
+              status: status,
+              topics: cmd_topics_onoff
+          }
+        })
+        break;
+      case "Normal":
+        console.log("Normal")
+        break;
+      case "Day":
+        console.log("Day")
+        break;
+      case "Night":
+        console.log("Night")
+        break;
+      default:
+        break;
+    }
   }
 
   return (
@@ -61,7 +100,7 @@ export function AirCondition(): JSX.Element {
       <div className={styles.picker}>
         <div className={styles.name}></div>
         <div className={styles.temperatureCircle}>
-          <TemperaturePicker {...color} onInput={onInput} />
+          <TemperaturePicker device={props.device} {...color} onInput={onInput} />
         </div>
       </div>
       <div className={styles.actions}>

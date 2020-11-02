@@ -94,9 +94,32 @@ export function Media(props): JSX.Element {
       type: actionTypes.CONTROL_DEVICE,
       payload: {
           topic: cmd_topics_volume,
-          value: data.ratio,
-          status: statusVolume,
-          topic_type: "volume"
+          status: data.ratio,
+          topic_type: "media_volume"
+      }
+    })
+  }
+
+  const handleMute = () => {
+    mediaContext.handleChangeVolume(0)
+    dispatch({
+      type: actionTypes.CONTROL_DEVICE,
+      payload: {
+          topic: cmd_topics_volume,
+          status: 0,
+          topic_type: "media_volume"
+      }
+    })
+  }
+
+  const handleMaxVolume = () => {
+    mediaContext.handleChangeVolume(100)
+    dispatch({
+      type: actionTypes.CONTROL_DEVICE,
+      payload: {
+          topic: cmd_topics_volume,
+          status: 100,
+          topic_type: "media_volume"
       }
     })
   }
@@ -109,7 +132,7 @@ export function Media(props): JSX.Element {
           topic: cmd_topics_playstop,
           status: statusPlaying,
           topics: cmd_topics_playstop,
-          topic_type: props.device.type === MEDIA_PLAYER ? "toggle_play" : ""
+          topic_type: props.device.type === MEDIA_PLAYER ? "media_play_stop" : ""
       }
     })
   }
@@ -125,7 +148,7 @@ export function Media(props): JSX.Element {
         <div className="sound">
           <button
             className="soundBtn"
-            onClick={() => mediaContext.handleChangeVolume(0)}
+            onClick={handleMute}
           >
             <img src="/icons/speak_min.svg" alt="" />
           </button>
@@ -137,7 +160,7 @@ export function Media(props): JSX.Element {
           </div>
           <button
             className="soundBtn"
-            onClick={() => mediaContext.handleChangeVolume(1)}
+            onClick={handleMaxVolume}
           ><img src="/icons/speak_max.svg" alt="" /></button>
         </div>
 
