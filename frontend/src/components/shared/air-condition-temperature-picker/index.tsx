@@ -3,6 +3,8 @@ import './style.css';
 import { pickHexFromGradient } from './utils';
 import { Stage, Layer, Rect, Circle, Image, Text} from 'react-konva';
 import useImage from 'use-image';
+import * as actionTypes from '../../../actionTypes'
+import { useDispatch } from 'react-redux';
 
 const circleWidth = 270;
 const circleHeight = 220;
@@ -79,6 +81,16 @@ export default function AirConditionTemperaturePicker(props: IMyComponentProps):
   const [dragCircleX, setDragCircleX] = useState(dotRadius+circleThickness/2);
   const [dragCircleY, setDragCircleY] = useState(circleWidth/2);
 
+  // Topic Air Condition
+  let dispatch = useDispatch()
+  let device_topic_temp = props.device.topics.filter(dt => dt.type === 'integer_100');
+  let cmd_topics_temp = device_topic_temp.reduce((cmd_toggle, topic) =>{
+    if(cmd_toggle === ''){
+        return cmd_toggle + topic.cmd_topic;
+    }
+    return cmd_toggle + ',' + topic.cmd_topic;
+  }, '')
+
 
   const dragBoundFunc: any = (pos) => {
     var x = xCenterOfCicleImage;
@@ -118,6 +130,15 @@ export default function AirConditionTemperaturePicker(props: IMyComponentProps):
     setTemp(value);
 
     setTempColor(`${pickHexFromGradient(gradient, maxAngle-minAngle, angle360-minAngle)}`);
+
+    dispatch({
+      type: actionTypes.CONTROL_DEVICE,
+      payload: {
+          topic: cmd_topics_temp,
+          status: temp,
+          topic_type: "integer_100"
+      }
+    })
   }
 
   const angleToHue: any = (angle360) => {
@@ -138,10 +159,26 @@ export default function AirConditionTemperaturePicker(props: IMyComponentProps):
 
   const handleIncreaseTemparature: any = (e) => {
     handleChangeTemperature(temp+1);
+    dispatch({
+      type: actionTypes.CONTROL_DEVICE,
+      payload: {
+          topic: cmd_topics_temp,
+          status: temp+1,
+          topic_type: "integer_100"
+      }
+    })
   }
 
   const handleDecreaseTemparature: any = (e) => {
     handleChangeTemperature(temp-1);
+    dispatch({
+      type: actionTypes.CONTROL_DEVICE,
+      payload: {
+          topic: cmd_topics_temp,
+          status: temp-1,
+          topic_type: "integer_100"
+      }
+    })
   }
 
   const handleChangeTemperature: any = (newTemp) => {

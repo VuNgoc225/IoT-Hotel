@@ -35,6 +35,8 @@ class DatabaseSeeder extends Seeder
                 ["id" => 13, "equipment_info_id" => "3", "name" => "Light 04 - Bright Light", "tag_name" =>  "null 10", "type" => "bright_light"],
                 ["id" => 14, "equipment_info_id" => "3", "name" => "Light 05 - RGB Light", "tag_name" =>  "null 11", "type" => "rgb_light"],
                 ["id" => 15, "equipment_info_id" => "3", "name" => "Media player", "tag_name" =>  "null 15", "type" => "media_player"],
+                ["id" => 16, "equipment_info_id" => "3", "name" => "Air Condition", "tag_name" =>  "null 16", "type" => "air_condition"],
+                ["id" => 17, "equipment_info_id" => "3", "name" => "Curtain", "tag_name" =>  "null 17", "type" => "curtain"],
 
             ];
             foreach ($devices as $device) {
@@ -81,7 +83,14 @@ class DatabaseSeeder extends Seeder
                 ["device_id" => 15, "stt_topic" => "vali/media/volume/stt", "cmd_topic" =>  "vali/media/volume/cmd", "type" => "media_volume"],
                 ["device_id" => 15, "stt_topic" => "", "cmd_topic" =>  "vali/media/pair/cmd", "type" => "media_pair"],
 
+                ["device_id" => 16, "stt_topic" => "showroom/air/onoff/stt", "cmd_topic" =>  "showroom/air/onoff/cmd", "type" => "boolean"],
+                ["device_id" => 16, "stt_topic" => "showroom/air/mode/stt", "cmd_topic" =>  "showroom/air/mode/cmd", "type" => "air_condition_mode"],
+                ["device_id" => 16, "stt_topic" => "showroom/air/temp/stt", "cmd_topic" =>  "showroom/air/temp/cmd", "type" => "integer_100"],
+                ["device_id" => 16, "stt_topic" => "showroom/air/fan/stt", "cmd_topic" =>  "showroom/air/fan/cmd", "type" => "air_fan"],
+                ["device_id" => 16, "stt_topic" => "showroom/air/temproom/stt", "cmd_topic" =>  "vali/media/pair/cmd", "type" => "air_temproom"],
 
+                ["device_id" => 17, "stt_topic" => "", "cmd_topic" =>  "vali/curtain/close/cmd", "type" => "curtain_close"],
+                ["device_id" => 17, "stt_topic" => "", "cmd_topic" =>  "vali/curtain/open/cmd", "type" => "curtain_open"],
             ];
             foreach ($device_topics as $device_topic) {
                 $new_device_topic = new DeviceTopic();
