@@ -13,7 +13,7 @@ export function* toggleLight(action: any){
     Api.toggleLight(cmd)
 }
 export function* watchToggleLight(){
-    yield throttle(500, actionTypes.CONTROL_DEVICE, toggleLight)
+    yield throttle(1000, actionTypes.CONTROL_DEVICE, toggleLight)
 }
 
 export function* fetchDevices(){

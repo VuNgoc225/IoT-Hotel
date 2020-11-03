@@ -11,7 +11,7 @@ export function Curtain(props): JSX.Element {
   let dispatch = useDispatch()
 
   // Curtain close
-  let device_topic_close = props.device.topics.filter(dt => dt.type === 'boolean');
+  let device_topic_close = props.device.topics.filter(dt => dt.type === 'curtain_close');
   let cmd_topics_close = device_topic_close.reduce((cmd_toggle, topic) =>{
       if(cmd_toggle === ''){
           return cmd_toggle + topic.cmd_topic;
@@ -21,7 +21,7 @@ export function Curtain(props): JSX.Element {
   let statusClose = device_topic_close.every(dt_close => dt_close.status === '0') ? false : true;
   
   // Curtain open
-  let device_topic_open = props.device.topics.filter(dt => dt.type === 'boolean');
+  let device_topic_open = props.device.topics.filter(dt => dt.type === 'curtain_open');
   let cmd_topics_open = device_topic_open.reduce((cmd_toggle, topic) =>{
       if(cmd_toggle === ''){
           return cmd_toggle + topic.cmd_topic;
