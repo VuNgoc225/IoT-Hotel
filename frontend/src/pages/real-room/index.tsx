@@ -14,15 +14,17 @@ import { Door } from '../room/door'
 import { AirCondition } from '../room/air-condition'
 import { Curtain } from '../room/curtain'
 import { Heatpump } from '../room/heatpump'
-import {Scenario} from "./scenario";
+import { Scenario } from "./scenario";
+import { Media } from '../room/media'
+import { MediaProvider } from '../../context/media-context'
 
-interface IRealRoom{
+interface IRealRoom {
     devices?: Array<IDevice>;
     scenarios?: Array<IScenario>;
     fetchDevices?: Function;
     fetchScenarios?: Function;
 }
-interface IRealRoomState{
+interface IRealRoomState {
     room_id: string | null;
 }
 class RealRoom extends React.Component<IRealRoom>{
@@ -35,177 +37,266 @@ class RealRoom extends React.Component<IRealRoom>{
         this.setState({
             room_id: new_room_id
         })
-        if(this.props.fetchDevices) this.props.fetchDevices();
-        if(this.props.fetchScenarios) this.props.fetchScenarios();
+        if (this.props.fetchDevices) this.props.fetchDevices();
+        if (this.props.fetchScenarios) this.props.fetchScenarios();
     }
-    render(){
+    render() {
         const devices: Array<IDevice> | undefined = this.props.devices;
         const lights = devices?.filter(device => constants.LIGHTS.includes(device.type));
         const scenarios: Array<IScenario> | undefined = this.props.scenarios;
         const scenarios_1 = scenarios?.filter(scenario => scenario.group === 'scenario-1')
-          .sort((a,b) => {
-            if(a.priority !== null && b.priority !== null) {
-              return a.priority - b.priority
-            }else{
-              return 0
-            }
-          })
+            .sort((a, b) => {
+                if (a.priority !== null && b.priority !== null) {
+                    return a.priority - b.priority
+                } else {
+                    return 0
+                }
+            })
         const single_scenarios = scenarios?.filter(scenario => scenario.group === null)
 
         const curtain_scenarios = scenarios?.filter(scenario => scenario.group === 'scenario-curtain')
 
         let contentScenario = (
-          <div>Scenarios not found</div>
+            <div>Scenarios not found</div>
         )
-        if(scenarios_1 !== undefined){
-          let contentScenario_1Layout = scenarios_1.map(scenario => getScenarioLayout(scenario))
-          let contentScenario_Single = single_scenarios?.map(scenario => getScenarioLayout(scenario))
+        if (scenarios_1 !== undefined) {
+            let contentScenario_1Layout = scenarios_1.map(scenario => getScenarioLayout(scenario))
+            let contentScenario_Single = single_scenarios?.map(scenario => getScenarioLayout(scenario))
 
-          contentScenario = (
-            <React.Fragment>
-              <div className="row mt-2">
-                {contentScenario_1Layout}
-              </div>
-              <div className="row mt-2">
-                {contentScenario_Single}
-              </div>
-            </React.Fragment>
-          )
+            contentScenario = (
+                <React.Fragment>
+                    <div className="row mt-2">
+                        {contentScenario_1Layout}
+                    </div>
+                    <div className="row mt-2">
+                        {contentScenario_Single}
+                    </div>
+                </React.Fragment>
+            )
         }
 
         let content = (
             <div>Lights not found!</div>
         )
 
-        if(lights !== undefined){
+        if (lights !== undefined) {
             let lightsLayouts = lights.map(device =>
                 getLightsLayout(device)
             )
-            content = (
+            let contentMedia = (
+                <div></div>
+            )
+
+            let contentAirCondition = (
+                <div></div>
+            )
+
+            let contentCurtain = (
+                <div></div>
+            )
+
+            if (devices !== undefined) {
+                let devicesLayouts = devices.map(device =>
+                    getLightsLayout(device)
+                )
+                let deviceMedia = devices.map(device =>
+                    getDeviceMedia(device)
+                )
+                let deviceAirCondition = devices.map(device =>
+                    getDeviceAirCondition(device)
+                )
+                let deviceCurtain = devices.map(device =>
+                    getCurtainn(device)
+                )
+
+                content = (
+                    <div>
+                        {lightsLayouts}
+                    </div>
+                )
+
+                contentMedia = (
+                    <div>
+                        {deviceMedia}
+                    </div>
+                )
+
+                contentAirCondition = (
+                    <div>
+                        {deviceAirCondition}
+                    </div>
+                )
+
+                contentCurtain = (
+                    <div>
+                        {deviceCurtain}
+                    </div>
+                )
+            } else {
+                content = (
+                    <div>Devices not found!</div>
+                )
+            }
+            let curtainsLayout = (
+                <div>Scenarios not found!</div>
+            )
+            if (curtain_scenarios !== undefined) {
+                curtainsLayout = (
+                    <div className="row mt-2">
+                        {curtain_scenarios?.map(scenario => getScenarioLayout(scenario))}
+                    </div>
+                )
+            }
+
+
+            return (
                 <div>
-                    {lightsLayouts}
+                    <div className={styles.coverContainer}>
+                        <img src={process.env.PUBLIC_URL + "/cover3x.png"} alt="" />
+                        <span className={styles.overLay}></span>
+                        <span className={styles.text}>Room control</span>
+                    </div>
+                    {/* <select
+                    className={styles.selectRoom}
+                    value={this.state.room_id ? this.state.room_id : "3"}
+                    onChange={(e) => this.onSelectRoomChanged(e)}
+                >
+                    <option value="1">Room 1</option>
+                    <option value="2">Room 2</option>
+                    <option value="3">Room 3</option>
+                </select> */}
+                    <div className={styles.homeTitle}>Select room</div>
+                    <div className="block relative">
+                        <select
+                            className={`${styles.selectRoom} + block appearance-none w-full bg-white border `}
+                            value={this.state.room_id ? this.state.room_id : "3"}
+                            onChange={(e) => this.onSelectRoomChanged(e)}
+                        >
+                            <option value="1">Room 1</option>
+                            <option value="2">Room 2</option>
+                            <option value="3">Room 3</option>
+                        </select>
+                        <div className={styles.scaret}>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="8" viewBox="0 0 12 8" fill="none">
+                                <path fillRule="evenodd" clipRule="evenodd" d="M2.30565 0C1.01691 0 0.328148 1.51788 1.17679 2.48776L4.87114 6.70987C5.46875 7.39286 6.53125 7.39286 7.12887 6.70987L10.8232 2.48776C11.6719 1.51788 10.9831 0 9.69435 0H2.30565Z" fill="#929292" />
+                            </svg>
+                        </div>
+                    </div>
+
+                    <Accordion
+                        title={`Scenario`}
+                        isOpen={true}
+                        onChange={() => { }}
+                    >
+                        {contentScenario}
+                    </Accordion>
+
+                    <Accordion
+                        title={`Door`}
+                        isOpen={false}
+                        onChange={() => { }}
+                    >
+                        <Door />
+                    </Accordion>
+
+                    <Accordion
+                        title="Lights"
+                        isOpen={true}
+                    >
+                        {content}
+                    </Accordion>
+
+                    <Accordion
+                        title={`Air Condition`}
+                        isOpen={true}
+                        onChange={() => { }}
+                    >
+                        {contentAirCondition}
+                    </Accordion>
+
+                    <Accordion
+                        title={`Curtain`}
+                        isOpen={true}
+                        onChange={() => { }}
+                    >
+                        {contentCurtain}
+                    </Accordion>
+
+                    <Accordion
+                        title={`Heatpump`}
+                        isOpen={false}
+                        onChange={() => { }}
+                    >
+                        <Heatpump />
+                    </Accordion>
+
+                    <Accordion
+                        title={`Sound And Music`}
+                        isOpen={true}
+                        onChange={() => { }}
+                    >
+                        {contentMedia}
+                    </Accordion>
                 </div>
             )
         }
-        let curtainsLayout = (
-          <div>Scenarios not found!</div>
-        )
-        if(curtain_scenarios !== undefined){
-          curtainsLayout = (
-            <div className="row mt-2">
-              {curtain_scenarios?.map(scenario => getScenarioLayout(scenario))}
-            </div>
-          )
-        }
-
-
-        return(
-            <div>
-                <div className={styles.coverContainer}>
-                    <img src={process.env.PUBLIC_URL + "/cover3x.png"} alt=""/>
-                    <span className={styles.overLay}></span>
-                    <span className={styles.text}>Room control</span>
-                </div>
-                <div className="block relative">
-                    <select
-                        className={`${styles.selectRoom} + block appearance-none w-full bg-white border `}
-                        value={this.state.room_id ? this.state.room_id : "3"}
-                        onChange={(e) => this.onSelectRoomChanged(e)}
-                    >
-                        <option value="1">Room 1</option>
-                        <option value="2">Room 2</option>
-                        <option value="3">Room 3</option>
-                    </select>
-                    <div className={styles.scaret}>
-                        <svg xmlns="http://www.w3.org/2000/svg" width="12" height="8" viewBox="0 0 12 8" fill="none">
-                            <path fillRule="evenodd" clipRule="evenodd" d="M2.30565 0C1.01691 0 0.328148 1.51788 1.17679 2.48776L4.87114 6.70987C5.46875 7.39286 6.53125 7.39286 7.12887 6.70987L10.8232 2.48776C11.6719 1.51788 10.9831 0 9.69435 0H2.30565Z" fill="#929292"/>
-                        </svg>
-                    </div>
-                </div>
-
-                <Accordion
-                    title={`Scenario`}
-                    isOpen={true}
-                    onChange={() => {}}
-                >
-                  {contentScenario}
-                </Accordion>
-
-                <Accordion
-                    title={`Door`}
-                    isOpen={false}
-                    onChange={() => {}}
-                >
-                    <Door/>
-                </Accordion>
-
-                <Accordion
-                    title="Lights"
-                    isOpen={true}
-                >
-                    {content}
-                </Accordion>
-
-                <Accordion
-                    title={`Air Condition`}
-                    isOpen={false}
-                    onChange={() => {}}
-                >
-                    <AirCondition/>
-                </Accordion>
-
-                <Accordion
-                    title={`Curtain`}
-                    isOpen={true}
-                    onChange={() => {}}
-                >
-                  {curtainsLayout}
-                </Accordion>
-
-                <Accordion
-                    title={`Heatpump`}
-                    isOpen={false}
-                    onChange={() => {}}
-                >
-                    <Heatpump/>
-                </Accordion>
-
-            </div>
-        )
     }
 }
 
-function mapStateToProps(state: any){
+function mapStateToProps(state: any) {
     const { devices, scenarios } = state.deviceReducer;
     return {
-      devices: devices ? devices : [],
-      scenarios: scenarios ? scenarios : [],
+        devices: devices ? devices : [],
+        scenarios: scenarios ? scenarios : [],
     }
 }
 
 const mapDispatchToProps = (dispatch: any) => {
     return {
-      fetchDevices: () => dispatch({ type: FETCH_DEVICES}),
-      fetchScenarios: () => dispatch({ type: FETCH_SCENARIOS}),
+        fetchDevices: () => dispatch({ type: FETCH_DEVICES }),
+        fetchScenarios: () => dispatch({ type: FETCH_SCENARIOS }),
     }
-  }
+}
 
 export default connect(mapStateToProps, mapDispatchToProps)(RealRoom);
 
-function getLightsLayout(device: IDevice){
-    if(device.type === constants.LIGHT){
+function getLightsLayout(device: IDevice) {
+    if (device.type === constants.LIGHT) {
         return (<OnOffLight key={device.id} device={device} ></OnOffLight>)
     }
-    if(device.type === constants.BRIGHT_LIGHT){
+    if (device.type === constants.BRIGHT_LIGHT) {
         return (<BrightLight key={device.id} device={device}></BrightLight>)
     }
-    if(device.type === constants.RGB_LIGHT){
+    if (device.type === constants.RGB_LIGHT) {
         return (<RgbLight key={device.id} device={device}></RgbLight>)
     }
 }
 
-function getScenarioLayout(scenario: IScenario){
-  return (
-    <Scenario scenario={scenario} key={scenario.id} />
-  )
+function getScenarioLayout(scenario: IScenario) {
+    return (
+        <Scenario scenario={scenario} key={scenario.id} />
+    )
+}
+function getDeviceMedia(device: IDevice) {
+    if (device.type === constants.MEDIA_PLAYER) {
+        return (
+            <MediaProvider>
+                <Media key={device.id} device={device} />
+            </MediaProvider>
+        )
+    }
+}
+function getDeviceAirCondition(device: IDevice) {
+    if (device.type === constants.AIR_CONDITION) {
+        return (
+            <AirCondition key={device.id} device={device} />
+        )
+    }
+}
+function getCurtainn(device: IDevice) {
+    if (device.type === constants.CURTAIN) {
+        return (
+            <Curtain key={device.id} device={device} />
+        )
+    }
 }

@@ -35,10 +35,15 @@ class DatabaseSeeder extends Seeder
                 ["id" => 12, "equipment_info_id" => "3", "name" => "Light 03 Onoff", "tag_name" =>  "null 09", "type" => "light"],
                 ["id" => 13, "equipment_info_id" => "3", "name" => "Light 04 - Bright Light", "tag_name" =>  "null 10", "type" => "bright_light"],
                 ["id" => 14, "equipment_info_id" => "3", "name" => "Light 05 - RGB Light", "tag_name" =>  "null 11", "type" => "rgb_light"],
+                
+                ["id" => 15, "equipment_info_id" => "3", "name" => "Media player", "tag_name" =>  "null 15", "type" => "media_player"],
+                ["id" => 16, "equipment_info_id" => "3", "name" => "Air Condition", "tag_name" =>  "null 16", "type" => "air_condition"],
+                ["id" => 17, "equipment_info_id" => "3", "name" => "Curtain", "tag_name" =>  "null 17", "type" => "curtain"],
+
                 // heatpump
-                ["id" => 15, "equipment_info_id" => "3", "name" => "Bath Room 01", "tag_name" =>  "null 12", "type" => "heatpump"],
-                ["id" => 16, "equipment_info_id" => "3", "name" => "Bath Room 02", "tag_name" =>  "null 13", "type" => "heatpump"],
-                ["id" => 17, "equipment_info_id" => "3", "name" => "Bath Room 03", "tag_name" =>  "null 14", "type" => "heatpump"],
+                ["id" => 18, "equipment_info_id" => "3", "name" => "Bath Room 01", "tag_name" =>  "null 18", "type" => "heatpump"],
+                ["id" => 19, "equipment_info_id" => "3", "name" => "Bath Room 02", "tag_name" =>  "null 19", "type" => "heatpump"],
+                ["id" => 20, "equipment_info_id" => "3", "name" => "Bath Room 03", "tag_name" =>  "null 20", "type" => "heatpump"],
 
             ];
             foreach ($devices as $device) {
@@ -58,6 +63,7 @@ class DatabaseSeeder extends Seeder
                 ["device_id" => 3, "stt_topic" => "/knx/light/light03/stt", "cmd_topic" =>  "/knx/light/light03/cmd", "type" => "boolean"],
                 ["device_id" => 4, "stt_topic" => "/knx/light/light04/stt", "cmd_topic" =>  "/knx/light/light04/cmd", "type" => "boolean"],
                 ["device_id" => 5, "stt_topic" => "/knx/light/light05/stt", "cmd_topic" =>  "/knx/light/light05/cmd", "type" => "boolean"],
+                ["device_id" => 15, "stt_topic" => "/knx/light/light05/stt", "cmd_topic" =>  "/knx/light/light05/cmd", "type" => "boolean"],
 
                 ["device_id" => 6, "stt_topic" => "eec/light/light01/onoff/stt", "cmd_topic" =>  "eec/light/light01/onoff/cmd", "type" => "boolean"],
                 ["device_id" => 7, "stt_topic" => "eec/light/light02/onoff/stt", "cmd_topic" =>  "eec/light/light02/onoff/cmd", "type" => "boolean"],
@@ -77,11 +83,26 @@ class DatabaseSeeder extends Seeder
                 ["device_id" => 14, "stt_topic" => "vali/rgb/green/value/stt", "cmd_topic" =>  "vali/rgb/green/value/cmd", "type" => "integer_green"],
                 ["device_id" => 14, "stt_topic" => "vali/rgb/blue/onoff/stt", "cmd_topic" =>  "vali/rgb/blue/onoff/cmd", "type" => "boolean"],
                 ["device_id" => 14, "stt_topic" => "vali/rgb/blue/value/stt", "cmd_topic" =>  "vali/rgb/blue/value/cmd", "type" => "integer_blue"],
-                // heatpump
-                ["device_id" => 15, "stt_topic" => "vali/heatpump/bathroom01/stt", "cmd_topic" =>  "vali/heatpump/bathroom01/cmd", "type" => "boolean"],
-                ["device_id" => 16, "stt_topic" => "vali/heatpump/bathroom02/stt", "cmd_topic" =>  "vali/heatpump/bathroom02/cmd", "type" => "boolean"],
-                ["device_id" => 17, "stt_topic" => "vali/heatpump/bathroom03/stt", "cmd_topic" =>  "vali/heatpump/bathroom03/cmd", "type" => "boolean"],
 
+                ["device_id" => 15, "stt_topic" => "vali/media/onoff/stt", "cmd_topic" =>  "vali/media/onoff/cmd", "type" => "integer_100"],
+                ["device_id" => 15, "stt_topic" => "vali/media/playstop/stt", "cmd_topic" =>  "vali/media/playstop/cmd", "type" => "media_play_stop"],
+                ["device_id" => 15, "stt_topic" => "", "cmd_topic" =>  "vali/media/skip/cmd", "type" => "media_skip"],
+                ["device_id" => 15, "stt_topic" => "vali/media/volume/stt", "cmd_topic" =>  "vali/media/volume/cmd", "type" => "media_volume"],
+                ["device_id" => 15, "stt_topic" => "", "cmd_topic" =>  "vali/media/pair/cmd", "type" => "media_pair"],
+
+                ["device_id" => 16, "stt_topic" => "showroom/air/onoff/stt", "cmd_topic" =>  "showroom/air/onoff/cmd", "type" => "boolean"],
+                ["device_id" => 16, "stt_topic" => "showroom/air/mode/stt", "cmd_topic" =>  "showroom/air/mode/cmd", "type" => "air_condition_mode"],
+                ["device_id" => 16, "stt_topic" => "showroom/air/temp/stt", "cmd_topic" =>  "showroom/air/temp/cmd", "type" => "integer_100"],
+                ["device_id" => 16, "stt_topic" => "showroom/air/fan/stt", "cmd_topic" =>  "showroom/air/fan/cmd", "type" => "air_fan"],
+                ["device_id" => 16, "stt_topic" => "showroom/air/temproom/stt", "cmd_topic" =>  "vali/media/pair/cmd", "type" => "air_temproom"],
+
+                ["device_id" => 17, "stt_topic" => "", "cmd_topic" =>  "vali/curtain/close/cmd", "type" => "curtain_close"],
+                ["device_id" => 17, "stt_topic" => "", "cmd_topic" =>  "vali/curtain/open/cmd", "type" => "curtain_open"],
+
+                // heatpump
+                ["device_id" => 18, "stt_topic" => "vali/heatpump/bathroom01/stt", "cmd_topic" =>  "vali/heatpump/bathroom01/cmd", "type" => "boolean"],
+                ["device_id" => 19, "stt_topic" => "vali/heatpump/bathroom02/stt", "cmd_topic" =>  "vali/heatpump/bathroom02/cmd", "type" => "boolean"],
+                ["device_id" => 20, "stt_topic" => "vali/heatpump/bathroom03/stt", "cmd_topic" =>  "vali/heatpump/bathroom03/cmd", "type" => "boolean"],
             ];
             foreach ($device_topics as $device_topic) {
                 $new_device_topic = new DeviceTopic();

@@ -11,6 +11,7 @@ export interface ButtonCircleData {
   onChange?: any;
   icon?: string;
   alt?: string;
+  isFlash?: boolean;
 }
 
 ButtonCircle.defaultProps = {

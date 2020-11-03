@@ -39,7 +39,7 @@ class WebSocket extends React.Component<Props, State> {
       }
     );
 
-    for (let index = 1; index < 15; index++) {
+    for (let index = 1; index < 16; index++) {
       pusher.subscribe(`Devices.${index}`)
       .bind('updated', (data) => {
         this.props.backendStatusUpdated(data);

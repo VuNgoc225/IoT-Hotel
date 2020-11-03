@@ -85,6 +85,12 @@ class DeviceController extends Controller
                 $mqtt->public($topic, $message);
             }
             return ["topics" => $topics,"topic_type" =>  "toggle_rgb", "new_status" => $message];
+        }else if($topic_type == "media_volume"){
+            $rs = $mqtt->public($topic, $current_status);
+            return ["topic" => $topic,"topic_type" =>  "media_volume", "new_status" => $current_status, "rs" => $rs];
+        }else if($topic_type == "media_play_stop"){
+            $rs = $mqtt->public($topic, $current_status);
+            return ["topic" => $topic,"topic_type" =>  "media_play_stop", "new_status" => $current_status, "rs" => $rs];
         }else{
             if($current_status == "1"){
                 $message = "0";

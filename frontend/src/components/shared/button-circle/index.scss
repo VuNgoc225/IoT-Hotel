@@ -9,7 +9,11 @@
   .share-button-circle-icon {
     border-radius: 100%;
     padding: 1px;
-
+    transition: ease-in-out 0.25s;
+    &:active{
+      transform: scale(0.7);
+      transition: ease-in-out 0.25s;
+    }
     button {
       display: flex;
       justify-content: center;
@@ -18,7 +22,7 @@
       height: 4rem;
       border-radius: 9999px;
       background-color: #ffffff;
-
+      transition: ease-in 0.25s;
       .share-button-circle-svg {
         width: 2rem;
         height: 2rem;
@@ -32,6 +36,32 @@
         outline: 0;
       }
     }
+    .isFlash{
+      position: relative;
+      color: #FFFFFF;
+      -webkit-transition-duration: 0.4s; /* Safari */
+      transition-duration: 0.4s;
+      overflow: hidden;
+      cursor: pointer;
+      }
+      // .isFlash::after{
+      //   content: "";
+      //   background: #85ffa3;
+      //   display: block;
+      //   position: absolute;
+      //   padding-top: 300%;
+      //   padding-left: 350%;
+      //   margin-left: 0!important;
+      //   margin-top: 0;
+      //   opacity: 0;
+      //   transition: all 1s;
+      // }
+      // .isFlash:active::after{
+      //   padding: 0;
+      //   margin: 0;
+      //   opacity: 1;
+      //   transition: 0s
+      // }
   }
 
   .share-button-circle-text {
@@ -42,10 +72,12 @@
       font-weight: 800;
       line-height: 1.375rem;
       color: #333333;
-
+      transition: ease-in 0.25s;
       &.active {
         color: #c48eff;
+        transition: ease-in 0.25s;
       }
     }
   }
 }
+

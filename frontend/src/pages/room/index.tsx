@@ -26,16 +26,16 @@ function Room(): JSX.Element {
       children: Lighting(),
       isOpen: false,
     },
-    {
-      title: 'Air Condition',
-      children: AirCondition(),
-      isOpen: true,
-    },
-    {
-      title: 'Curtain',
-      children: Curtain(),
-      isOpen: false,
-    },
+    // {
+    //   title: 'Air Condition',
+    //   children: AirCondition(),
+    //   isOpen: true,
+    // },
+    // {
+    //   title: 'Curtain',
+    //   children: Curtain(),
+    //   isOpen: false,
+    // },
     {
       title: 'Heatpump',
       children: Heatpump(),

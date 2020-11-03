@@ -7,6 +7,7 @@ export interface ToggleData {
   uncheckedLabel?: string;
   checked: boolean;
   onChange?: any;
+  onClick?: any;
 }
 
 export function Toggle(props: ToggleData): JSX.Element {
