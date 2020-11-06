@@ -4,25 +4,24 @@ import OnOffLight from './light-on-off'
 import BrightLight from './bright-light'
 import {
     FETCH_DEVICES,
-    FETCH_SCENARIOS,
 } from '../../actionTypes'
 import { connect } from 'react-redux'
 import * as constants from '../../constants'
 import RgbLight from './rgb-light'
+import WebSocket from '../../components/WebSocket/WebSocket'
 import styles from './index.module.scss'
+import { AirCondition } from './air-condition'
+import { Curtain } from './curtain'
 import { Door } from '../room/door'
-import { AirCondition } from '../room/air-condition'
-import { Curtain } from '../room/curtain'
 import { Heatpump } from '../room/heatpump'
 import { Scenario } from "./scenario";
-import { Media } from '../room/media'
+import { Media } from './media'
 import { MediaProvider } from '../../context/media-context'
+import Service from './service'
 
 interface IRealRoom {
     devices?: Array<IDevice>;
-    scenarios?: Array<IScenario>;
     fetchDevices?: Function;
-    fetchScenarios?: Function;
 }
 interface IRealRoomState {
     room_id: string | null;
@@ -38,38 +37,46 @@ class RealRoom extends React.Component<IRealRoom>{
             room_id: new_room_id
         })
         if (this.props.fetchDevices) this.props.fetchDevices();
-        if (this.props.fetchScenarios) this.props.fetchScenarios();
     }
     render() {
         const devices: Array<IDevice> | undefined = this.props.devices;
         const lights = devices?.filter(device => constants.LIGHTS.includes(device.type));
-        const scenarios: Array<IScenario> | undefined = this.props.scenarios;
-        const scenarios_1 = scenarios?.filter(scenario => scenario.group === 'scenario-1')
-            .sort((a, b) => {
-                if (a.priority !== null && b.priority !== null) {
-                    return a.priority - b.priority
+        let scenarios = devices?.filter(device => constants.SCENARIOS.includes(device.type));
+
+        scenarios = scenarios?.sort((a, b) => {
+                if (a.data.priority !== null && b.data.priority !== null) {
+                    return a.data.priority - b.data.priority
                 } else {
                     return 0
                 }
             })
-        const single_scenarios = scenarios?.filter(scenario => scenario.group === null)
 
-        const curtain_scenarios = scenarios?.filter(scenario => scenario.group === 'scenario-curtain')
+        let services = devices?.filter(device => constants.SERVICES.includes(device.type));
 
-        let contentScenario = (
+        services = services?.sort((a, b) => {
+                if (a.data.priority !== null && b.data.priority !== null) {
+                    return a.data.priority - b.data.priority
+                } else {
+                    return 0
+                }
+            })
+
+        let curtains = devices?.filter(device => constants.CURTAINS.includes(device.type));
+
+            let contentScenario = (
             <div>Scenarios not found</div>
         )
-        if (scenarios_1 !== undefined) {
-            let contentScenario_1Layout = scenarios_1.map(scenario => getScenarioLayout(scenario))
-            let contentScenario_Single = single_scenarios?.map(scenario => getScenarioLayout(scenario))
+        if (scenarios !== undefined) {
+            let contentScenarios = scenarios.map(scenario => getScenarioLayout(scenario))
+            let contentServices = services?.map(service => getServiceLayut(service))
 
             contentScenario = (
                 <React.Fragment>
                     <div className="row mt-2">
-                        {contentScenario_1Layout}
+                        {contentScenarios}
                     </div>
                     <div className="row mt-2">
-                        {contentScenario_Single}
+                        {contentServices}
                     </div>
                 </React.Fragment>
             )
@@ -140,10 +147,10 @@ class RealRoom extends React.Component<IRealRoom>{
             let curtainsLayout = (
                 <div>Scenarios not found!</div>
             )
-            if (curtain_scenarios !== undefined) {
+            if (curtains !== undefined) {
                 curtainsLayout = (
                     <div className="row mt-2">
-                        {curtain_scenarios?.map(scenario => getScenarioLayout(scenario))}
+                        {curtains?.map(scenario => getScenarioLayout(scenario))}
                     </div>
                 )
             }
@@ -151,6 +158,8 @@ class RealRoom extends React.Component<IRealRoom>{
 
             return (
                 <div>
+                   <WebSocket deviceIds={devices?.map(device => device.id)}/>
+
                     <div className={styles.coverContainer}>
                         <img src={process.env.PUBLIC_URL + "/cover3x.png"} alt="" />
                         <span className={styles.overLay}></span>
@@ -247,14 +256,12 @@ function mapStateToProps(state: any) {
     const { devices, scenarios } = state.deviceReducer;
     return {
         devices: devices ? devices : [],
-        scenarios: scenarios ? scenarios : [],
     }
 }
 
 const mapDispatchToProps = (dispatch: any) => {
     return {
         fetchDevices: () => dispatch({ type: FETCH_DEVICES }),
-        fetchScenarios: () => dispatch({ type: FETCH_SCENARIOS }),
     }
 }
 
@@ -272,15 +279,20 @@ function getLightsLayout(device: IDevice) {
     }
 }
 
-function getScenarioLayout(scenario: IScenario) {
+function getScenarioLayout(scenario: IDevice) {
     return (
-        <Scenario scenario={scenario} key={scenario.id} />
+        <Scenario device={scenario} key={scenario.id} />
+    )
+}
+function getServiceLayut(service: IDevice) {
+    return (
+        <Service device={service} key={service.id} />
     )
 }
 function getDeviceMedia(device: IDevice) {
     if (device.type === constants.MEDIA_PLAYER) {
         return (
-            <MediaProvider>
+            <MediaProvider key={device.id}>
                 <Media key={device.id} device={device} />
             </MediaProvider>
         )

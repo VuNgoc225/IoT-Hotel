@@ -46,8 +46,8 @@ export function ButtonCircle(props: ButtonCircleData): JSX.Element {
     // setActive(!isActive);
     props.onChange &&
       props.onChange({
-        // isActive: !isActive,
-        // text: props.text,
+        isActive: !isActive,
+        text: props.text,
       });
   }
 

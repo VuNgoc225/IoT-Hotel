@@ -7,6 +7,7 @@ type IDevice = {
     created_at: string,
     updated_at: string,
     topics: Array<DeviceTopic>,
+    data: any,
  }
 
  type IDeviceTopic = {

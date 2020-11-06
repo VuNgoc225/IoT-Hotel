@@ -73,7 +73,7 @@ export function AirCondition(props:AirConditionProps): JSX.Element {
     switch (data.text) {
       case "Off":
         dispatch({
-          type: actionTypes.CONTROL_DEVICE,
+          type: actionTypes.EXECUTE,
           payload: {
               topic: cmd_topics_onoff,
               status: status,

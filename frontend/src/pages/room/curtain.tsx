@@ -19,7 +19,7 @@ export function Curtain(props): JSX.Element {
       return cmd_toggle + ',' + topic.cmd_topic;
   }, '')
   let statusClose = device_topic_close.every(dt_close => dt_close.status === '0') ? false : true;
-  
+
   // Curtain open
   let device_topic_open = props.device.topics.filter(dt => dt.type === 'curtain_open');
   let cmd_topics_open = device_topic_open.reduce((cmd_toggle, topic) =>{
@@ -62,7 +62,7 @@ export function Curtain(props): JSX.Element {
     switch (data.text) {
       case "Open":
         dispatch({
-          type: actionTypes.CONTROL_DEVICE,
+          type: actionTypes.EXECUTE,
           payload: {
               topic: cmd_topics_open,
               status: statusOpen,
@@ -72,7 +72,7 @@ export function Curtain(props): JSX.Element {
         break;
       case "Close":
         dispatch({
-          type: actionTypes.CONTROL_DEVICE,
+          type: actionTypes.EXECUTE,
           payload: {
               topic: cmd_topics_close,
               status: statusClose,

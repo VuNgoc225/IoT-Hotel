@@ -1,7 +1,6 @@
 <?php
 
 use App\Http\Controllers\DeviceController;
-use App\Http\Controllers\ScenariosController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -22,5 +21,4 @@ Route::middleware('auth:api')->get('/user', function (Request $request) {
 
 Route::get('/devices', [DeviceController::class, 'getAllStatus']);
 Route::get('/mqtt', [DeviceController::class, 'mqttListener']);
-Route::post('/devices/toggle_light', [DeviceController::class, 'toggle_light']);
-Route::get('/scenarios', [ScenariosController::class, 'index']);
+Route::post('/devices/command', [DeviceController::class, 'command']);

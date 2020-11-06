@@ -5,6 +5,7 @@ import { ToggleRadialColorPicker } from '../../components/shared/toggle-radial-c
 import colorsys from 'colorsys';
 import styles from './lightrgb.module.scss'
 import * as actionTypes from '../../actionTypes'
+import * as _ from "lodash";
 import { INTEGER_RED, INTEGER_GREEN, INTEGER_BLUE, RGB_LIGHT, HSL_S, HSL_L } from '../../constants'
 import { DragBarHsl } from '../../components/shared/drag-bar-hsl';
 
@@ -16,13 +17,15 @@ type RgbLightProps = {
 function RgbLight(props: RgbLightProps){
     let dispatch = useDispatch()
     let device_topic_onoffs = props.device.topics.filter(dt => dt.type === 'boolean');
-    let cmd_topics_onoff = device_topic_onoffs.reduce((cmd_toggle, topic) =>{
+    let cmd_topics_onoffs = device_topic_onoffs.reduce((cmd_toggle, topic) =>{
         if(cmd_toggle === ''){
             return cmd_toggle + topic.cmd_topic;
         }
         return cmd_toggle + ',' + topic.cmd_topic;
-    }, '')
-    let status = device_topic_onoffs.every(dt_onoff => dt_onoff.status === '0') ? false : true;
+    }, [])
+    let status = device_topic_onoffs.every(dt_onoff => dt_onoff.status === '0') ? "0" : "1";
+
+
 
     let device_topic_red = props.device.topics.find(dt => dt.type === INTEGER_RED);
     let device_topic_green = props.device.topics.find(dt => dt.type === INTEGER_GREEN);
@@ -32,7 +35,7 @@ function RgbLight(props: RgbLightProps){
         g: device_topic_green.status ? device_topic_green.status : 1,
         b: device_topic_blue.status ? device_topic_blue.status : 255,
     };
-    
+
     let hsl = colorsys.rgb_to_hsl(rgb)
     const [color, setColor] = useState({
         hue: hsl.h,
@@ -40,22 +43,26 @@ function RgbLight(props: RgbLightProps){
         luminosity: hsl.l,
         alpha: 1,
     });
-    
+
 
     const onToggleClicked = (data) => {
+
         console.log("data", data);
+        const status = data.isOn ? "1" : "0";
+        const device_topic_onoffs_with_values= _.map(device_topic_onoffs, (topic_on_off) => {
+            return {topic: topic_on_off.cmd_topic, value: status}
+        });
+
         dispatch({
-            type: actionTypes.CONTROL_DEVICE,
+            type: actionTypes.EXECUTE,
             payload: {
-                topic: cmd_topics_onoff,
-                status: status,
-                topics: cmd_topics_onoff,
-                topic_type: props.device.type === RGB_LIGHT ? 'toggle_rgb': ''
+                topics: device_topic_onoffs_with_values,
+                topic_type: 'toggle_rgb'
             }
-        
+
         })
     }
-    
+
     const onInput = (hue, rgb) => {
         console.log('[rgb]', rgb);
         setColor((prev) => {
@@ -65,7 +72,7 @@ function RgbLight(props: RgbLightProps){
           };
         });
         dispatch({
-            type: actionTypes.CONTROL_DEVICE,
+            type: actionTypes.EXECUTE,
             payload: {
                 topics: [
                     {
@@ -115,7 +122,7 @@ function RgbLight(props: RgbLightProps){
 				l: new_hsl.luminosity,
 			});
 			dispatch({
-				type: actionTypes.CONTROL_DEVICE,
+				type: actionTypes.EXECUTE,
 				payload: {
 						topics: [
 								{
@@ -136,7 +143,7 @@ function RgbLight(props: RgbLightProps){
 
 			})
 		}
-		
+
     return(
         <div className={styles.lighting}>
 					<div className={styles.picker}>
@@ -150,8 +157,8 @@ function RgbLight(props: RgbLightProps){
 									color={color}
 									onChange={onDragbarHslChange}
 									/>
-									<ToggleRadialColorPicker readonly={false} color={color} />
-									<DragBarHsl 
+									<ToggleRadialColorPicker readonly={false} color={color} onChange={onToggleClicked}/>
+									<DragBarHsl
 									ratio={color.luminosity / 100}
 									type={HSL_L}
 									color={color}

@@ -4,8 +4,7 @@ import * as _ from "lodash";
 export const initialState = {
     devices: [
 
-    ],
-    scenarios: [],
+    ]
 }
 
 export default function(state = initialState, action: IActionType){
@@ -37,23 +36,10 @@ export default function(state = initialState, action: IActionType){
                 devices: action.payload.devices
             }
         }
-        case actionTypes.CONTROL_DEVICE: {
+        case actionTypes.EXECUTE: {
            return{
               ...state,
            }
-        }
-        case actionTypes.FETCH_SCENARIOS: {
-            return {
-                ...state
-            }
-        }
-        case actionTypes.SET_SCENARIOS: {
-            console.log("actionTypes.SET_SCENARIOS-action.payload.scenarios", action.payload);
-            
-            return {
-                ...state,
-                scenarios: action.payload.scenarios
-            }
         }
         default:
             return state;

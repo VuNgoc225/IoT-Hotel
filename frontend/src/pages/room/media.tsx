@@ -91,7 +91,7 @@ export function Media(props): JSX.Element {
 
   function onChangeDragBar(data): void {
     dispatch({
-      type: actionTypes.CONTROL_DEVICE,
+      type: actionTypes.EXECUTE,
       payload: {
           topic: cmd_topics_volume,
           status: data.ratio,
@@ -103,7 +103,7 @@ export function Media(props): JSX.Element {
   const handleMute = () => {
     mediaContext.handleChangeVolume(0)
     dispatch({
-      type: actionTypes.CONTROL_DEVICE,
+      type: actionTypes.EXECUTE,
       payload: {
           topic: cmd_topics_volume,
           status: 0,
@@ -115,7 +115,7 @@ export function Media(props): JSX.Element {
   const handleMaxVolume = () => {
     mediaContext.handleChangeVolume(100)
     dispatch({
-      type: actionTypes.CONTROL_DEVICE,
+      type: actionTypes.EXECUTE,
       payload: {
           topic: cmd_topics_volume,
           status: 100,
@@ -127,7 +127,7 @@ export function Media(props): JSX.Element {
   const handleClickPlay = () => {
     mediaContext.handlePlay()
     dispatch({
-      type: actionTypes.CONTROL_DEVICE,
+      type: actionTypes.EXECUTE,
       payload: {
           topic: cmd_topics_playstop,
           status: statusPlaying,
@@ -141,7 +141,7 @@ export function Media(props): JSX.Element {
     <div className={styles.media}>
 
       <MediaPlayer devices={props.devices} />
-    
+
       <div className="media-control">
 
         {/* Sound */}
@@ -198,7 +198,7 @@ export function Media(props): JSX.Element {
 
         {/* Control player */}
         <div className="controlPlayer">
-          {/* <button 
+          {/* <button
                   className={`${mediaContext.shuffle ? 'active' : ''}`}
                   onClick={mediaContext.handleChangeShuffle}
               >
@@ -229,7 +229,7 @@ export function Media(props): JSX.Element {
             </button>
           </div>
 
-          {/* <button 
+          {/* <button
                   className={`btnRepeat ${mediaContext.repeat ? 'active' : ''}`}
                   onClick={mediaContext.handleChangeRepeat}
               >
@@ -256,7 +256,7 @@ export function Media(props): JSX.Element {
             ) => {
               return (
                 <div className={styles.item} key={idx}>
-                  <MediaItem 
+                  <MediaItem
                     name={name}
                     singer={singer}
                     isActive={isActive}

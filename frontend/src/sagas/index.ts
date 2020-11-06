@@ -4,17 +4,14 @@ import * as actionTypes from '../actionTypes'
 
 export function* startup(){
     yield fork(fetchDevices)
-    yield fork(fetchScenarios)
 }
 
-export function* toggleLight(action: any){
-    console.log("saga-toggleLight");
-    
+export function* execute(action: any){
     let cmd = action.payload;
-    Api.toggleLight(cmd)
+    Api.execute(cmd)
 }
-export function* watchToggleLight(){
-    yield throttle(1000, actionTypes.CONTROL_DEVICE, toggleLight)
+export function* watchExecute(){
+    yield throttle(1000, actionTypes.EXECUTE, execute)
 }
 
 export function* fetchDevices(){
@@ -34,18 +31,9 @@ export function* watchDevices(){
     yield takeLatest(actionTypes.DEVICE_BACKEND_STATUS_UPDATED, updateDeviceStatus)
 }
 
-export function* fetchScenarios(){
-    const data = yield call(Api.fetchScenarios)
-    yield put({type: actionTypes.SET_SCENARIOS, payload: {scenarios: data}})
-}
-
-export function* watchFetchScenarios(){
-    yield takeLatest(actionTypes.FETCH_SCENARIOS, fetchScenarios)
-}
-
 export function* rootSaga(){
     yield fork(startup)
-    yield fork(watchToggleLight)
+    yield fork(watchExecute)
     yield fork(watchFetchDevices)
     yield fork(watchDevices)
 }

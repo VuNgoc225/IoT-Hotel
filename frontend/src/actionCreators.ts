@@ -15,20 +15,7 @@ function setDevices(devices: Array<IDevice>){
 
 function controlLight(cmd: ICmd){
     return {
-        type: actionTypes.CONTROL_DEVICE,
+        type: actionTypes.EXECUTE,
         cmd,
-    }
-}
-
-function fetchScenarios(){
-    return{
-        type: actionTypes.FETCH_SCENARIOS,
-    }
-}
-
-function setScenarios(scenarios: Array<IScenario>){
-    return{
-        type: actionTypes.SET_SCENARIOS,
-        scenarios,
     }
 }

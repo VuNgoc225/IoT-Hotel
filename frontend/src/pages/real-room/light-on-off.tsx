@@ -3,8 +3,6 @@ import { Toggle } from '../../components/shared/toggle'
 import styles from './lightonoff.module.scss'
 import { useDispatch } from 'react-redux'
 import * as actionTypes from '../../actionTypes'
-import { RGB_LIGHT } from '../../constants'
-
 
 type LightOnOffProps = {
     device: IDevice
@@ -12,34 +10,27 @@ type LightOnOffProps = {
 
 function LightOnOff(props: LightOnOffProps){
     let dispatch = useDispatch()
-    let device_topic_onoffs = props.device.topics.filter(dt => dt.type === 'boolean');
-    let cmd_topics_onoff = device_topic_onoffs.reduce((cmd_toggle, topic) =>{
-        if(cmd_toggle === ''){
-            return cmd_toggle + topic.cmd_topic;
-        }
-        return cmd_toggle + ',' + topic.cmd_topic;
-    }, '')
-    let status = device_topic_onoffs.every(dt_onoff => dt_onoff.status === '0') ? false : true;
-    
-    
+    let device_topic_onoff = props.device.topics.find(dt => dt.type === 'boolean');
+
+    let status = device_topic_onoff.status == "0" ? "1":"0";
+    const checked = status == "0"
+
     const onToggleClicked = (idx, data) => {
         dispatch({
-            type: actionTypes.CONTROL_DEVICE,
+            type: actionTypes.EXECUTE,
             payload: {
-                topic: cmd_topics_onoff,
+                topic: device_topic_onoff.cmd_topic,
                 status: status,
-                topics: cmd_topics_onoff,
-                topic_type: props.device.type === RGB_LIGHT ? 'toggle_rgb': ''
+                topic_type: 'boolean'
             }
-        
         })
     }
 
     return(
         <div className={styles.deviceContainer}>
             <div className={styles.deviceName}>{props.device.name}</div>
-            <Toggle 
-                checked={status}
+            <Toggle
+                checked={checked}
                 onChange={(data) => onToggleClicked(1, data) }></Toggle>
         </div>
     )
