@@ -16,13 +16,13 @@ export const Api = {
         const res = await axios.get(`${BACK_END_URL}/api/devices?equipment_info_id=${equipment_info_id}`,);
         return res.data;
     },
-    toggleLight: (cmd: CMD) => {
-        console.log(`Toogle light`, cmd.topic, cmd.status);
-        axios.post(`${BACK_END_URL}/api/devices/toggle_light`,{
+    execute: (cmd: CMD) => {
+        console.log(`ExecuteScenario`, cmd.topic, cmd.status, cmd.topics);
+        axios.post(`${BACK_END_URL}/api/devices/command`,{
             topic: cmd.topic,
             status: cmd.status,
             topics: cmd.topics,
             topic_type: cmd.topic_type
         });
-    }
+    },
 }

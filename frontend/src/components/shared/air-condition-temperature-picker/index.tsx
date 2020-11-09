@@ -132,7 +132,7 @@ export default function AirConditionTemperaturePicker(props: IMyComponentProps):
     setTempColor(`${pickHexFromGradient(gradient, maxAngle-minAngle, angle360-minAngle)}`);
 
     dispatch({
-      type: actionTypes.CONTROL_DEVICE,
+      type: actionTypes.EXECUTE,
       payload: {
           topic: cmd_topics_temp,
           status: temp,
@@ -160,7 +160,7 @@ export default function AirConditionTemperaturePicker(props: IMyComponentProps):
   const handleIncreaseTemparature: any = (e) => {
     handleChangeTemperature(temp+1);
     dispatch({
-      type: actionTypes.CONTROL_DEVICE,
+      type: actionTypes.EXECUTE,
       payload: {
           topic: cmd_topics_temp,
           status: temp+1,
@@ -172,7 +172,7 @@ export default function AirConditionTemperaturePicker(props: IMyComponentProps):
   const handleDecreaseTemparature: any = (e) => {
     handleChangeTemperature(temp-1);
     dispatch({
-      type: actionTypes.CONTROL_DEVICE,
+      type: actionTypes.EXECUTE,
       payload: {
           topic: cmd_topics_temp,
           status: temp-1,

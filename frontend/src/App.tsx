@@ -5,7 +5,6 @@ import {
   Route,
   Switch,
 } from 'react-router-dom';
-import WebSocket from './components/WebSocket/WebSocket';
 import RealRoomPage from './pages/real-room/lazy';
 import RoomPage from './pages/room/lazy';
 import './app.scss';
@@ -16,9 +15,6 @@ function App() {
       <Router>
         <Switch>
           <Route exact path="/test">
-            <div className="">
-              <WebSocket />
-            </div>
           </Route>
           <Redirect exact from="/examples" to="/examples/collapse" />
           <Route path="/mock">
@@ -28,7 +24,6 @@ function App() {
           </Route>
           <Route path="/">
             <div className="">
-              <WebSocket />
               <RealRoomPage />
             </div>
           </Route>

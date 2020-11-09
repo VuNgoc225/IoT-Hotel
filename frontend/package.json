@@ -39,12 +39,10 @@
     "react-spring": "8.0.25"
   },
   "scripts": {
-    "start": "npm run watch:css && PORT=3000 react-scripts start",
-    "build": "npm run build:css && react-scripts build",
+    "start": "PORT=3000 react-scripts start",
+    "build": "react-scripts build",
     "test": "react-scripts test",
-    "eject": "react-scripts eject",
-    "build:css": "postcss src/assets/tailwind.css -o src/assets/main.css",
-    "watch:css": "postcss src/assets/tailwind.css -o src/assets/main.css"
+    "eject": "react-scripts eject"
   },
   "eslintConfig": {
     "extends": "react-app"
@@ -62,10 +60,7 @@
     ]
   },
   "devDependencies": {
-    "autoprefixer": "^9.8.6",
-    "postcss-cli": "^8.0.0",
     "redux-devtools-extension": "^2.13.8",
-    "tailwindcss": "^1.8.10",
     "url-loader": "^4.1.0"
   }
 }

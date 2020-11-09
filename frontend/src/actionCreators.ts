@@ -15,7 +15,7 @@ function setDevices(devices: Array<IDevice>){
 
 function controlLight(cmd: ICmd){
     return {
-        type: actionTypes.CONTROL_DEVICE,
+        type: actionTypes.EXECUTE,
         cmd,
     }
 }

@@ -4,7 +4,7 @@ import * as _ from "lodash";
 export const initialState = {
     devices: [
 
-     ]
+    ]
 }
 
 export default function(state = initialState, action: IActionType){
@@ -36,7 +36,7 @@ export default function(state = initialState, action: IActionType){
                 devices: action.payload.devices
             }
         }
-        case actionTypes.CONTROL_DEVICE: {
+        case actionTypes.EXECUTE: {
            return{
               ...state,
            }

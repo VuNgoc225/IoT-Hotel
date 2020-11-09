@@ -29,23 +29,23 @@ export function AirCondition(props:AirConditionProps): JSX.Element {
   const buttonCircles: ButtonCircleData[] = [
     {
       text: 'Off',
-      url: '/icons/off.svg',
+      icon: '/icons/off.svg',
       alt: 'Off',
       color: '#48d3fa'
     },
     {
       text: 'Normal',
-      url: '/icons/normal.svg',
+      icon: '/icons/normal.svg',
       alt: 'Normal'
     },
     {
       text: 'Day',
-      url: '/icons/day.svg',
+      icon: '/icons/day.svg',
       alt: 'Day'
     },
     {
       text: 'Night',
-      url: '/icons/night.svg',
+      icon: '/icons/night.svg',
       alt: 'Night'
     }
   ];
@@ -73,7 +73,7 @@ export function AirCondition(props:AirConditionProps): JSX.Element {
     switch (data.text) {
       case "Off":
         dispatch({
-          type: actionTypes.CONTROL_DEVICE,
+          type: actionTypes.EXECUTE,
           payload: {
               topic: cmd_topics_onoff,
               status: status,
@@ -106,13 +106,13 @@ export function AirCondition(props:AirConditionProps): JSX.Element {
       <div className={styles.actions}>
         {buttonCircles.map(
           (
-            { url, isActive, text, borderColor, color, activeColor, alt },
+            { icon, isActive, text, borderColor, color, activeColor, alt },
             idx
           ) => {
             return (
               <div className={styles.item} key={idx}>
                 <ButtonCircle
-                  url={url}
+                  icon={icon}
                   isActive={isActive}
                   text={text}
                   color={color}

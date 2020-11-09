@@ -1,0 +1,19 @@
+.aircondition {
+  padding: 1rem 0;
+  .item {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 25%;
+    padding: 0.5rem 0;
+  }
+
+  .temperatureCircle{
+    margin-top: 20px;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+  }
+}

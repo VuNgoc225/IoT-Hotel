@@ -13,39 +13,32 @@ type BrightLight = {
 
 function BrightLight(props: BrightLight){
     let dispatch = useDispatch()
-    let device_topic_onoffs = props.device.topics.filter(dt => dt.type === 'boolean');
-    let cmd_topics_onoff = device_topic_onoffs.reduce((cmd_toggle, topic) =>{
-        if(cmd_toggle === ''){
-            return cmd_toggle + topic.cmd_topic;
-        }
-        return cmd_toggle + ',' + topic.cmd_topic;
-    }, '')
-    let status = device_topic_onoffs.every(dt_onoff => dt_onoff.status === '0') ? false : true;
+    let device_topic_onoff = props.device.topics.find(dt => dt.type === 'boolean');
+
+    let status = device_topic_onoff.status == "0" ? "1":"0";
+    const checked = status == "0"
 
     let device_topic_bright: IDeviceTopic | undefined;
     device_topic_bright = props.device.topics.find(dt => dt.type === INTEGER_100)
     let bright = device_topic_bright?.status ? parseInt(device_topic_bright?.status) / 100 : 0;
-    console.log("bright", bright);
 
     const onToggleClicked = (data) => {
         dispatch({
-            type: actionTypes.CONTROL_DEVICE,
+            type: actionTypes.EXECUTE,
             payload: {
-                topic: cmd_topics_onoff,
+                topic: device_topic_onoff.cmd_topic,
                 status: status,
-                topics: cmd_topics_onoff,
-                topic_type: props.device.type === RGB_LIGHT ? 'toggle_rgb': ''
+                topic_type: 'boolean'
             }
 
         })
     }
 
     const onChangeDragBar = (data) => {
-        console.log("onToggleClicked", data.ratio);
         let new_bright = parseInt(data.ratio.substring(0,2)) | 0;
 
         dispatch({
-            type: actionTypes.CONTROL_DEVICE,
+            type: actionTypes.EXECUTE,
             payload: {
                 topic: device_topic_bright?.cmd_topic,
                 status: new_bright,
@@ -53,7 +46,7 @@ function BrightLight(props: BrightLight){
             }
         })
     }
-    // TODO: ratio 1-100 | user keo thi lay gia tri cuoi cung
+
     return(
         <div className={styles.lighting}>
             <div className={styles.item}>
@@ -67,7 +60,7 @@ function BrightLight(props: BrightLight){
                 </div>
                 <div className={styles.toggle}>
                     <Toggle
-                    checked={status}
+                    checked={checked}
                     onChange={(data) => onToggleClicked(data)}
                     />
                 </div>

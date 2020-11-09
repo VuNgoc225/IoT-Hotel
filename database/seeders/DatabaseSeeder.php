@@ -4,6 +4,7 @@ namespace Database\Seeders;
 
 use App\Models\Device;
 use App\Models\DeviceTopic;
+use App\Models\Scenario;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 
@@ -34,18 +35,60 @@ class DatabaseSeeder extends Seeder
                 ["id" => 12, "equipment_info_id" => "3", "name" => "Light 03 Onoff", "tag_name" =>  "null 09", "type" => "light"],
                 ["id" => 13, "equipment_info_id" => "3", "name" => "Light 04 - Bright Light", "tag_name" =>  "null 10", "type" => "bright_light"],
                 ["id" => 14, "equipment_info_id" => "3", "name" => "Light 05 - RGB Light", "tag_name" =>  "null 11", "type" => "rgb_light"],
+
                 ["id" => 15, "equipment_info_id" => "3", "name" => "Media player", "tag_name" =>  "null 15", "type" => "media_player"],
                 ["id" => 16, "equipment_info_id" => "3", "name" => "Air Condition", "tag_name" =>  "null 16", "type" => "air_condition"],
                 ["id" => 17, "equipment_info_id" => "3", "name" => "Curtain", "tag_name" =>  "null 17", "type" => "curtain"],
 
+                // heatpump
+                ["id" => 18, "equipment_info_id" => "3", "name" => "Bath Room 01", "tag_name" =>  "null 18", "type" => "heatpump"],
+                ["id" => 19, "equipment_info_id" => "3", "name" => "Bath Room 02", "tag_name" =>  "null 19", "type" => "heatpump"],
+                ["id" => 20, "equipment_info_id" => "3", "name" => "Bath Room 03", "tag_name" =>  "null 20", "type" => "heatpump"],
+
+                //Scenarios
+
+                ["id" => 101, "equipment_info_id" => "3", "name" => 'Sleeping', "tag_name" =>  "", "type" => "scenario", "data" => [
+                    'color' => '#71E0FF',
+                    'icon' => 'icons/sleep.svg',
+                    'priority' => 1,
+                ]],
+                ["id" => 102, "equipment_info_id" => "3", "name" => 'Relax', "tag_name" =>  "", "type" => "scenario", "data" => [
+                    'color' => '#CFA3FF',
+                    'icon' => 'icons/relax.svg',
+                    'priority' => 2,
+                ]],
+                ["id" => 103, "equipment_info_id" => "3", "name" => 'Cinema', "tag_name" =>  "", "type" => "scenario", "data" => [
+                    'color' => '#FFCBE2',
+                    'icon' => 'icons/cinema.svg',
+                    'priority' => 3,
+                ]],
+                ["id" => 104, "equipment_info_id" => "3", "name" => 'Clean Up', "tag_name" =>  "", "type" => "service", "data" => [
+                    'color' => '#51E9DD',
+                    'icon' => 'icons/clean-up.svg',
+                    'priority' => 1,
+                ]],
+                ["id" => 105, "equipment_info_id" => "3", "name" => 'Emergency', "tag_name" =>  "", "type" => "service", "data" => [
+                    'color' => '#FFE28A',
+                    'icon' => 'icons/emergency.svg',
+                    'priority' => 2,
+                ]],
+                ["id" => 106, "equipment_info_id" => "3", "name" => 'Do Not Disturb', "tag_name" =>  "", "type" => "service", "data" => [
+                    'color' => '#F94646',
+                    'icon' => 'icons/disturb.svg',
+                    'priority' => 3,
+                ]],
             ];
             foreach ($devices as $device) {
                 $newDevice = new Device();
+                $newDevice->id = $device['id'];
                 $newDevice->equipment_info_id = $device['equipment_info_id'];
                 $newDevice->name = $device['name'];
                 $newDevice->tag_name = $device['tag_name'];
                 $newDevice->type = $device['type'];
-                $newDevice->save();
+                if(array_key_exists('data', $device)){
+                    $newDevice->data = $device['data'];
+                }
+                $newDevice->saveOrFail();
             }
         });
 
@@ -56,7 +99,6 @@ class DatabaseSeeder extends Seeder
                 ["device_id" => 3, "stt_topic" => "/knx/light/light03/stt", "cmd_topic" =>  "/knx/light/light03/cmd", "type" => "boolean"],
                 ["device_id" => 4, "stt_topic" => "/knx/light/light04/stt", "cmd_topic" =>  "/knx/light/light04/cmd", "type" => "boolean"],
                 ["device_id" => 5, "stt_topic" => "/knx/light/light05/stt", "cmd_topic" =>  "/knx/light/light05/cmd", "type" => "boolean"],
-                ["device_id" => 15, "stt_topic" => "/knx/light/light05/stt", "cmd_topic" =>  "/knx/light/light05/cmd", "type" => "boolean"],
 
                 ["device_id" => 6, "stt_topic" => "eec/light/light01/onoff/stt", "cmd_topic" =>  "eec/light/light01/onoff/cmd", "type" => "boolean"],
                 ["device_id" => 7, "stt_topic" => "eec/light/light02/onoff/stt", "cmd_topic" =>  "eec/light/light02/onoff/cmd", "type" => "boolean"],
@@ -91,6 +133,20 @@ class DatabaseSeeder extends Seeder
 
                 ["device_id" => 17, "stt_topic" => "", "cmd_topic" =>  "vali/curtain/close/cmd", "type" => "curtain_close"],
                 ["device_id" => 17, "stt_topic" => "", "cmd_topic" =>  "vali/curtain/open/cmd", "type" => "curtain_open"],
+
+                // heatpump
+                ["device_id" => 18, "stt_topic" => "vali/heatpump/bathroom01/stt", "cmd_topic" =>  "vali/heatpump/bathroom01/cmd", "type" => "boolean"],
+                ["device_id" => 19, "stt_topic" => "vali/heatpump/bathroom02/stt", "cmd_topic" =>  "vali/heatpump/bathroom02/cmd", "type" => "boolean"],
+                ["device_id" => 20, "stt_topic" => "vali/heatpump/bathroom03/stt", "cmd_topic" =>  "vali/heatpump/bathroom03/cmd", "type" => "boolean"],
+
+                // Scenarios
+
+                ["device_id" => 101, "stt_topic" => "", "cmd_topic" =>  'vali/scenarios/sleeping/cmd', "type" => "boolean"],
+                ["device_id" => 102, "stt_topic" => "", "cmd_topic" =>  'vali/scenarios/relax/cmd', "type" => "boolean"],
+                ["device_id" => 103, "stt_topic" => "", "cmd_topic" =>  'vali/scenarios/cinema/cmd', "type" => "boolean"],
+                ["device_id" => 104, "stt_topic" => "vali/services/makeuproom/stt", "cmd_topic" =>  'vali/services/makeuproom/cmd', "type" => "boolean"],
+                ["device_id" => 105, "stt_topic" => "vali/services/emergency/stt", "cmd_topic" =>  'vali/services/emergency/cmd', "type" => "boolean"],
+                ["device_id" => 106, "stt_topic" => "vali/services/donotdisturb/stt", "cmd_topic" =>  'vali/services/donotdisturb/cmd', "type" => "boolean"],
             ];
             foreach ($device_topics as $device_topic) {
                 $new_device_topic = new DeviceTopic();

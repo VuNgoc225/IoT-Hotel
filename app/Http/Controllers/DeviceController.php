@@ -3,28 +3,14 @@
 
 namespace App\Http\Controllers;
 
-
 use App\Models\Device;
 use App\Models\DeviceTopic;
-use App\Services\MQTTClient;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Redis;
 
 class DeviceController extends Controller
 {
-    public function mqttListener(Request $request){
-
-        shell_exec("kill -9 $(pgrep -f mqtt:listen)");
-        $cmd = "php artisan mqtt:listen >> storage/logs/mqtt-listener-standard.log 2>&1 &";
-        shell_exec('cd /var/www/mansions_smart_hotel && '.$cmd);
-        $result = shell_exec("pgrep -f mqtt:listen");
-
-        return response()->json([
-            'result' => $result
-        ]);
-    }
-
     public function getAllStatus(Request $request){
         $equipment_info_id = $request->get('equipment_info_id');
 
@@ -57,47 +43,49 @@ class DeviceController extends Controller
         return $RoomAndDevices;
     }
 
-    public function toggle_light(Request $request){
-        $topic = $request->input('topic');
-        $current_status = $request->input('status');
-        $topic_type = $request->input('topic_type');
-
-        $message = "1";
+    public function command(Request $request){
+        $topic = $request->topic;
+        $current_status = $request->status;
+        $message = $request->status;
+        $topic_type = $request->topic_type;
         $mqtt = resolve('SingletonMQTTClient');
 
-        if($topic_type == "integer_100"){
-            $rs = $mqtt->public($topic, $current_status);
-            return ["topic" => $topic,"topic_type" =>  "integer_100", "new_status" => $current_status, "rs" => $rs];
-        }else if($topic_type == "rgb"){
-            $cmd_topics = $request->input('topics');
-            foreach($cmd_topics as $cmd_topic){
-                $mqtt->public($cmd_topic['topic'], $cmd_topic['value']);
-            }
-            return ["topic" => $topic,"topic_type" =>  "rgb"];
-        }else if($topic_type == 'toggle_rgb'){
-            $cmd_topics_str = $request->input('topics');
-            $topics = explode(',', $cmd_topics_str);
-            if($current_status == "1"){
-                $message = "0";
-            }
+        switch ($topic_type) {
+            case 'boolean':
+                $rs = $mqtt->public($topic, $message);
+                return ["topic" => $topic, "message" => $message, "rs" => $rs];
 
-            foreach($topics as $topic){
-                $mqtt->public($topic, $message);
-            }
-            return ["topics" => $topics,"topic_type" =>  "toggle_rgb", "new_status" => $message];
-        }else if($topic_type == "media_volume"){
-            $rs = $mqtt->public($topic, $current_status);
-            return ["topic" => $topic,"topic_type" =>  "media_volume", "new_status" => $current_status, "rs" => $rs];
-        }else if($topic_type == "media_play_stop"){
-            $rs = $mqtt->public($topic, $current_status);
-            return ["topic" => $topic,"topic_type" =>  "media_play_stop", "new_status" => $current_status, "rs" => $rs];
-        }else{
-            if($current_status == "1"){
-                $message = "0";
-            }
+            case 'integer_100':
+                $rs = $mqtt->public($topic, $current_status);
+                return ["topic" => $topic, "message" => $message, "rs" => $rs];
+
+            case 'rgb':
+                $cmd_topics = $request->topics;
+                foreach($cmd_topics as $cmd_topic){
+                    $rs = $mqtt->public($cmd_topic['topic'], $cmd_topic['value']);
+                }
+                return ["topics" => $cmd_topics, "rs" => $rs];
+
+            case 'toggle_rgb':
+                $cmd_topics = $request->topics;
+                foreach($cmd_topics as $cmd_topic){
+                    $rs = $mqtt->public($cmd_topic['topic'], $cmd_topic['value']);
+                }
+
+                return ["topics" => $cmd_topics, "rs" => $rs];
+
+            case 'media_volume':
+                $rs = $mqtt->public($topic, $current_status);
+                return ["topic" => $topic, "message" => $message, "rs" => $rs];
+
+            case 'media_play_stop':
+                $rs = $mqtt->public($topic, $current_status);
+                return ["topic" => $topic, "message" => $message, "rs" => $rs];
+
+            default:
+                $rs = $mqtt->public($topic, $message);
+                return ["topic" => $topic, "message" => $message, "rs" => $rs];
         }
 
-        $rs = $mqtt->public($topic, $message);
-        return ["topic" => $topic, "pre_status" => $current_status,"new_status" => $message, "rs" => $rs];
     }
 }

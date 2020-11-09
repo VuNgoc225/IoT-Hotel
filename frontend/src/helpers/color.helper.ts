@@ -1,9 +1,10 @@
 import { HSL_S, HSL_L} from '../constants'
+import colorsys from 'colorsys'
 
 export function hsltoString(hsl: Hsl | undefined, alpha?: number){
     if(hsl !== undefined){
 			if(alpha){
-				return `hsla(${hsl.hue}, ${hsl.saturation}%, ${hsl.luminosity}%, ${alpha})`;	
+				return `hsla(${hsl.hue}, ${hsl.saturation}%, ${hsl.luminosity}%, ${alpha})`;
 			}
       return `hsl(${hsl.hue}, ${hsl.saturation}%, ${hsl.luminosity}%)`;
     }else{
@@ -29,4 +30,12 @@ export function generateHsl(hsl: Hsl, type: typeof HSL_S | typeof HSL_L){
 					return acc += `hsl(${hsl.hue}, ${hsl.saturation}%, ${luminosity}%),`
 			}, 'linear-gradient(to right, ')
 	}
+}
+
+export function hexToRgbA(hexColor: string | undefined = "#fff", alpha: number = 0.5){
+  if(hexColor !== undefined){
+    let rgb = colorsys.hexToRgb(hexColor);
+    return rgb ? `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, ${alpha})`: 'rgba(255,255,255)'
+  }
+  return `rgba(255,255,255)`;
 }

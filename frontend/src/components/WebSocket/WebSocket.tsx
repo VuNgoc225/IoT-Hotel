@@ -2,11 +2,14 @@ import { connect } from 'react-redux'
 import Pusher from "pusher-js";
 import React from 'react';
 import { DEVICE_BACKEND_STATUS_UPDATED } from "../../actionTypes";
+import * as _ from "lodash";
 
 interface State {
+  pusher?: any
 }
 
 interface Props {
+  deviceIds?: any,
   backendStatusUpdated: Function
 }
 
@@ -14,11 +17,6 @@ class WebSocket extends React.Component<Props, State> {
   constructor(props: Props) {
     super(props);
 
-    this.state = {
-    }
-  }
-
-  componentDidMount(){
     const pusher = new Pusher(
       'your-pusher-key',
       {
@@ -39,21 +37,48 @@ class WebSocket extends React.Component<Props, State> {
       }
     );
 
-    for (let index = 1; index < 16; index++) {
-      pusher.subscribe(`Devices.${index}`)
+    this.state = {
+      pusher: pusher
+    }
+  }
+
+  componentDidMount(){
+    this.state.pusher.connection.bind('connected', () => {
+      console.log(`Connected!`);
+    });
+
+    this.state.pusher.connection.bind('disconnected', () => {
+      console.log(`Diconnected!`);
+    });
+
+    this.subcribeDevices();
+  }
+
+  subcribeDevices(){
+    this.props.deviceIds && this.props.deviceIds.forEach(deviceId => {
+      console.log(deviceId)
+      this.state.pusher.subscribe(`Devices.${deviceId}`)
       .bind('updated', (data) => {
         this.props.backendStatusUpdated(data);
         console.log(`Received: `, data);
       });
+    });
+  }
+
+  shouldComponentUpdate(nextProps, nextState){
+    if(_.isEqual(nextProps.deviceIds, this.props.deviceIds)){
+      return false
     }
 
-    pusher.connection.bind('connected', () => {
-      console.log(`Connected!`);
+    this.props.deviceIds && this.props.deviceIds.forEach(deviceId => {
+      this.state.pusher.unsubscribe(`Devices.${deviceId}`);
     });
 
-    pusher.connection.bind('disconnected', () => {
-      console.log(`Diconnected!`);
-    });
+    return true
+  }
+
+  componentDidUpdate(){
+    this.subcribeDevices();
   }
 
   render() {
@@ -66,10 +91,7 @@ class WebSocket extends React.Component<Props, State> {
 }
 
 function mapStateToProps(state: any){
-  const { devices } = state.deviceReducer;
-  return {
-    devices: devices ? devices : []
-  }
+  return {}
 }
 
 const mapDispatchToProps = (dispatch: any) => {

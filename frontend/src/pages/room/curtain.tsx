@@ -19,7 +19,7 @@ export function Curtain(props): JSX.Element {
       return cmd_toggle + ',' + topic.cmd_topic;
   }, '')
   let statusClose = device_topic_close.every(dt_close => dt_close.status === '0') ? false : true;
-  
+
   // Curtain open
   let device_topic_open = props.device.topics.filter(dt => dt.type === 'curtain_open');
   let cmd_topics_open = device_topic_open.reduce((cmd_toggle, topic) =>{
@@ -32,7 +32,7 @@ export function Curtain(props): JSX.Element {
 
   const buttonCircles: ButtonCircleData[] = [
     {
-      url: '/icons/open.svg',
+      icon: '/icons/open.svg',
       color: '#CFA3FF',
       isActive: false,
       text: 'Open',
@@ -40,7 +40,7 @@ export function Curtain(props): JSX.Element {
       isFlash: true
     },
     {
-      url: '/icons/close.svg',
+      icon: '/icons/close.svg',
       activeColor: '#FFFFFF',
       isActive: false,
       text: 'Close',
@@ -52,7 +52,7 @@ export function Curtain(props): JSX.Element {
       isActive: false,
       text: 'Stop',
       borderColor: 'linear-gradient(135deg, #22C9F8 0%, #97E8FF 100%)',
-      url: '/icons/stop.svg',
+      icon: '/icons/stop.svg',
       isFlash: true
     },
   ];
@@ -62,7 +62,7 @@ export function Curtain(props): JSX.Element {
     switch (data.text) {
       case "Open":
         dispatch({
-          type: actionTypes.CONTROL_DEVICE,
+          type: actionTypes.EXECUTE,
           payload: {
               topic: cmd_topics_open,
               status: statusOpen,
@@ -72,7 +72,7 @@ export function Curtain(props): JSX.Element {
         break;
       case "Close":
         dispatch({
-          type: actionTypes.CONTROL_DEVICE,
+          type: actionTypes.EXECUTE,
           payload: {
               topic: cmd_topics_close,
               status: statusClose,
@@ -89,13 +89,13 @@ export function Curtain(props): JSX.Element {
     <div className={styles.curtain}>
       {buttonCircles.map(
         (
-          { url, isActive, text, borderColor, color, activeColor, alt, isFlash },
+          { icon, isActive, text, borderColor, color, activeColor, alt, isFlash },
           idx
         ) => {
           return (
             <div className={styles.item} key={idx}>
               <ButtonCircle
-                url={url}
+                icon={icon}
                 color={color}
                 activeColor={activeColor}
                 isActive={isActive}

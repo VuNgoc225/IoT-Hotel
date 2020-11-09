@@ -7,8 +7,9 @@ type IDevice = {
     created_at: string,
     updated_at: string,
     topics: Array<DeviceTopic>,
+    data: any,
  }
- 
+
  type IDeviceTopic = {
     stt_topic: string,
     cmd_topic: string,
@@ -38,4 +39,15 @@ type Hsl = {
     hue: number,
     saturation?: number,
     luminosity?: number,
-  }
+}
+
+type IScenario = {
+    id?: number,
+    name: string,
+    stt_topic: string,
+    cmd_topic: string,
+    color: string,
+    icon: string,
+    group: string,
+    priority: number | null
+}
