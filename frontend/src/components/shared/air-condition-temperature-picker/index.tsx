@@ -43,27 +43,27 @@ const TO_DEGREES = 180 / Math.PI;
 
 
 const CircleImage = (props: any): JSX.Element => {
-  const [image] = useImage('/icons/Ellipse 27.svg');
+  const [image] = useImage(process.env.PUBLIC_URL + '/icons/Ellipse 27.svg');
   return <Image image={image} {...props}/>;
 };
 
 const DecreaseImage = (props: any): JSX.Element => {
-  const [image] = useImage('/icons/Ellipse 28.svg');
+  const [image] = useImage(process.env.PUBLIC_URL + '/icons/Ellipse 28.svg');
   return <Image image={image} {...props}/>;
 };
 
 const IncreaseImage = (props: any): JSX.Element => {
-  const [image] = useImage('/icons/Ellipse 29.svg');
+  const [image] = useImage(process.env.PUBLIC_URL + '/icons/Ellipse 29.svg');
   return <Image image={image} {...props}/>;
 };
 
 const MinusImage = (props: any): JSX.Element => {
-  const [image] = useImage('/icons/Pathminus.svg');
+  const [image] = useImage(process.env.PUBLIC_URL + '/icons/Pathminus.svg');
   return <Image image={image} {...props}/>;
 };
 
 const PlusImage = (props: any): JSX.Element => {
-  const [image] = useImage('/icons/Pathplus.svg');
+  const [image] = useImage(process.env.PUBLIC_URL + '/icons/Pathplus.svg');
   return <Image image={image} {...props}/>;
 };
 

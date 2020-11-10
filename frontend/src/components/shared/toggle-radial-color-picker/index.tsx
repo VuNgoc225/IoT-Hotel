@@ -34,14 +34,14 @@ export function ToggleRadialColorPicker(props: ToggleRadialColorPickerData): JSX
       style={{backgroundColor: bgColorAlpha}}
       onClick={onToggle}
     >
-      <div 
+      <div
         className={`share-toggle-radial-color-picker-content ${isOn ? '' : ''}` }
         style={{backgroundColor: bgColor}}
         >
-        { props.readonly 
-          ? (<img src="/icons/choose.svg" alt="choose icon" />) : 
-          (<img src="/icons/sub.svg" alt="choose icon" />)}
-        
+        { props.readonly
+          ? (<img src={process.env.PUBLIC_URL + "/icons/choose.svg"} alt="choose icon" />) :
+          (<img src={process.env.PUBLIC_URL + "/icons/sub.svg"} alt="choose icon" />)}
+
       </div>
     </button>
   );

@@ -29,23 +29,23 @@ export function AirCondition(props:AirConditionProps): JSX.Element {
   const buttonCircles: ButtonCircleData[] = [
     {
       text: 'Off',
-      icon: '/icons/off.svg',
+      icon: process.env.PUBLIC_URL + '/icons/off.svg',
       alt: 'Off',
       color: '#48d3fa'
     },
     {
       text: 'Normal',
-      icon: '/icons/normal.svg',
+      icon: process.env.PUBLIC_URL + '/icons/normal.svg',
       alt: 'Normal'
     },
     {
       text: 'Day',
-      icon: '/icons/day.svg',
+      icon: process.env.PUBLIC_URL + '/icons/day.svg',
       alt: 'Day'
     },
     {
       text: 'Night',
-      icon: '/icons/night.svg',
+      icon: process.env.PUBLIC_URL + '/icons/night.svg',
       alt: 'Night'
     }
   ];

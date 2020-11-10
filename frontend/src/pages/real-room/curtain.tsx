@@ -38,7 +38,7 @@ export function Curtain(props): JSX.Element {
   const buttonCircles: ButtonCircleData[] = [
     {
       onChange: onChangeOpen,
-      icon: '/icons/open.svg',
+      icon: process.env.PUBLIC_URL + '/icons/open.svg',
       color: '#71E0FF',
       isActive: false,
       text: 'Open',
@@ -47,7 +47,7 @@ export function Curtain(props): JSX.Element {
     },
     {
       onChange: onChangeClose,
-      icon: '/icons/close.svg',
+      icon: process.env.PUBLIC_URL + '/icons/close.svg',
       color: '#71E0FF',
       isActive: false,
       text: 'Close',
@@ -59,7 +59,7 @@ export function Curtain(props): JSX.Element {
       isActive: false,
       text: 'Stop',
       borderColor: 'linear-gradient(135deg, #22C9F8 0%, #97E8FF 100%)',
-      icon: '/icons/stop.svg',
+      icon: process.env.PUBLIC_URL + '/icons/stop.svg',
       isFlash: true
     },
   ];

@@ -49,32 +49,32 @@ class DatabaseSeeder extends Seeder
 
                 ["id" => 101, "equipment_info_id" => "3", "name" => 'Sleeping', "tag_name" =>  "", "type" => "scenario", "data" => [
                     'color' => '#71E0FF',
-                    'icon' => 'icons/sleep.svg',
+                    'icon' => '/icons/sleep.svg',
                     'priority' => 1,
                 ]],
                 ["id" => 102, "equipment_info_id" => "3", "name" => 'Relax', "tag_name" =>  "", "type" => "scenario", "data" => [
                     'color' => '#CFA3FF',
-                    'icon' => 'icons/relax.svg',
+                    'icon' => '/icons/relax.svg',
                     'priority' => 2,
                 ]],
                 ["id" => 103, "equipment_info_id" => "3", "name" => 'Cinema', "tag_name" =>  "", "type" => "scenario", "data" => [
                     'color' => '#FFCBE2',
-                    'icon' => 'icons/cinema.svg',
+                    'icon' => '/icons/cinema.svg',
                     'priority' => 3,
                 ]],
                 ["id" => 104, "equipment_info_id" => "3", "name" => 'Clean Up', "tag_name" =>  "", "type" => "service", "data" => [
                     'color' => '#51E9DD',
-                    'icon' => 'icons/clean-up.svg',
+                    'icon' => '/icons/clean-up.svg',
                     'priority' => 1,
                 ]],
                 ["id" => 105, "equipment_info_id" => "3", "name" => 'Emergency', "tag_name" =>  "", "type" => "service", "data" => [
                     'color' => '#FFE28A',
-                    'icon' => 'icons/emergency.svg',
+                    'icon' => '/icons/emergency.svg',
                     'priority' => 2,
                 ]],
                 ["id" => 106, "equipment_info_id" => "3", "name" => 'Do Not Disturb', "tag_name" =>  "", "type" => "service", "data" => [
                     'color' => '#F94646',
-                    'icon' => 'icons/disturb.svg',
+                    'icon' => '/icons/disturb.svg',
                     'priority' => 3,
                 ]],
             ];

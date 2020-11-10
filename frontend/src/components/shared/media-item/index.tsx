@@ -17,10 +17,10 @@ export function MediaItem(props: dataInfor): JSX.Element {
   return (
     <div className={`media-item ${props.isActive ? 'active' : ''}`} onClick={onClick}>
         <div className="playing">
-            <img src="/icons/ic_sound.svg" alt=""/>
+            <img src={process.env.PUBLIC_URL + "/icons/ic_sound.svg"} alt=""/>
         </div>
         <div className="icon">
-            <img src="/icons/music.svg" alt=""/>
+            <img src={process.env.PUBLIC_URL + "/icons/music.svg"} alt=""/>
         </div>
         <div className="content">
             <h6>{props.name}</h6>
