@@ -31,7 +31,7 @@ function Service(props: ServiceProps){
             text={props.device.name}
             color={props.device.data.color}
             borderColor={props.device.data.color}
-            icon={props.device.data.icon}
+            icon={process.env.PUBLIC_URL + '/' + props.device.data.icon}
             onChange={onClick}
           />
         </div>
