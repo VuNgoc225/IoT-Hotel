@@ -216,7 +216,7 @@ export function Media(props): JSX.Element {
 
           <div className="flexCenter">
             <button type="button" className="btnPrev" onClick={() => handleClickPrev()}>
-              <img src={process.env.PUBLIC_URL + "./icons/prev.svg"} alt="" />
+              <img src={process.env.PUBLIC_URL + "/icons/prev.svg"} alt="" />
             </button>
             <button className="btnPlay" onClick={() => handleClickPlay()}>
               {
