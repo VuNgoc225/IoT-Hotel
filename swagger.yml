@@ -1,0 +1,427 @@
+openapi: 3.0.0
+servers:
+  - description: Backend App API
+    url: http://localhost:8000/api/
+info:
+  description: Backend API for mobile app
+  version: "1.0.0"
+  title: Backend API
+  contact:
+    email: admin@example.com
+  license:
+    name: Apache 2.0
+    url: 'http://www.apache.org/licenses/LICENSE-2.0.html'
+tags:
+  - name: users
+    description: Users
+  - name: devices
+    description: Devices
+  - name: scenarios
+    description: scenarios
+  - name: services
+    description: services
+  - name: lights
+    description: lights
+  - name: aircondition
+    description: aircondition
+  - name: media
+    description: media
+paths:
+  /users/login:
+    post:
+      tags:
+      - users
+      summary: Logs user into the system
+      parameters:
+        - $ref: '#/components/parameters/appLocale'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserLoginCreation'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserLoginResponseContainer'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+  /users/rooms:
+    get:
+      tags:
+      - users
+      summary: Get user rooms
+      parameters:
+        - $ref: '#/components/parameters/appLocale'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserRoomResponseContainer'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+      security:
+        - bearerAuth: []
+  /devices:
+    get:
+      tags:
+      - devices
+      summary: Get room's devices
+      parameters:
+        - $ref: '#/components/parameters/roomId'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DevicesResponseContainer'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+      security:
+        - bearerAuth: []
+  /devices/command?type=light:
+    post:
+      tags:
+      - lights
+      summary: On/Off lights
+      parameters:
+        - $ref: '#/components/parameters/topicLight'
+        - $ref: '#/components/parameters/BooleanStatus'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Empty'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Empty'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+      security:
+        - bearerAuth: []
+  /devices/command?type=brightLight:
+    post:
+      tags:
+      - lights
+      summary: Bright lights
+      parameters:
+        - $ref: '#/components/parameters/topicValueBrightLight'
+        - $ref: '#/components/parameters/PercentValue'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Empty'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Empty'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+      security:
+        - bearerAuth: []
+  /devices/command?type=rgbLight:
+    post:
+      tags:
+      - lights
+      summary: RGB lights
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RGBRequest'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Empty'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+      security:
+        - bearerAuth: []
+  /devices/command?type=scenario:
+    post:
+      tags:
+      - scenarios
+      summary: Scenario
+      parameters:
+        - $ref: '#/components/parameters/topicScenario'
+        - $ref: '#/components/parameters/BooleanStatus'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Empty'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Empty'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+      security:
+        - bearerAuth: []
+  /devices/command?type=service:
+    post:
+      tags:
+      - services
+      summary: service
+      parameters:
+        - $ref: '#/components/parameters/topicService'
+        - $ref: '#/components/parameters/BooleanStatus'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Empty'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Empty'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+      security:
+        - bearerAuth: []
+  /devices/command?type=aircondition:
+    post:
+      tags:
+      - aircondition
+      summary: aircondition
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AirconditionRequest'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Empty'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+      security:
+        - bearerAuth: []
+  /devices/command?type=mediaVolumn:
+    post:
+      tags:
+      - media
+      summary: media
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MediaVolumnRequest'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Empty'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+      security:
+        - bearerAuth: []
+  /devices/command?type=mediaPlay:
+    post:
+      tags:
+      - media
+      summary: media
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MediaPlayRequest'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Empty'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+      security:
+        - bearerAuth: []
+components:
+  parameters:
+    appLocale:
+      in: header
+      name: app-locale
+      description: Application locale
+      example: en
+      required: false
+      schema:
+        type: string
+    roomId:
+      in: "query"
+      name: equipment_info_id
+      example: 1
+      required: true
+      schema:
+        type: string
+    topicLight:
+      in: "query"
+      name: topic
+      description: "Enter topic"
+      required: true
+      example: vali/lights/light01/onoff/cmd
+      schema:
+        type: string
+    topicOnOffBrightLight:
+      in: "query"
+      name: topic
+      description: "Enter topic"
+      required: true
+      example: vali/lights/light04/onoff/cmd
+      schema:
+        type: string
+    topicValueBrightLight:
+      in: "query"
+      name: topic
+      description: "Enter topic"
+      required: true
+      example: vali/lights/light04/value/cmd
+      schema:
+        type: string
+    topicScenario:
+      in: "query"
+      name: topic
+      description: "Enter topic"
+      required: true
+      example: vali/scenarios/sleeping/cmd
+      schema:
+        type: string
+    topicService:
+      in: "query"
+      name: topic
+      description: "Enter topic"
+      required: true
+      example: vali/services/makeuproom/cmd
+      schema:
+        type: string
+    BooleanStatus:
+      in: "query"
+      name: status
+      type: "string"
+      description: "Enter status"
+      required: true
+      schema:
+        type: string
+        enum: [ "0", "1"]
+    PercentValue:
+      in: "query"
+      name: status
+      type: "string"
+      description: "Enter status"
+      required: true
+      schema:
+        type: number
+        example: 50
+  schemas:
+    Empty:
+      type: object
+    UserLoginCreation:
+      type: object
+      properties:
+        username:
+          type: string
+          example: 2954
+        password:
+          type: string
+          example: BoRq0bkf
+    RGBRequest:
+      type: object
+      example:
+        topic_type: "rgb"
+        topics:
+          - topic: "vali/rgb/red/value/cmd"
+            value: 200
+          - topic: "vali/rgb/green/value/cmd"
+            value: 200
+          - topic: "vali/rgb/blue/value/cmd"
+            value: 200
+    AirconditionRequest:
+      type: object
+      example:
+        topic_type: "integer_100"
+        topic: showroom/air/temp/cmd
+        status: 23
+    MediaVolumnRequest:
+      type: object
+      example:
+        topic_type: "media_volume"
+        topic: vali/media/volume/cmd
+        status: 50
+    MediaPlayRequest:
+      type: object
+      example:
+        topic_type: "media_play_stop"
+        topic: vali/media/playstop/cmd
+        status: "1"
+    UserLoginResponseContainer:
+      allOf:
+        - type: object
+          properties:
+            token:
+              type: string
+              example: eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJhdWQiOiIxIiwianRpIjoiODM
+    UserRoomResponseContainer:
+    DevicesResponseContainer:
+  responses:
+    NoContent:
+      description: No content
+    BadRequest:
+      description: Bad request
+    UnprocessableEntity:
+      description: Unprocessable Entity
+    Unauthorized:
+      description: Unauthorized

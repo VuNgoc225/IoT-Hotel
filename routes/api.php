@@ -1,8 +1,9 @@
 <?php
 
-use App\Http\Controllers\DeviceController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\UserController;
+use App\Http\Controllers\DeviceController;
 
 /*
 |--------------------------------------------------------------------------
@@ -22,3 +23,5 @@ Route::middleware('auth:api')->get('/user', function (Request $request) {
 Route::get('/devices', [DeviceController::class, 'getAllStatus']);
 Route::get('/mqtt', [DeviceController::class, 'mqttListener']);
 Route::post('/devices/command', [DeviceController::class, 'command']);
+Route::post('/users/login', [UserController::class, 'login']);
+Route::get('/users/rooms', [UserController::class, 'rooms']);
