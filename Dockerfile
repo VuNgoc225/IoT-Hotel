@@ -59,10 +59,11 @@ RUN docker-php-ext-install zip
 RUN docker-php-ext-install pcntl
 
 # avoid using root user to resolve permisson deny problem
-
+# Fix Permission deny
 RUN groupadd -g 1000 basicuser \
-    && useradd -r -u 1000 -g basicuser basicuser\
-    && echo basicuser:password | chpasswd
+    && useradd -r -u 1000 -g basicuser basicuser
+
+RUN echo '%sudo ALL=(ALL) NOPASSWD:ALL' >> /etc/sudoers
 
 RUN usermod -a -G sudo basicuser
 
