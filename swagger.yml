@@ -425,3 +425,7 @@ components:
       description: Unprocessable Entity
     Unauthorized:
       description: Unauthorized
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer

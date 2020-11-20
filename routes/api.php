@@ -20,8 +20,11 @@ Route::middleware('auth:api')->get('/user', function (Request $request) {
     return $request->user();
 });
 
-Route::get('/devices', [DeviceController::class, 'getAllStatus']);
-Route::get('/mqtt', [DeviceController::class, 'mqttListener']);
-Route::post('/devices/command', [DeviceController::class, 'command']);
 Route::post('/users/login', [UserController::class, 'login']);
-Route::get('/users/rooms', [UserController::class, 'rooms']);
+
+Route::middleware(['user-authentication'])->group(function () {
+    Route::get('/users/rooms', [UserController::class, 'rooms']);
+    Route::get('/devices', [DeviceController::class, 'getAllStatus']);
+    Route::post('/devices/command', [DeviceController::class, 'command']);
+});
+

@@ -5,6 +5,7 @@ namespace App\Services;
 use GuzzleHttp\Client;
 
 use Illuminate\Support\Facades\Log;
+use App\Exceptions\UnauthorizedException;
 use GuzzleHttp\Exception\ClientException;
 use GuzzleHttp\Exception\ServerException;
 
@@ -46,7 +47,7 @@ class AuthenticationService
       return $this->handle($content);
     } catch (ClientException $e) {
       if($e->getCode() == 400) {
-        throw new \Exception('Unauthorized');
+        throw new UnauthorizedException;
       }
 
       Log::error('PMS Api returned an error: ' . $e->getMessage());

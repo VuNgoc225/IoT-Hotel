@@ -12,4 +12,9 @@ class DeviceTopic extends Model
     {
         return $this->belongsTo(Device::class);
     }
+
+    public static function roomIdByTopic($topic){
+        return DeviceTopic::where('cmd_topic', $topic)->orWhere('stt_topic', $topic)
+          ->first()->device->equipment_info_id ?? null;
+    }
 }
