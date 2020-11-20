@@ -54,6 +54,14 @@ services:
       - web
       - redis
       - db
+  swagger:
+    image: swaggerapi/swagger-ui
+    ports:
+      - "8081:8080"
+    environment:
+      SWAGGER_JSON: /swaggers/swagger.yml
+    volumes:
+        - ./swagger.yml:/swaggers/swagger.yml
   rabbitmq3:
     build:
       context: ./dockers/rabbitmq
