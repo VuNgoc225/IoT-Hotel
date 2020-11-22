@@ -18,6 +18,10 @@ export function* fetchDevices(){
     const data = yield call(Api.fetchDevices)
     yield put({type: actionTypes.SET_DEVICES, payload: data})
 }
+export function* fetchRooms(){
+    const data = yield call(Api.fetchRooms)
+    yield put({type: actionTypes.SET_ROOMS, payload: data})
+}
 
 export function* updateDeviceStatus(action: any){
     yield put({type: actionTypes.UPDATE_DEVICE_STATUS, payload: action.payload})
@@ -25,6 +29,9 @@ export function* updateDeviceStatus(action: any){
 
 export function* watchFetchDevices(){
     yield takeLatest(actionTypes.FETCH_DEVICES, fetchDevices)
+}
+export function* watchFetchRooms(){
+    yield takeLatest(actionTypes.FETCH_ROOMS, fetchRooms)
 }
 
 export function* watchDevices(){
@@ -35,5 +42,6 @@ export function* rootSaga(){
     yield fork(startup)
     yield fork(watchExecute)
     yield fork(watchFetchDevices)
+    yield fork(watchFetchRooms)
     yield fork(watchDevices)
 }

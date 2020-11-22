@@ -18,7 +18,6 @@ class UserAuthentication
     public function handle($request, Closure $next)
     {
         $rooms = (new AuthenticationService)->getEquipmentInfors($request->bearerToken());
-        $rooms = [['id' => 3]];
         $request->rooms = $rooms;
         return $next($request);
     }

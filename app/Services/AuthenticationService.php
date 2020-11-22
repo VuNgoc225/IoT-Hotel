@@ -96,7 +96,14 @@ class AuthenticationService
 
   private function handle($content){
     Log::info(print_r($content, true));
-    return $content->data->profile->configs->equipments;
+    $rooms = [];
+    foreach ($content->data->profile->configs->equipments as $room) {
+      $rooms[] = [
+        'id' => $room->id,
+        'name' => $room->name??$room->id,
+      ];
+    }
+    return $rooms;
   }
 
   private function handleLogin($content){

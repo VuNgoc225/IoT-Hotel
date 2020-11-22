@@ -10,9 +10,16 @@ interface CMD{
     topic_type: string | undefined
 }
 
+const token = localStorage.getItem('token');
+axios.defaults.headers.common['Authorization'] = `Bearer ${token}`
+
 export const Api = {
+    fetchRooms: async () => {
+        const res = await axios.get(`${BACK_END_URL}/api/users/rooms`,);
+        return res.data;
+    },
     fetchDevices: async () => {
-        let equipment_info_id = localStorage.getItem(EQUIPMENT_INFO_ID) || 1;
+        let equipment_info_id = localStorage.getItem(EQUIPMENT_INFO_ID);
         const res = await axios.get(`${BACK_END_URL}/api/devices?equipment_info_id=${equipment_info_id}`,);
         return res.data;
     },

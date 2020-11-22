@@ -1,3 +1,8 @@
+type IRoom = {
+    id: number,
+    name: string,
+}
+
 type IDevice = {
     id: number,
     name: string,

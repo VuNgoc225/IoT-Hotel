@@ -16,7 +16,7 @@ interface Props {
 class WebSocket extends React.Component<Props, State> {
   constructor(props: Props) {
     super(props);
-
+    const token = "token"
     const pusher = new Pusher(
       'your-pusher-key',
       {
@@ -29,11 +29,9 @@ class WebSocket extends React.Component<Props, State> {
         authEndpoint: `${process.env.REACT_APP_BACKEND_URL}/laravel-websockets/auth`,
         auth: {
           headers: {
-            'X-CSRF-Token': "RinqsXXnPwNq5mJ8cut3b7ke6Jf17WYMpU8o0WeR",
-            'X-App-ID': 'XX'
+            'Authorization': 'Bearer ' + token
           }
         },
-
       }
     );
 

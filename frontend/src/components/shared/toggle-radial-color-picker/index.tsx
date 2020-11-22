@@ -39,8 +39,8 @@ export function ToggleRadialColorPicker(props: ToggleRadialColorPickerData): JSX
         style={{backgroundColor: bgColor}}
         >
         { props.readonly
-          ? (<img src={process.env.PUBLIC_URL + "/icons/choose.svg"} alt="choose icon" />) :
-          (<img src={process.env.PUBLIC_URL + "/icons/sub.svg"} alt="choose icon" />)}
+          ? (<img src={process.env.REACT_APP_PUBLIC_URL + "/icons/choose.svg"} alt="choose icon" />) :
+          (<img src={process.env.REACT_APP_PUBLIC_URL + "/icons/sub.svg"} alt="choose icon" />)}
 
       </div>
     </button>
