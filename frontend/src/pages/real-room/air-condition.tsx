@@ -144,7 +144,7 @@ export function AirCondition(props:AirConditionProps): JSX.Element {
           <div className={styles.action}>
             {buttonMode.map(
             (
-              { icon, isActive, text, borderColor, color, activeColor, alt },
+              { icon, isActive, text, borderColor, color, activeColor, alt, onChange },
               idx
             ) => {
               return (
@@ -157,7 +157,7 @@ export function AirCondition(props:AirConditionProps): JSX.Element {
                     activeColor={activeColor}
                     borderColor={borderColor}
                     alt={alt}
-                    // onChange={handleChangeOpen}
+                    onChange={onChange}
                   />
                 </div>
               );
