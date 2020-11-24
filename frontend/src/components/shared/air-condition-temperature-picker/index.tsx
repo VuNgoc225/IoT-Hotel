@@ -209,6 +209,15 @@ export default function AirConditionTemperaturePicker(props: IMyComponentProps):
       <div
         className='temperature-picker'
       >
+        <div className='temperature-head'>
+          <div className='title'>
+            Room <br/>
+            Temperature
+          </div>
+          <div className='temperature-room'>
+            {temp}&ordm;C
+          </div>
+      </div>
         <Stage width={300} height={300}>
           <Layer>
             <CircleImage x={dotRadius} y={dotRadius} />
