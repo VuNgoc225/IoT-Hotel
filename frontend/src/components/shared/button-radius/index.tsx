@@ -17,7 +17,7 @@ export function ButtonRadius(props: any): JSX.Element {
 
   return (
     <button
-      className={`share-button-rectangle ${isActive ? 'active' : ''}`}
+      className={`share-button-radius ${isActive ? 'active' : ''}`}
       onClick={onClick}
     >
       {props.text}

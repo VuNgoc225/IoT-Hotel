@@ -57,18 +57,18 @@ export function AirCondition(props:AirConditionProps): JSX.Element {
   const buttonMode: ButtonCircleData[] = [
     {
       text: 'Cool',
-      url: '/icons/cool.svg',
+      icon: '/icons/cool.svg',
       alt: 'Cool',
       color: '#48d3fa'
     },
     {
       text: 'Dry',
-      url: '/icons/dry.svg',
+      icon: '/icons/dry.svg',
       alt: 'Dry'
     },
     {
       text: 'Fan',
-      url: '/icons/fan.svg',
+      icon: '/icons/fan.svg',
       alt: 'Fan'
     }
   ];
@@ -165,13 +165,13 @@ export function AirCondition(props:AirConditionProps): JSX.Element {
           <div className={styles.action}>
             {buttonMode.map(
             (
-              { url, isActive, text, borderColor, color, activeColor, alt },
+              { icon, isActive, text, borderColor, color, activeColor, alt },
               idx
             ) => {
               return (
                 <div className={styles.item} key={idx}>
                   <ButtonCircle
-                    url={url}
+                    icon={icon}
                     isActive={isActive}
                     text={text}
                     color={color}
