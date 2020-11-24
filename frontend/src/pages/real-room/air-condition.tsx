@@ -8,6 +8,12 @@ import {
   ButtonCircleData,
 } from '../../components/shared/button-circle';
 
+import {
+  ButtonRadius,
+  ButtonRadiusData
+} from '../../components/shared/button-radius';
+
+
 import styles from './air-condition.module.scss';
 
 type AirConditionProps = {
@@ -55,6 +61,37 @@ export function AirCondition(props:AirConditionProps): JSX.Element {
     }
   ];
 
+  const buttonMode: ButtonCircleData[] = [
+    {
+      text: 'Cool',
+      icon: '/icons/cool.svg',
+      alt: 'Cool',
+      color: '#48d3fa'
+    },
+    {
+      text: 'Dry',
+      icon: '/icons/dry.svg',
+      alt: 'Dry'
+    },
+    {
+      text: 'Fan',
+      icon: '/icons/fan.svg',
+      alt: 'Fan'
+    }
+  ];
+  const buttonFan: ButtonRadiusData[] = [
+    {
+      text: 'LOW',
+    },
+    {
+      text: 'MED',
+    },
+    {
+      text: 'HIGH',
+    }
+  ];
+
+
   const [color, setColor] = useState({
     hue: 240,
     saturation: 100,
@@ -79,7 +116,7 @@ export function AirCondition(props:AirConditionProps): JSX.Element {
           <TemperaturePicker device={props.device} {...color} onInput={onInput} />
         </div>
       </div>
-      <div className={styles.actions}>
+      <div className={styles.action}> 
         {buttonCircles.map(
           (
             { icon, isActive, text, borderColor, color, activeColor, alt, onChange },
@@ -101,6 +138,52 @@ export function AirCondition(props:AirConditionProps): JSX.Element {
             );
           }
         )}
+      </div>
+      <div className={styles.box}>
+          <h5 className={styles.heading}>MODE</h5>
+          <div className={styles.action}>
+            {buttonMode.map(
+            (
+              { icon, isActive, text, borderColor, color, activeColor, alt },
+              idx
+            ) => {
+              return (
+                <div className={styles.item} key={idx}>
+                  <ButtonCircle
+                    icon={icon}
+                    isActive={isActive}
+                    text={text}
+                    color={color}
+                    activeColor={activeColor}
+                    borderColor={borderColor}
+                    alt={alt}
+                    // onChange={handleChangeOpen}
+                  />
+                </div>
+              );
+            }
+          )}
+          </div>
+      </div>
+      <div className={styles.box}>
+          <h5 className={styles.heading}>FAN SPEED</h5>
+          <div className={styles.fanSpeed}>
+            {buttonMode.map(
+              (
+                { isActive, text },
+                idx
+              ) => {
+                return (
+                  <div className={styles.item} key={idx}>
+                    <ButtonRadius
+                      text={text}
+                    >
+                    </ButtonRadius>
+                  </div>
+                );
+              }
+            )}
+          </div>
       </div>
     </div>
   );
