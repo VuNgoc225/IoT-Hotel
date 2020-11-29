@@ -1,8 +1,8 @@
-## Install docker 
+## Install docker
 https://docs.docker.com/engine/install/
 
 ## Install docker-compose
-https://docs.docker.com/compose/install/  
+https://docs.docker.com/compose/install/
 
 ## Start php backend server
 

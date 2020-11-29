@@ -3,6 +3,7 @@
 namespace App\Http\Responses;
 
 use Exception;
+use App\Exceptions\UnauthorizedException;
 
 class ErrorResponse
 {
@@ -18,7 +19,18 @@ class ErrorResponse
     public function toResponse()
     {
         switch (true) {
+            case $this->exception instanceof UnauthorizedException:
+                $this->httpCode = 403;
 
+                return [
+                    'success' => false,
+                    'error' => [
+                        'id' => (string)$this->exception->getCode(),
+                        'message' => $this->exception->getMessage(),
+                        'details' => [],
+                        // 'data' => $this->exception->getData()
+                    ]
+                ];
             default:
                 $this->httpCode = 500;
                 if(env('APP_DEBUG') == TRUE){
