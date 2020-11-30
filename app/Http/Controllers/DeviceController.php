@@ -8,11 +8,14 @@ use App\Models\DeviceTopic;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Redis;
+use App\Exceptions\PermissionDenyException;
 
 class DeviceController extends Controller
 {
     public function getAllStatus(Request $request){
+
         $equipment_info_id = $request->get('equipment_info_id');
+        $this->validateRoom($equipment_info_id, $request);
 
         $roomInfo = DB::table('equipment_infos')
             ->where('id' , $equipment_info_id)
@@ -45,6 +48,8 @@ class DeviceController extends Controller
 
     public function command(Request $request){
         $topic = $request->topic;
+        $this->validateTopic($request);
+
         $current_status = $request->status;
         $message = $request->status;
         $topic_type = $request->topic_type;
@@ -86,6 +91,37 @@ class DeviceController extends Controller
                 $rs = $mqtt->public($topic, $message);
                 return ["topic" => $topic, "message" => $message, "rs" => $rs];
         }
+    }
 
+    private function validateRoom($roomId, $request){
+        $room = collect($request->rooms)->firstWhere('id', $roomId);
+
+        if(blank($room)){
+            throw new PermissionDenyException;
+        }
+    }
+
+    private function validateTopic($request){
+        $topic = $request->topic;
+        if($topic){
+            $roomId = DeviceTopic::roomIdByTopic($topic);
+            $room = collect($request->rooms)->firstWhere('id', $roomId);
+
+            if(blank($room)){
+                throw new PermissionDenyException;
+            }
+        }
+
+        $topics = $request->topics;
+        if($topics){
+            foreach ($topics as $topic) {
+                $roomId = DeviceTopic::roomIdByTopic($topic);
+                $room = collect($request->rooms)->firstWhere('id', $roomId);
+
+                if(blank($room)){
+                    throw new PermissionDenyException;
+                }
+            }
+        }
     }
 }

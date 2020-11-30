@@ -25,54 +25,54 @@ class DatabaseSeeder extends Seeder
                 ["id" => 4, "equipment_info_id" => "1", "name" => "Light 04", "tag_name" =>  "KNX.Light 04", "type" => "light"],
                 ["id" => 5, "equipment_info_id" => "1", "name" => "Light 05", "tag_name" =>  "KNX.Light 05", "type" => "light"],
 
-                ["id" => 6, "equipment_info_id" => "2", "name" => "Light 01", "tag_name" =>  "null 01", "type" => "light"],
-                ["id" => 7, "equipment_info_id" => "2", "name" => "Light 02", "tag_name" =>  "null 02", "type" => "light"],
-                ["id" => 8, "equipment_info_id" => "2", "name" => "Light 03", "tag_name" =>  "null 03", "type" => "light"],
-                ["id" => 9, "equipment_info_id" => "2", "name" => "Light 04 - Bright Light", "tag_name" =>  "null 05", "type" => "bright_light"],
+                ["id" => 6, "equipment_info_id" => "5", "name" => "Light 01", "tag_name" =>  "null 01", "type" => "light"],
+                ["id" => 7, "equipment_info_id" => "5", "name" => "Light 02", "tag_name" =>  "null 02", "type" => "light"],
+                ["id" => 8, "equipment_info_id" => "5", "name" => "Light 03", "tag_name" =>  "null 03", "type" => "light"],
+                ["id" => 9, "equipment_info_id" => "5", "name" => "Light 04 - Bright Light", "tag_name" =>  "null 05", "type" => "bright_light"],
 
-                ["id" => 10, "equipment_info_id" => "3", "name" => "Light 01 Onoff", "tag_name" =>  "null 07", "type" => "light"],
-                ["id" => 11, "equipment_info_id" => "3", "name" => "Light 02 Onoff", "tag_name" =>  "null 08", "type" => "light"],
-                ["id" => 12, "equipment_info_id" => "3", "name" => "Light 03 Onoff", "tag_name" =>  "null 09", "type" => "light"],
-                ["id" => 13, "equipment_info_id" => "3", "name" => "Light 04 - Bright Light", "tag_name" =>  "null 10", "type" => "bright_light"],
-                ["id" => 14, "equipment_info_id" => "3", "name" => "Light 05 - RGB Light", "tag_name" =>  "null 11", "type" => "rgb_light"],
+                ["id" => 10, "equipment_info_id" => "8", "name" => "Light 01 Onoff", "tag_name" =>  "null 07", "type" => "light"],
+                ["id" => 11, "equipment_info_id" => "8", "name" => "Light 02 Onoff", "tag_name" =>  "null 08", "type" => "light"],
+                ["id" => 12, "equipment_info_id" => "8", "name" => "Light 03 Onoff", "tag_name" =>  "null 09", "type" => "light"],
+                ["id" => 13, "equipment_info_id" => "8", "name" => "Light 04 - Bright Light", "tag_name" =>  "null 10", "type" => "bright_light"],
+                ["id" => 14, "equipment_info_id" => "8", "name" => "Light 05 - RGB Light", "tag_name" =>  "null 11", "type" => "rgb_light"],
 
-                ["id" => 15, "equipment_info_id" => "3", "name" => "Media player", "tag_name" =>  "null 15", "type" => "media_player"],
-                ["id" => 16, "equipment_info_id" => "3", "name" => "Air Condition", "tag_name" =>  "null 16", "type" => "air_condition"],
-                ["id" => 17, "equipment_info_id" => "3", "name" => "Curtain", "tag_name" =>  "null 17", "type" => "curtain"],
+                ["id" => 15, "equipment_info_id" => "8", "name" => "Media player", "tag_name" =>  "null 15", "type" => "media_player"],
+                ["id" => 16, "equipment_info_id" => "8", "name" => "Air Condition", "tag_name" =>  "null 16", "type" => "air_condition"],
+                ["id" => 17, "equipment_info_id" => "8", "name" => "Curtain", "tag_name" =>  "null 17", "type" => "curtain"],
 
                 // heatpump
-                ["id" => 18, "equipment_info_id" => "3", "name" => "Bath Room 01", "tag_name" =>  "null 18", "type" => "heatpump"],
-                ["id" => 19, "equipment_info_id" => "3", "name" => "Bath Room 02", "tag_name" =>  "null 19", "type" => "heatpump"],
-                ["id" => 20, "equipment_info_id" => "3", "name" => "Bath Room 03", "tag_name" =>  "null 20", "type" => "heatpump"],
+                ["id" => 18, "equipment_info_id" => "8", "name" => "Bath Room 01", "tag_name" =>  "null 18", "type" => "heatpump"],
+                ["id" => 19, "equipment_info_id" => "8", "name" => "Bath Room 02", "tag_name" =>  "null 19", "type" => "heatpump"],
+                ["id" => 20, "equipment_info_id" => "8", "name" => "Bath Room 03", "tag_name" =>  "null 20", "type" => "heatpump"],
 
                 //Scenarios
 
-                ["id" => 101, "equipment_info_id" => "3", "name" => 'Sleeping', "tag_name" =>  "", "type" => "scenario", "data" => [
+                ["id" => 101, "equipment_info_id" => "8", "name" => 'Sleeping', "tag_name" =>  "", "type" => "scenario", "data" => [
                     'color' => '#71E0FF',
                     'icon' => '/icons/sleep.svg',
                     'priority' => 1,
                 ]],
-                ["id" => 102, "equipment_info_id" => "3", "name" => 'Relax', "tag_name" =>  "", "type" => "scenario", "data" => [
+                ["id" => 102, "equipment_info_id" => "8", "name" => 'Relax', "tag_name" =>  "", "type" => "scenario", "data" => [
                     'color' => '#CFA3FF',
                     'icon' => '/icons/relax.svg',
                     'priority' => 2,
                 ]],
-                ["id" => 103, "equipment_info_id" => "3", "name" => 'Cinema', "tag_name" =>  "", "type" => "scenario", "data" => [
+                ["id" => 103, "equipment_info_id" => "8", "name" => 'Cinema', "tag_name" =>  "", "type" => "scenario", "data" => [
                     'color' => '#FFCBE2',
                     'icon' => '/icons/cinema.svg',
                     'priority' => 3,
                 ]],
-                ["id" => 104, "equipment_info_id" => "3", "name" => 'Clean Up', "tag_name" =>  "", "type" => "service", "data" => [
+                ["id" => 104, "equipment_info_id" => "8", "name" => 'Clean Up', "tag_name" =>  "", "type" => "service", "data" => [
                     'color' => '#51E9DD',
                     'icon' => '/icons/clean-up.svg',
                     'priority' => 1,
                 ]],
-                ["id" => 105, "equipment_info_id" => "3", "name" => 'Emergency', "tag_name" =>  "", "type" => "service", "data" => [
+                ["id" => 105, "equipment_info_id" => "8", "name" => 'Emergency', "tag_name" =>  "", "type" => "service", "data" => [
                     'color' => '#FFE28A',
                     'icon' => '/icons/emergency.svg',
                     'priority' => 2,
                 ]],
-                ["id" => 106, "equipment_info_id" => "3", "name" => 'Do Not Disturb', "tag_name" =>  "", "type" => "service", "data" => [
+                ["id" => 106, "equipment_info_id" => "8", "name" => 'Do Not Disturb', "tag_name" =>  "", "type" => "service", "data" => [
                     'color' => '#F94646',
                     'icon' => '/icons/disturb.svg',
                     'priority' => 3,

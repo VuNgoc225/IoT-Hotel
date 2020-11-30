@@ -46,6 +46,14 @@ return [
             'provider' => 'users',
             'hash' => false,
         ],
+
+        'room-api' => [
+            'driver' => 'access_token',
+            'provider' => 'users',
+            'input_key' => 'api_token',
+            'storage_key' => 'api_token',
+            // 'hash' => true,
+        ],
     ],
 
     /*

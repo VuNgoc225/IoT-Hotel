@@ -3,7 +3,8 @@ import { Accordion } from '../../components/shared/accordion'
 import OnOffLight from './light-on-off'
 import BrightLight from './bright-light'
 import {
-    FETCH_DEVICES,
+    FETCH_ROOMS,
+    FETCH_DEVICES
 } from '../../actionTypes'
 import { connect } from 'react-redux'
 import * as constants from '../../constants'
@@ -20,8 +21,10 @@ import { MediaProvider } from '../../context/media-context'
 import Service from './service'
 
 interface IRealRoom {
+    rooms?: Array<IRoom>;
     devices?: Array<IDevice>;
     fetchDevices?: Function;
+    fetchRooms?: Function;
 }
 interface IRealRoomState {
     room_id: string | null;
@@ -38,7 +41,11 @@ class RealRoom extends React.Component<IRealRoom>{
         })
         if (this.props.fetchDevices) this.props.fetchDevices();
     }
+    componentDidMount(){
+        if (this.props.fetchRooms) this.props.fetchRooms();
+    }
     render() {
+        const rooms: Array<IRoom> | undefined = this.props.rooms;
         const devices: Array<IDevice> | undefined = this.props.devices;
         const lights = devices?.filter(device => constants.LIGHTS.includes(device.type));
         let scenarios = devices?.filter(device => constants.SCENARIOS.includes(device.type));
@@ -161,7 +168,7 @@ class RealRoom extends React.Component<IRealRoom>{
                    <WebSocket deviceIds={devices?.map(device => device.id)}/>
 
                     <div className={styles.coverContainer}>
-                        <img src={process.env.PUBLIC_URL + "/cover3x.png"} alt="" />
+                        <img src={process.env.REACT_APP_PUBLIC_URL + "/cover3x.png"} alt="" />
                         <span className={styles.overLay}></span>
                         <span className={styles.text}>Room control</span>
                     </div>
@@ -181,9 +188,9 @@ class RealRoom extends React.Component<IRealRoom>{
                             value={this.state.room_id ? this.state.room_id : "3"}
                             onChange={(e) => this.onSelectRoomChanged(e)}
                         >
-                            <option value="1">Room 1</option>
-                            <option value="2">Room 2</option>
-                            <option value="3">Room 3</option>
+                            {rooms?.map(room => {
+                                return <option key={room.id} value={room.id}>{room.name}</option>
+                            })}
                         </select>
                         <div className={styles.scaret}>
                             <svg xmlns="http://www.w3.org/2000/svg" width="12" height="8" viewBox="0 0 12 8" fill="none">
@@ -253,14 +260,17 @@ class RealRoom extends React.Component<IRealRoom>{
 }
 
 function mapStateToProps(state: any) {
-    const { devices, scenarios } = state.deviceReducer;
+    const { rooms } = state.roomReducer;
+    const { devices } = state.deviceReducer;
     return {
         devices: devices ? devices : [],
+        rooms: rooms ? rooms : [],
     }
 }
 
 const mapDispatchToProps = (dispatch: any) => {
     return {
+        fetchRooms: () => dispatch({ type: FETCH_ROOMS }),
         fetchDevices: () => dispatch({ type: FETCH_DEVICES }),
     }
 }

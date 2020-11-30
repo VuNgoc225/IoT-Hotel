@@ -16,7 +16,7 @@ interface Props {
 class WebSocket extends React.Component<Props, State> {
   constructor(props: Props) {
     super(props);
-
+    const token = localStorage.getItem('token');
     const pusher = new Pusher(
       'your-pusher-key',
       {
@@ -26,14 +26,13 @@ class WebSocket extends React.Component<Props, State> {
         wssPort: 6001,
         wsPath: '',
         disableStats: true,
-        authEndpoint: `${process.env.REACT_APP_BACKEND_URL}/laravel-websockets/auth`,
+        authEndpoint: `${process.env.REACT_APP_BACKEND_URL}/api/broadcasting/auth`,
         auth: {
           headers: {
-            'X-CSRF-Token': "RinqsXXnPwNq5mJ8cut3b7ke6Jf17WYMpU8o0WeR",
-            'X-App-ID': 'XX'
+            "Accept": "application/json",
+            'Authorization': 'Bearer ' + token
           }
         },
-
       }
     );
 
@@ -57,7 +56,7 @@ class WebSocket extends React.Component<Props, State> {
   subcribeDevices(){
     this.props.deviceIds && this.props.deviceIds.forEach(deviceId => {
       console.log(deviceId)
-      this.state.pusher.subscribe(`Devices.${deviceId}`)
+      this.state.pusher.subscribe(`private-Devices.${deviceId}`)
       .bind('updated', (data) => {
         this.props.backendStatusUpdated(data);
         console.log(`Received: `, data);

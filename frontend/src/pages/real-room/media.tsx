@@ -157,7 +157,7 @@ export function Media(props): JSX.Element {
             className="soundBtn"
             onClick={handleMute}
           >
-            <img src={process.env.PUBLIC_URL + "/icons/speak_min.svg"} alt="" />
+            <img src={process.env.REACT_APP_PUBLIC_URL + "/icons/speak_min.svg"} alt="" />
           </button>
           <div className="drag">
             <DragBar
@@ -168,13 +168,13 @@ export function Media(props): JSX.Element {
           <button
             className="soundBtn"
             onClick={handleMaxVolume}
-          ><img src={process.env.PUBLIC_URL + "/icons/speak_max.svg"} alt="" /></button>
+          ><img src={process.env.REACT_APP_PUBLIC_URL + "/icons/speak_max.svg"} alt="" /></button>
         </div>
 
         {/* Player */}
         <div className="player">
           <div className="playerThumb">
-            <img className={`spin ${mediaContext.playing ? 'playing' : 'pause'}`} src={process.env.PUBLIC_URL + "/icons/cover.svg"} alt="" />
+            <img className={`spin ${mediaContext.playing ? 'playing' : 'pause'}`} src={process.env.REACT_APP_PUBLIC_URL + "/icons/cover.svg"} alt="" />
           </div>
 
           {/* <div className="playerInfor">
@@ -216,11 +216,11 @@ export function Media(props): JSX.Element {
 
           <div className="flexCenter">
             <button type="button" className="btnPrev" onClick={() => handleClickPrev()}>
-              <img src={process.env.PUBLIC_URL + "/icons/prev.svg"} alt="" />
+              <img src={process.env.REACT_APP_PUBLIC_URL + "/icons/prev.svg"} alt="" />
             </button>
             <button className="btnPlay" onClick={() => handleClickPlay()}>
               {
-                !mediaContext.playing ? <img style={{ marginLeft: "0.3rem" }} src={process.env.PUBLIC_URL + "/icons/play.svg"} alt="" /> : <img src={process.env.PUBLIC_URL + "/icons/pause.svg"} alt="" />
+                !mediaContext.playing ? <img style={{ marginLeft: "0.3rem" }} src={process.env.REACT_APP_PUBLIC_URL + "/icons/play.svg"} alt="" /> : <img src={process.env.REACT_APP_PUBLIC_URL + "/icons/pause.svg"} alt="" />
               }
             </button>
             <button className="btnNext" onClick={() => handleClickNext()}>

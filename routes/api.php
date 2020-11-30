@@ -4,6 +4,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\DeviceController;
+use Illuminate\Broadcasting\BroadcastController;
 
 /*
 |--------------------------------------------------------------------------
@@ -20,8 +21,15 @@ Route::middleware('auth:api')->get('/user', function (Request $request) {
     return $request->user();
 });
 
-Route::get('/devices', [DeviceController::class, 'getAllStatus']);
-Route::get('/mqtt', [DeviceController::class, 'mqttListener']);
-Route::post('/devices/command', [DeviceController::class, 'command']);
 Route::post('/users/login', [UserController::class, 'login']);
-Route::get('/users/rooms', [UserController::class, 'rooms']);
+
+Route::middleware(['user-authentication', 'auth:room-api'])->group(function () {
+    Route::post('/broadcasting/auth', [BroadcastController::class, 'authenticate']);
+});
+
+Route::middleware(['user-authentication'])->group(function () {
+    Route::get('/users/rooms', [UserController::class, 'rooms']);
+    Route::get('/devices', [DeviceController::class, 'getAllStatus']);
+    Route::post('/devices/command', [DeviceController::class, 'command']);
+});
+

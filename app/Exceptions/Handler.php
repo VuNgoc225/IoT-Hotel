@@ -2,7 +2,11 @@
 
 namespace App\Exceptions;
 
+use Exception;
+use App\Exceptions\BaseException;
+use App\Http\Responses\ErrorResponse;
 use Illuminate\Foundation\Exceptions\Handler as ExceptionHandler;
+use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 class Handler extends ExceptionHandler
 {
@@ -32,6 +36,13 @@ class Handler extends ExceptionHandler
      */
     public function register()
     {
-        //
+        $this->renderable(function (BaseException $e, $request) {
+            $errorResponse = new ErrorResponse($e);
+
+            if ($e instanceof NotFoundHttpException) {
+            return response()->json($errorResponse->toResponse(), $errorResponse->httpCode);
+            }
+            return response()->json($errorResponse->toResponse(), $errorResponse->httpCode);
+        });
     }
 }
