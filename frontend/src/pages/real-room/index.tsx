@@ -19,6 +19,7 @@ import { Scenario } from "./scenario";
 import { Media } from './media'
 import { MediaProvider } from '../../context/media-context'
 import Service from './service'
+import { Footer } from '../../components/shared/footer'
 
 interface IRealRoom {
     rooms?: Array<IRoom>;
@@ -253,6 +254,7 @@ class RealRoom extends React.Component<IRealRoom>{
                     >
                         {contentMedia}
                     </Accordion>
+                    <Footer/>
                 </div>
             )
         }
