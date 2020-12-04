@@ -21,7 +21,10 @@ import { MediaProvider } from '../../context/media-context'
 import Service from './service'
 import { Footer } from '../../components/shared/footer'
 
+import { usePromiseTracker } from "react-promise-tracker";
+import Loader from 'react-loader-spinner';
 interface IRealRoom {
+    loading: boolean;
     rooms?: Array<IRoom>;
     devices?: Array<IDevice>;
     fetchDevices?: Function;
@@ -30,17 +33,35 @@ interface IRealRoom {
 interface IRealRoomState {
     room_id: string | null;
 }
+
+const LoadingIndicator = props => {
+    const width = 100;
+    const height = 100;
+        return (
+            <div
+            style={{
+
+                width: "100%",
+                height: "100vh",
+                display: "flex",
+                justifyContent: "center",
+                alignItems: "center"
+              }}
+            >
+                <Loader type="ThreeDots" color="#2BAD60" height={height} width={width}/>
+            </div>
+        )
+  };
 class RealRoom extends React.Component<IRealRoom>{
     state: IRealRoomState = {
         room_id: localStorage.getItem(constants.EQUIPMENT_INFO_ID)
     }
     onSelectRoomChanged = (e: React.FormEvent<HTMLSelectElement>) => {
         let new_room_id = e.currentTarget.value
-        localStorage.setItem(constants.EQUIPMENT_INFO_ID, new_room_id)
         this.setState({
             room_id: new_room_id
         })
-        if (this.props.fetchDevices) this.props.fetchDevices();
+        if (this.props.fetchDevices) this.props.fetchDevices(new_room_id);
     }
     componentDidMount(){
         if (this.props.fetchRooms) this.props.fetchRooms();
@@ -163,7 +184,9 @@ class RealRoom extends React.Component<IRealRoom>{
                 )
             }
 
-
+            if(this.props.loading){
+                return <LoadingIndicator loading={this.props.loading}/>
+            }
             return (
                 <div>
                    <WebSocket deviceIds={devices?.map(device => device.id)}/>
@@ -182,6 +205,7 @@ class RealRoom extends React.Component<IRealRoom>{
                     <option value="2">Room 2</option>
                     <option value="3">Room 3</option>
                 </select> */}
+
                     <div className={styles.homeTitle}>Select room</div>
                     <div className="block relative">
                         <select
@@ -262,18 +286,20 @@ class RealRoom extends React.Component<IRealRoom>{
 }
 
 function mapStateToProps(state: any) {
+    const { loading } = state.pageReducer;
     const { rooms } = state.roomReducer;
     const { devices } = state.deviceReducer;
     return {
         devices: devices ? devices : [],
         rooms: rooms ? rooms : [],
+        loading: loading,
     }
 }
 
 const mapDispatchToProps = (dispatch: any) => {
     return {
         fetchRooms: () => dispatch({ type: FETCH_ROOMS }),
-        fetchDevices: () => dispatch({ type: FETCH_DEVICES }),
+        fetchDevices: (equipment_info_id) => dispatch({ type: FETCH_DEVICES, payload: equipment_info_id }),
     }
 }
 

@@ -1,3 +1,5 @@
+export const LOADING = "LOADING"
+export const LOAD_DONE = "LOAD_DONE"
 export const FETCH_DEVICES = "FETCH_DEVICES"
 export const SET_DEVICES = "SET_DEVICES"
 export const FETCH_ROOMS = "FETCH_ROOMS"
