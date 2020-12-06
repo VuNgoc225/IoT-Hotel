@@ -1,0 +1,35 @@
+.temperature-device {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+
+  .temperature-head{
+    display: flex;
+    width: 100%;
+    margin-bottom: 1rem;
+  }
+  .title{
+    text-align: center;
+    width: 50%;
+    font-size: 1rem;
+    line-height: 1.5rem;
+    color: white;
+    background: linear-gradient(140deg, #D5D5D5, #929292);
+    padding-top: 0.8rem;
+    padding-bottom: 0.8rem;
+    border-radius: 0.5rem 0 0 0.5rem;
+  }
+  .temperature-room{
+    width: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.85rem;
+    line-height: 2.85rem;
+    color: #929292;
+    font-family: var(--medium);
+    border: 2px solid #929292;
+    border-radius: 0 0.5rem 0.5rem 0;
+  }
+}
