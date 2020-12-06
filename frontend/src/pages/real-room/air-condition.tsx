@@ -26,12 +26,15 @@ export function AirCondition(props:AirConditionProps): JSX.Element {
   // Air Condition on/off
   let device_topic_onoff = props.device.topics.find(dt => dt.type === 'boolean');
 
+  let status = device_topic_onoff.status == "0" ? "1":"0";
+  status = "0";
+
   const onChangeOff = (data) => {
     dispatch({
       type: actionTypes.EXECUTE,
       payload: {
           topic: device_topic_onoff.cmd_topic,
-          status: data.isActive ? "1" : "0"
+          status: status
       }
     })
   }
@@ -39,10 +42,12 @@ export function AirCondition(props:AirConditionProps): JSX.Element {
   const buttonCircles: ButtonCircleData[] = [
     {
       onChange: onChangeOff,
-      text: 'Off',
+      text: status == "0" ? "Off": "On",
+      isActive: status !== "0",
       icon: process.env.REACT_APP_PUBLIC_URL + '/icons/off.svg',
-      alt: 'Off',
-      color: '#48d3fa'
+      alt: status == "0" ? "Off": "On",
+      color: "#71E0FF",
+      borderColor: "#71E0FF",
     },
     {
       text: 'Normal',

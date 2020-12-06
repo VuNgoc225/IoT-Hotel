@@ -24,10 +24,6 @@
         height: 2rem;
       }
 
-      &.active {
-        // background-color: #cfa3ff;
-      }
-
       &:focus {
         outline: 0;
       }
@@ -42,10 +38,6 @@
       // font-weight: 800;
       line-height: 1.375rem;
       color: #333333;
-
-      &.active {
-        color: #c48eff;
-      }
     }
   }
 }

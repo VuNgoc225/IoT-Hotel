@@ -16,11 +16,6 @@
     margin-bottom: 1rem;
     display: flex;
     justify-content: space-around;
-    :global{
-      p.active{
-        color: #00BFF5;
-      }
-    }
   }
   .box{
     padding: 1.1rem;
@@ -40,12 +35,6 @@
       justify-content: space-around;
       button{
         // background-color: rgba($color: #00BFF5, $alpha: 0.05);
-      }
-      
-      :global{
-          p.active{
-            color: #00BFF5;
-          }
       }
     }
     .fanSpeed{
