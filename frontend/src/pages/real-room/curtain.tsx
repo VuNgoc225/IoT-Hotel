@@ -14,6 +14,7 @@ export function Curtain(props): JSX.Element {
   // Curtain
   let device_topic_open = props.device.topics.find(dt => dt.type === 'curtain_open');
   let device_topic_close = props.device.topics.find(dt => dt.type === 'curtain_close');
+  let device_topic_stop = props.device.topics.find(dt => dt.type === 'curtain_stop');
 
   const onChangeOpen = (data) => {
     dispatch({
@@ -30,6 +31,16 @@ export function Curtain(props): JSX.Element {
       type: actionTypes.EXECUTE,
       payload: {
           topic: device_topic_close.cmd_topic,
+          status: constants.CURTAIN_CMD_MESSAGE
+      }
+    })
+  }
+
+  const onChangeStop = (data) => {
+    dispatch({
+      type: actionTypes.EXECUTE,
+      payload: {
+          topic: device_topic_stop.cmd_topic,
           status: constants.CURTAIN_CMD_MESSAGE
       }
     })
@@ -55,11 +66,12 @@ export function Curtain(props): JSX.Element {
       isFlash: true
     },
     {
+      onChange: onChangeStop,
+      icon: process.env.REACT_APP_PUBLIC_URL + '/icons/stop.svg',
       color: '#71E0FF',
       isActive: false,
       text: 'Stop',
       borderColor: 'linear-gradient(135deg, #22C9F8 0%, #97E8FF 100%)',
-      icon: process.env.REACT_APP_PUBLIC_URL + '/icons/stop.svg',
       isFlash: true
     },
   ];

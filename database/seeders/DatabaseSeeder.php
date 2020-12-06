@@ -133,6 +133,7 @@ class DatabaseSeeder extends Seeder
 
                 ["device_id" => 17, "stt_topic" => "", "cmd_topic" =>  "vali/curtain/close/cmd", "type" => "curtain_close"],
                 ["device_id" => 17, "stt_topic" => "", "cmd_topic" =>  "vali/curtain/open/cmd", "type" => "curtain_open"],
+                ["device_id" => 17, "stt_topic" => "", "cmd_topic" =>  "vali/curtain/stop/cmd", "type" => "curtain_stop"],
 
                 // heatpump
                 ["device_id" => 18, "stt_topic" => "vali/heatpump/bathroom01/stt", "cmd_topic" =>  "vali/heatpump/bathroom01/cmd", "type" => "boolean"],

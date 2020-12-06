@@ -116,7 +116,7 @@ export function AirCondition(props:AirConditionProps): JSX.Element {
           <TemperaturePicker device={props.device} {...color} onInput={onInput} />
         </div>
       </div>
-      <div className={styles.action}> 
+      <div className={styles.action}>
         {buttonCircles.map(
           (
             { icon, isActive, text, borderColor, color, activeColor, alt, onChange },
@@ -168,7 +168,7 @@ export function AirCondition(props:AirConditionProps): JSX.Element {
       <div className={styles.box}>
           <h5 className={styles.heading}>FAN SPEED</h5>
           <div className={styles.fanSpeed}>
-            {buttonMode.map(
+            {buttonFan.map(
               (
                 { isActive, text },
                 idx
