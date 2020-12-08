@@ -12,8 +12,38 @@
     margin-top: 20px;
   }
 
-  .actions {
+  .action{
+    margin-bottom: 1rem;
     display: flex;
-    flex-wrap: wrap;
+    justify-content: space-around;
+  }
+  .box{
+    padding: 1.1rem;
+    background-color: rgba($color: #00BFF5, $alpha: 0.05);
+    border-radius: 0.5rem;
+    text-align: center;
+    margin-bottom: 1.1rem;
+    .heading{
+      font-size: 1rem;
+      line-height: 1.5rem;
+      color: #333;
+      font-family: var(--medium);
+      margin-bottom: 1.1rem;
+    }
+    .action{
+      display: flex;
+      justify-content: space-around;
+      button{
+        // background-color: rgba($color: #00BFF5, $alpha: 0.05);
+      }
+    }
+    .fanSpeed{
+      display: flex;
+      justify-content: space-around;
+      button{
+        // background-color: rgba($color: #00BFF5, $alpha: 0.05);
+      }
+    }
+
   }
 }

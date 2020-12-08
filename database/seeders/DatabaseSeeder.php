@@ -45,6 +45,9 @@ class DatabaseSeeder extends Seeder
                 ["id" => 19, "equipment_info_id" => "8", "name" => "Bath Room 02", "tag_name" =>  "null 19", "type" => "heatpump"],
                 ["id" => 20, "equipment_info_id" => "8", "name" => "Bath Room 03", "tag_name" =>  "null 20", "type" => "heatpump"],
 
+                // Temperature
+                ["id" => 21, "equipment_info_id" => "8", "name" => "Temperature", "tag_name" =>  "null 21", "type" => "temperature"],
+
                 //Scenarios
 
                 ["id" => 101, "equipment_info_id" => "8", "name" => 'Sleeping', "tag_name" =>  "", "type" => "scenario", "data" => [
@@ -133,11 +136,15 @@ class DatabaseSeeder extends Seeder
 
                 ["device_id" => 17, "stt_topic" => "", "cmd_topic" =>  "vali/curtain/close/cmd", "type" => "curtain_close"],
                 ["device_id" => 17, "stt_topic" => "", "cmd_topic" =>  "vali/curtain/open/cmd", "type" => "curtain_open"],
+                ["device_id" => 17, "stt_topic" => "", "cmd_topic" =>  "vali/curtain/stop/cmd", "type" => "curtain_stop"],
 
                 // heatpump
                 ["device_id" => 18, "stt_topic" => "vali/heatpump/bathroom01/stt", "cmd_topic" =>  "vali/heatpump/bathroom01/cmd", "type" => "boolean"],
                 ["device_id" => 19, "stt_topic" => "vali/heatpump/bathroom02/stt", "cmd_topic" =>  "vali/heatpump/bathroom02/cmd", "type" => "boolean"],
                 ["device_id" => 20, "stt_topic" => "vali/heatpump/bathroom03/stt", "cmd_topic" =>  "vali/heatpump/bathroom03/cmd", "type" => "boolean"],
+
+                //temperature
+                ["device_id" => 21, "stt_topic" => "showroom/air/temproom/stt", "cmd_topic" =>  "", "type" => "integer_100"],
 
                 // Scenarios
 

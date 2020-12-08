@@ -20,6 +20,7 @@ import { Media } from './media'
 import { MediaProvider } from '../../context/media-context'
 import Service from './service'
 import { Footer } from '../../components/shared/footer'
+import Temperature from '../../components/shared/temperature';
 
 import { usePromiseTracker } from "react-promise-tracker";
 import Loader from 'react-loader-spinner';
@@ -141,6 +142,9 @@ class RealRoom extends React.Component<IRealRoom>{
                 let deviceAirCondition = devices.map(device =>
                     getDeviceAirCondition(device)
                 )
+                let deviceTemperature = devices.map(device =>
+                    getDeviceTemperature(device)
+                )
                 let deviceCurtain = devices.map(device =>
                     getCurtainn(device)
                 )
@@ -159,6 +163,7 @@ class RealRoom extends React.Component<IRealRoom>{
 
                 contentAirCondition = (
                     <div>
+                        {deviceTemperature}
                         {deviceAirCondition}
                     </div>
                 )
@@ -207,7 +212,7 @@ class RealRoom extends React.Component<IRealRoom>{
                 </select> */}
 
                     <div className={styles.homeTitle}>Select room</div>
-                    <div className="block relative">
+                    <div className={styles.blockElm}>
                         <select
                             className={`${styles.selectRoom} + block appearance-none w-full bg-white border `}
                             value={this.state.room_id ? this.state.room_id : "3"}
@@ -340,6 +345,13 @@ function getDeviceAirCondition(device: IDevice) {
     if (device.type === constants.AIR_CONDITION) {
         return (
             <AirCondition key={device.id} device={device} />
+        )
+    }
+}
+function getDeviceTemperature(device: IDevice) {
+    if (device.type === constants.TEMPERATURE) {
+        return (
+            <Temperature key={device.id} device={device} />
         )
     }
 }

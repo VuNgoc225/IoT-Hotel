@@ -13,6 +13,7 @@ export const CURTAINS = [CURTAIN]
 
 export const MEDIA_PLAYER = 'media_player'
 export const AIR_CONDITION = 'air_condition'
+export const TEMPERATURE = 'temperature'
 export const INTEGER_100 = 'integer_100'
 export const INTEGER_RED = 'integer_red'
 export const INTEGER_GREEN = 'integer_green'

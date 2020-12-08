@@ -8,17 +8,20 @@ import * as actionTypes from '../../actionTypes'
 import * as _ from "lodash";
 import { INTEGER_RED, INTEGER_GREEN, INTEGER_BLUE, RGB_LIGHT, HSL_S, HSL_L } from '../../constants'
 import { DragBarHsl } from '../../components/shared/drag-bar-hsl';
-
+import {
+    ButtonCircle,
+    ButtonCircleData,
+} from '../../components/shared/button-circle';
 
 type RgbLightProps = {
     device: IDevice
 }
 
-function RgbLight(props: RgbLightProps){
+function RgbLight(props: RgbLightProps) {
     let dispatch = useDispatch()
     let device_topic_onoffs = props.device.topics.filter(dt => dt.type === 'boolean');
-    let cmd_topics_onoffs = device_topic_onoffs.reduce((cmd_toggle, topic) =>{
-        if(cmd_toggle === ''){
+    let cmd_topics_onoffs = device_topic_onoffs.reduce((cmd_toggle, topic) => {
+        if (cmd_toggle === '') {
             return cmd_toggle + topic.cmd_topic;
         }
         return cmd_toggle + ',' + topic.cmd_topic;
@@ -49,8 +52,8 @@ function RgbLight(props: RgbLightProps){
 
         console.log("data", data);
         const status = data.isOn ? "1" : "0";
-        const device_topic_onoffs_with_values= _.map(device_topic_onoffs, (topic_on_off) => {
-            return {topic: topic_on_off.cmd_topic, value: status}
+        const device_topic_onoffs_with_values = _.map(device_topic_onoffs, (topic_on_off) => {
+            return { topic: topic_on_off.cmd_topic, value: status }
         });
 
         dispatch({
@@ -66,10 +69,10 @@ function RgbLight(props: RgbLightProps){
     const onInput = (hue, rgb) => {
         console.log('[rgb]', rgb);
         setColor((prev) => {
-          return {
-            ...prev,
-            hue,
-          };
+            return {
+                ...prev,
+                hue,
+            };
         });
         dispatch({
             type: actionTypes.EXECUTE,
@@ -92,81 +95,124 @@ function RgbLight(props: RgbLightProps){
             }
 
         })
-      };
-		function onDragbarHslChange({ratio, type}){
-			console.log('onDragbarHslChange', ratio, type);
-			let ratioInt = ratio | 0;
-			let new_hsl;
+    };
+    function onDragbarHslChange({ ratio, type }) {
+        console.log('onDragbarHslChange', ratio, type);
+        let ratioInt = ratio | 0;
+        let new_hsl;
 
-			if(type === HSL_S){
-				setColor((prev) => {
-					new_hsl = {
-						...prev,
-						saturation: ratioInt
-					};
-					return new_hsl;
-				});
-			}
-			if(type === HSL_L){
-				setColor((prev) => {
-					new_hsl = {
-						...prev,
-						luminosity: ratioInt
-					};
-					return new_hsl;
-				});
-			}
-			const rgb = colorsys.hslToRgb({
-				h: new_hsl.hue,
-				s: new_hsl.saturation,
-				l: new_hsl.luminosity,
-			});
-			dispatch({
-				type: actionTypes.EXECUTE,
-				payload: {
-						topics: [
-								{
-										topic: device_topic_red.cmd_topic,
-										value: rgb.r
-								},
-								{
-										topic: device_topic_green.cmd_topic,
-										value: rgb.g
-								},
-								{
-										topic: device_topic_blue.cmd_topic,
-										value: rgb.b
-								}
-						],
-						topic_type: 'rgb',
-				}
+        if (type === HSL_S) {
+            setColor((prev) => {
+                new_hsl = {
+                    ...prev,
+                    saturation: ratioInt
+                };
+                return new_hsl;
+            });
+        }
+        if (type === HSL_L) {
+            setColor((prev) => {
+                new_hsl = {
+                    ...prev,
+                    luminosity: ratioInt
+                };
+                return new_hsl;
+            });
+        }
+        const rgb = colorsys.hslToRgb({
+            h: new_hsl.hue,
+            s: new_hsl.saturation,
+            l: new_hsl.luminosity,
+        });
+        dispatch({
+            type: actionTypes.EXECUTE,
+            payload: {
+                topics: [
+                    {
+                        topic: device_topic_red.cmd_topic,
+                        value: rgb.r
+                    },
+                    {
+                        topic: device_topic_green.cmd_topic,
+                        value: rgb.g
+                    },
+                    {
+                        topic: device_topic_blue.cmd_topic,
+                        value: rgb.b
+                    }
+                ],
+                topic_type: 'rgb',
+            }
 
-			})
-		}
+        })
+    }
 
-    return(
+    const deviceItem: ButtonCircleData[] = [
+        {
+            //   onChange: onChangeOff,
+            text: 'Light 01',
+            //   icon: process.env.PUBLIC_URL + '/icons/off.svg',
+            alt: 'Off',
+            color: '#40CCB2'
+        },
+        {
+            text: 'Light 02',
+            icon: process.env.PUBLIC_URL + '/icons/plus.svg',
+            alt: 'Normal'
+        },
+        {
+            text: 'Light 03',
+            icon: process.env.PUBLIC_URL + '/icons/plus.svg',
+            alt: 'Light 03'
+        }
+    ];
+
+    return (
         <div className={styles.lighting}>
-					<div className={styles.picker}>
-							<div className={styles.name}>RGB Picker</div>
-							<div className={styles.colorPicker}>
-							<RadialColorPicker {...color} onInput={onInput} />
-							<div className={styles.toggle}>
-									<DragBarHsl
-									ratio={color.saturation / 100}
-									type={HSL_S}
-									color={color}
-									onChange={onDragbarHslChange}
-									/>
-									<ToggleRadialColorPicker readonly={false} color={color} onChange={onToggleClicked}/>
-									<DragBarHsl
-									ratio={color.luminosity / 100}
-									type={HSL_L}
-									color={color}
-									onChange={onDragbarHslChange}
-									/>
-							</div>
-							</div>
-					</div>
+            <div className={styles.picker}>
+                <div className={styles.name}>RGB Picker</div>
+                <div className={styles.colorPicker}>
+                    <RadialColorPicker {...color} onInput={onInput} />
+                    <div className={styles.toggle}>
+                        <DragBarHsl
+                            ratio={color.saturation / 100}
+                            type={HSL_S}
+                            color={color}
+                            onChange={onDragbarHslChange}
+                        />
+                        <ToggleRadialColorPicker readonly={false} color={color} onChange={onToggleClicked} />
+                        <DragBarHsl
+                            ratio={color.luminosity / 100}
+                            type={HSL_L}
+                            color={color}
+                            onChange={onDragbarHslChange}
+                        />
+                    </div>
+                </div>
+                <div className={styles.deviceList}>
+                    {deviceItem.map(
+                        (
+                            { icon, isActive, text, borderColor, color, activeColor, alt, onChange },
+                            idx
+                        ) => {
+                            return (
+                                <div className={styles.item} key={idx}>
+                                    <ButtonCircle
+                                        icon={icon}
+                                        isActive={isActive}
+                                        text={text}
+                                        color={color}
+                                        activeColor={activeColor}
+                                        borderColor={borderColor}
+                                        alt={alt}
+                                        onChange={onChange}
+                                    />
+                                </div>
+                            );
+                        }
+                    )}
+                </div>
+            </div>
         </div>
     )
 }
