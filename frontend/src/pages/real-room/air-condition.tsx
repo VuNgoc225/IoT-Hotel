@@ -69,18 +69,18 @@ export function AirCondition(props:AirConditionProps): JSX.Element {
   const buttonMode: ButtonCircleData[] = [
     {
       text: 'Cool',
-      icon: '/icons/cool.svg',
+      icon: process.env.REACT_APP_PUBLIC_URL + '/icons/cool.svg',
       alt: 'Cool',
       color: '#48d3fa'
     },
     {
       text: 'Dry',
-      icon: '/icons/dry.svg',
+      icon: process.env.REACT_APP_PUBLIC_URL + '/icons/dry.svg',
       alt: 'Dry'
     },
     {
       text: 'Fan',
-      icon: '/icons/fan.svg',
+      icon: process.env.REACT_APP_PUBLIC_URL + '/icons/fan.svg',
       alt: 'Fan'
     }
   ];
