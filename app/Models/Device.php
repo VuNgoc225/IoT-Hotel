@@ -15,4 +15,8 @@ class Device extends Model
     {
         return $this->belongsTo(EquipmentInfo::class);
     }
+    public function deviceTopics()
+    {
+        return $this->hasMany(DeviceTopic::class);
+    }
 }
