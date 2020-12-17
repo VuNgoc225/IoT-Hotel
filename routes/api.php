@@ -33,3 +33,4 @@ Route::middleware(['user-authentication'])->group(function () {
     Route::post('/devices/command', [DeviceController::class, 'command']);
 });
 
+Route::post('/devices', [DeviceController::class, 'create']);

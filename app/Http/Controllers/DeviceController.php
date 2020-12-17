@@ -5,10 +5,14 @@ namespace App\Http\Controllers;
 
 use App\Models\Device;
 use App\Models\DeviceTopic;
+use App\Models\Scenario;
+
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Redis;
 use App\Exceptions\PermissionDenyException;
+use Illuminate\Support\Facades\Validator;
+
 
 class DeviceController extends Controller
 {
@@ -93,6 +97,45 @@ class DeviceController extends Controller
         }
     }
 
+    public function create(Request $request){
+        $validator = Validator::make($request->all(), [
+            'name' => 'required',
+            'equipment_info_id' => 'required',
+            'tag_name' => 'required',
+            'type' => 'required',
+            'data' => 'array',
+            'device_topics' => 'required|array|min:1'
+        ]);
+         if ($validator->fails()) {
+             return response()->json(['error' => 'Invalid data.'], 404);
+         }
+        try {
+            $newDevice = new Device();
+            DB::transaction(function () use ($request, &$newDevice) {
+                $newDevice->name = $request->name; 
+                $newDevice->equipment_info_id = $request->equipment_info_id; 
+                $newDevice->tag_name = $request->tag_name;
+                $newDevice->type = $request->type; 
+                if(array_key_exists("data", $request)) {
+                    $newDevice->data = $request->data;
+                }
+                $newDevice->saveOrFail();
+            });
+            foreach($request->device_topics as $device_topic) {
+                DB::transaction(function () use ($newDevice, $device_topic) {
+                    $new_device_topic = new DeviceTopic();
+                    $new_device_topic->device_id = $newDevice->id;
+                    $new_device_topic->stt_topic = $device_topic['stt_topic'];
+                    $new_device_topic->cmd_topic = $device_topic['cmd_topic'];
+                    $new_device_topic->type = $device_topic['type'];
+                    $new_device_topic->saveOrFail();
+                });
+            }
+            return response()->json(["msg" => "Create Device Successfully !","data" => $request->all()]);      
+        } catch (\Throwable $th) {
+            return response()->json(["error" => "Can't create data of device."]);
+        }
+    }
     private function validateRoom($roomId, $request){
         $room = collect($request->rooms)->firstWhere('id', $roomId);
 
