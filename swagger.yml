@@ -26,6 +26,8 @@ tags:
     description: aircondition
   - name: media
     description: media
+  - name: admin
+    description: admin
 paths:
   /users/login:
     post:
@@ -291,6 +293,45 @@ paths:
           $ref: '#/components/responses/Unauthorized'
       security:
         - bearerAuth: []
+  /admin/devices:
+    get:
+      tags:
+      - admin
+      summary: Get devices
+      parameters:
+        - $ref: '#/components/parameters/adminRoomId'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DevicesResponseContainer'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+      security:
+        - bearerAuth: []
+    post:
+      tags:
+      - admin
+      summary: Get devices
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateDeviceRequest'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Empty'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+      security:
+        - bearerAuth: []
 components:
   parameters:
     appLocale:
@@ -306,6 +347,13 @@ components:
       name: equipment_info_id
       example: 1
       required: true
+      schema:
+        type: string
+    adminRoomId:
+      in: "query"
+      name: equipment_info_id
+      example: 1
+      required: false
       schema:
         type: string
     topicLight:
@@ -407,6 +455,20 @@ components:
         topic_type: "media_play_stop"
         topic: vali/media/playstop/cmd
         status: "1"
+    CreateDeviceRequest:
+      type: object
+      example:
+        name: "Bright Light"
+        equipment_info_id: "1"
+        tag_name: "Bright Light"
+        type: "bright_light"
+        device_topics:
+          - stt_topic: "admin/light/light04/onoff/cmd"
+            cmd_topic: "admin/light/light04/onoff/stt"
+            type: "boolean"
+          - stt_topic: "admin/light/light04/value/cmd"
+            cmd_topic: "admin/light/light04/value/stt"
+            type: "integer_100"
     UserLoginResponseContainer:
       allOf:
         - type: object

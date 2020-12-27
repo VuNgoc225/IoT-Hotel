@@ -5,6 +5,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\DeviceController;
 use Illuminate\Broadcasting\BroadcastController;
+use App\Http\Controllers\Admin\DeviceController as AdminDeviceController;
 
 /*
 |--------------------------------------------------------------------------
@@ -33,4 +34,5 @@ Route::middleware(['user-authentication'])->group(function () {
     Route::post('/devices/command', [DeviceController::class, 'command']);
 });
 
-Route::post('/devices', [DeviceController::class, 'create']);
+Route::post('/admin/devices', [AdminDeviceController::class, 'create']);
+Route::get('/admin/devices', [AdminDeviceController::class, 'getAll']);
