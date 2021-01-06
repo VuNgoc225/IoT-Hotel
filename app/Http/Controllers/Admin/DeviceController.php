@@ -19,10 +19,19 @@ class DeviceController extends Controller
 {
     public function getAll(Request $request){
         $equipment_info_id = $request->get('equipment_info_id');
-        $devices = blank($equipment_info_id)?
-                    Device::get() :
-                    Device::where('equipment_info_id', $equipment_info_id)->get();
+        $query = Device::query();
+        if(!blank($equipment_info_id)){
+            $query->where('equipment_info_id', $equipment_info_id);
+        }
 
+        if($request->deviceType){
+            $deviceTypes = collect(explode(',', $request->deviceType))->map(function($item){
+                return trim($item);
+            });
+            $query->whereIn('type', $deviceTypes->toArray());
+        }
+
+        $devices = $query->get();
         $device_ids = $devices->pluck('id')->toArray();
         $device_topics = DeviceTopic::select('stt_topic', 'cmd_topic', 'type','device_id')->whereIn('device_id', $device_ids)->get();
 

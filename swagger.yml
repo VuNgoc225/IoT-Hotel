@@ -300,6 +300,7 @@ paths:
       summary: Get devices
       parameters:
         - $ref: '#/components/parameters/adminRoomId'
+        - $ref: '#/components/parameters/deviceType'
       responses:
         '200':
           description: Success
@@ -347,6 +348,13 @@ components:
       name: equipment_info_id
       example: 1
       required: true
+      schema:
+        type: string
+    deviceType:
+      in: "query"
+      name: deviceType
+      example: light,bright_light,air_condition
+      required: false
       schema:
         type: string
     adminRoomId:
