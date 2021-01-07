@@ -21,10 +21,10 @@ class WebSocket extends React.Component<Props, State> {
       'your-pusher-key',
       {
         wsHost: `${process.env.REACT_APP_BACKEND_WEBSOCKET_DOMAIN}`,
-        wsPort: 6001,
+        wsPort: parseInt(`${process.env.REACT_APP_BACKEND_WEBSOCKET_WS_PORT}`),
         forceTLS: false,
-        wssPort: 6001,
-        wsPath: '',
+        wssPort: parseInt(`${process.env.REACT_APP_BACKEND_WEBSOCKET_WSS_PORT}`),
+        wsPath: `${process.env.REACT_APP_BACKEND_WEBSOCKET_PATH}`,
         disableStats: true,
         authEndpoint: `${process.env.REACT_APP_BACKEND_URL}/api/broadcasting/auth`,
         auth: {
