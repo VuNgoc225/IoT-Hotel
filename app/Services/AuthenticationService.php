@@ -103,7 +103,12 @@ class AuthenticationService
         'name' => $room->name??$room->id,
       ];
     }
-    return $rooms;
+    $is_admin = $content->data->username == "du.vu";
+
+    return (object)[
+      'rooms' => $rooms,
+      'is_admin' => $is_admin,
+    ];
   }
 
   private function handleLogin($content){

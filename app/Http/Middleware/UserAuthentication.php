@@ -17,8 +17,9 @@ class UserAuthentication
 
     public function handle($request, Closure $next)
     {
-        $rooms = (new AuthenticationService)->getEquipmentInfors($request->bearerToken());
-        $request->rooms = $rooms;
+        $info = (new AuthenticationService)->getEquipmentInfors($request->bearerToken());
+        $request->rooms = $info->rooms;
+        $request->is_admin = $info->is_admin;
         return $next($request);
     }
 }

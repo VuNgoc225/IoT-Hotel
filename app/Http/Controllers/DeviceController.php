@@ -112,10 +112,10 @@ class DeviceController extends Controller
         try {
             $newDevice = new Device();
             DB::transaction(function () use ($request, &$newDevice) {
-                $newDevice->name = $request->name; 
-                $newDevice->equipment_info_id = $request->equipment_info_id; 
+                $newDevice->name = $request->name;
+                $newDevice->equipment_info_id = $request->equipment_info_id;
                 $newDevice->tag_name = $request->tag_name;
-                $newDevice->type = $request->type; 
+                $newDevice->type = $request->type;
                 if(array_key_exists("data", $request)) {
                     $newDevice->data = $request->data;
                 }
@@ -131,12 +131,16 @@ class DeviceController extends Controller
                     $new_device_topic->saveOrFail();
                 });
             }
-            return response()->json(["msg" => "Create Device Successfully !","data" => $request->all()]);      
+            return response()->json(["msg" => "Create Device Successfully !","data" => $request->all()]);
         } catch (\Throwable $th) {
             return response()->json(["error" => "Can't create data of device."]);
         }
     }
     private function validateRoom($roomId, $request){
+        if($request->is_admin){
+            return true;
+        }
+
         $room = collect($request->rooms)->firstWhere('id', $roomId);
 
         if(blank($room)){
@@ -145,6 +149,10 @@ class DeviceController extends Controller
     }
 
     private function validateTopic($request){
+        if($request->is_admin){
+            return true;
+        }
+
         $topic = $request->topic;
         if($topic){
             $roomId = DeviceTopic::roomIdByTopic($topic);

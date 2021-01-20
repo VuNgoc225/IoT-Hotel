@@ -16,7 +16,7 @@ class UserController extends Controller
     }
 
     public function rooms(Request $request){
-        $rooms =  (new AuthenticationService)->getEquipmentInfors($request->bearerToken());
+        $rooms =  (new AuthenticationService)->getEquipmentInfors($request->bearerToken())->rooms;
         return [
             'rooms' => $rooms,
         ];

@@ -36,7 +36,7 @@ class AccessTokenGuard implements Guard
 
     if (!empty($token)) {
       // the token was found, how you want to pass?
-      $rooms = (new AuthenticationService)->getEquipmentInfors($token);
+      $rooms = (new AuthenticationService)->getEquipmentInfors($token)->rooms;
       $user = $rooms;
     }
 
