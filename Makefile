@@ -168,7 +168,7 @@ chown:
 	sudo chown -R $(USER):$(USER) .
 
 ssh:
-	ssh -o IdentitiesOnly=yes -i ~/.ssh/id_rsa luan_nguyen@34.126.93.25
+	ssh -o IdentitiesOnly=yes -i ~/.ssh/id_rsa luan_nguyen@34.126.117.148
 
 production:
 	docker-compose -f docker-compose-production.yml up --build
@@ -184,7 +184,7 @@ production-init-app:
 	docker-compose exec web php artisan storage:link
 
 deploy:
-	sed -i -e "s+http://localhost:8000/api/+http://34.126.93.25:81/api/+g" swagger.yml
+	sed -i -e "s+http://localhost:8000/api/+http://34.126.117.148:81/api/+g" swagger.yml
 	docker-compose -f docker-compose-production.yml kill
 	docker-compose -f docker-compose-production.yml up -d
 	make front-deploy
