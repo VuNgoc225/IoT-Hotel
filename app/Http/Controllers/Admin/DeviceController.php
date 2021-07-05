@@ -136,6 +136,8 @@ class DeviceController extends Controller
                     $new_device_topic->saveOrFail();
                 });
             }
+            exec('pkill -f "php artisan mqtt:listen >> storage/logs/mqtt-listener-standard.log"');
+            exec('pkill -f "php artisan websockets:serve --port=6001 >> storage/logs/websocket-standard.log"');
             return response()->json(["msg" => "Create Device Successfully !","data" => $request->all()]);
         } catch (\Throwable $th) {
             return response()->json(["error" => "Can't create data of device."]);
