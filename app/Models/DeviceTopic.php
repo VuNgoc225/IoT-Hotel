@@ -14,7 +14,8 @@ class DeviceTopic extends Model
     }
 
     public static function roomIdByTopic($topic){
-        return DeviceTopic::where('cmd_topic', $topic)->orWhere('stt_topic', $topic)
-          ->first()->device->equipment_info_id ?? null;
+        return DeviceTopic::where('cmd_topic', $topic)->orWhere('stt_topic', $topic)->get()->map(function($device_topic){
+            return $device_topic->device->equipment_info_id ?? null;
+          })->unique()->toArray();
     }
 }

@@ -155,8 +155,8 @@ class DeviceController extends Controller
 
         $topic = $request->topic;
         if($topic){
-            $roomId = DeviceTopic::roomIdByTopic($topic);
-            $room = collect($request->rooms)->firstWhere('id', $roomId);
+            $roomIds = DeviceTopic::roomIdByTopic($topic);
+            $room = collect($request->rooms)->whereIn('id', $roomIds);
 
             if(blank($room)){
                 throw new PermissionDenyException;
@@ -166,8 +166,8 @@ class DeviceController extends Controller
         $topics = $request->topics;
         if($topics){
             foreach ($topics as $topic) {
-                $roomId = DeviceTopic::roomIdByTopic($topic);
-                $room = collect($request->rooms)->firstWhere('id', $roomId);
+                $roomIds = DeviceTopic::roomIdByTopic($topic);
+                $room = collect($request->rooms)->whereIn('id', $roomIds);
 
                 if(blank($room)){
                     throw new PermissionDenyException;
