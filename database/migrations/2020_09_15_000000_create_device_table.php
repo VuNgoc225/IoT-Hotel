@@ -16,7 +16,7 @@ class CreateDeviceTable extends Migration
             $table->string('type');
             $table->json('data')->nullable();
             $table->timestamps();
-            $table->foreign('equipment_info_id')->references('id')->on('equipment_infos')->onDelete('cascade');
+            // $table->foreign('equipment_info_id')->references('id')->on('equipment_infos')->onDelete('cascade');
         });
     }
 
