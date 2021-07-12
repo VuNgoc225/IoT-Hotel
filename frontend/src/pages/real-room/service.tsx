@@ -12,7 +12,7 @@ function Service(props: ServiceProps){
     let dispatch = useDispatch()
     let device_topic_onoff = props.device.topics.find(dt => dt.type === 'boolean');
     const status = device_topic_onoff.status == "0" ? "1":"0";
-    const isActive = device_topic_onoff.status == "1";
+    const isActive = device_topic_onoff.status == "0";
 
     const onClick = () => {
         dispatch({
