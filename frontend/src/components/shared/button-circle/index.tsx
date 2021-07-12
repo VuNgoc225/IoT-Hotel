@@ -54,6 +54,8 @@ export function ButtonCircle(props: ButtonCircleData): JSX.Element {
     setBackgroundColorMouseDown(defaultProps.color);
     setIconColor(defaultProps.backgroundColor);
     setTextColor(defaultProps.borderColor);
+
+    onClick();
   }
 
   function handleOnMouseUp(){
@@ -72,7 +74,6 @@ export function ButtonCircle(props: ButtonCircleData): JSX.Element {
         }}
       >
         <button
-          onClick={onClick}
           style={{
             backgroundColor: backgroundColorMouseDown
           }}

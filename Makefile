@@ -67,7 +67,7 @@ init-db-full:
 	make autoload
 	docker-compose exec web php artisan migrate:fresh
 	docker-compose exec web php artisan db:seed
-	docker-compose exec web php artisan passport:install
+	# docker-compose exec web php artisan passport:install
 
 queue:
 	docker-compose exec --env LOG_CHANNEL=queue web php artisan queue:work --daemon --tries=1 --timeout=0

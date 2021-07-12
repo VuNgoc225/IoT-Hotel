@@ -116,7 +116,7 @@ export function Media(props): JSX.Element {
       type: actionTypes.EXECUTE,
       payload: {
           topic: device_topic_playstop.cmd_topic,
-          status: statusPlaying ? "1" : "0",
+          status: isPlaying ? "0" : "1",
           topic_type: "media_play_stop"
       }
     })

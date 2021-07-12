@@ -27,7 +27,7 @@ class DeviceStatusUpdated implements ShouldBroadcast
 
   public function broadcastOn()
   {
-    return new Channel('Devices.'.$this->device_id);
+    return new Channel('private-Devices.'.$this->device_id);
   }
 
   public function broadcastWith()
