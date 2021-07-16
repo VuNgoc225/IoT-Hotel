@@ -16,7 +16,8 @@
         "laravel/framework": "^8.0",
         "laravel/tinker": "^2.0",
         "php-mqtt/client": "^0.2.1",
-        "pusher/pusher-php-server": "~3.0"
+        "pusher/pusher-php-server": "~3.0",
+        "spatie/laravel-web-tinker": "^1.7"
     },
     "require-dev": {
         "facade/ignition": "^2.3.6",
