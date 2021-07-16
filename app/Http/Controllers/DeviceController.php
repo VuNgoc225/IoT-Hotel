@@ -21,10 +21,6 @@ class DeviceController extends Controller
         $equipment_info_id = $request->get('equipment_info_id');
         $this->validateRoom($equipment_info_id, $request);
 
-        $roomInfo = DB::table('equipment_infos')
-            ->where('id' , $equipment_info_id)
-            ->select('equipment_infos.id' , 'equipment_infos.operator_code', 'equipment_infos.branch_code', 'equipment_infos.facility_code', 'equipment_infos.equipment_code')
-            ->get();
         $devices = Device::where('equipment_info_id', $equipment_info_id)->get();
         $device_ids = $devices->pluck('id')->toArray();
         $device_topics = DeviceTopic::select('stt_topic', 'cmd_topic', 'type','device_id')->whereIn('device_id', $device_ids)->get();
@@ -44,7 +40,6 @@ class DeviceController extends Controller
         }
 
         $RoomAndDevices = [];
-        $RoomAndDevices['roomInfo'] = $roomInfo;
         $RoomAndDevices['devices'] = $devices;
 
         return $RoomAndDevices;
