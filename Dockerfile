@@ -1,4 +1,9 @@
 FROM php:7.3-fpm
+ARG HOST_USER_ID
+ARG HOST_GROUP_ID
+
+RUN echo "HOST_USER_ID: $HOST_USER_ID"
+RUN echo "HOST_GROUP_ID: $HOST_GROUP_ID"
 
 # Setup timezone
 ENV TZ=Asia/Saigon
@@ -60,8 +65,8 @@ RUN docker-php-ext-install pcntl
 
 # avoid using root user to resolve permisson deny problem
 # Fix Permission deny
-RUN groupadd -g 1000 basicuser \
-    && useradd -r -u 1000 -g basicuser basicuser
+RUN groupadd -g $HOST_GROUP_ID basicuser \
+    && useradd -r -u $HOST_USER_ID -g basicuser basicuser
 
 RUN echo '%sudo ALL=(ALL) NOPASSWD:ALL' >> /etc/sudoers
 
