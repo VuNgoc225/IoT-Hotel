@@ -23,6 +23,14 @@ make mqtt
 ## Start websocket server
 make socket
 
+## Mysql dump
+
+```
+mysqldump -u root -p mansions_smart_hotel devices > db-backup.sql
+mysqldump -u root -p mansions_smart_hotel device_topics > db-backup.sql
+mysql -u root -p mansions_smart_hotel < db-backup.sql
+```
+
 ## Debug
 
 write this code on line you want to set breakpoint. `ls` to show list of variables

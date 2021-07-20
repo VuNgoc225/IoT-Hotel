@@ -31,9 +31,17 @@ class AuthenticationService
       return (object)[
         'rooms' => [
           [
-            'id' => 1,
-            'name' => "Local",
-          ]
+            'id' => 19,
+            'name' => "PGD",
+          ],
+          [
+            'id' => 20,
+            'name' => "PGD 2",
+          ],
+          [
+            'id' => 22,
+            'name' => "Vali",
+          ],
         ],
         'is_admin' => true,
       ];
