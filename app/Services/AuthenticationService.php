@@ -31,6 +31,10 @@ class AuthenticationService
       return (object)[
         'rooms' => [
           [
+            'id' => 18,
+            'name' => "Show room",
+          ],
+          [
             'id' => 19,
             'name' => "PGD",
           ],
