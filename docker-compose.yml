@@ -2,7 +2,11 @@ version: '3'
 services:
   web:
     container_name: mansions_smart_hotel
-    build: .
+    build:
+      context: .
+      args:
+        HOST_USER_ID: '${DOCKER_HOST_USER_ID:-basicuser}'
+        HOST_GROUP_ID: '${DOCKER_HOST_GROUP_ID:-basicuser}'
     ports:
      - "8000:3000"
      - "8001:3001"

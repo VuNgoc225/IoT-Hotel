@@ -27,7 +27,7 @@ RUN npm install -g npm@latest
 RUN curl -sL https://deb.nodesource.com/setup_12.x | bash \
     && apt-get install nodejs -yq
 
-RUN pecl install xdebug && docker-php-ext-enable xdebug
+RUN pecl install xdebug-2.9.0 && docker-php-ext-enable xdebug
 RUN echo 'xdebug.remote_port=9000' >> /usr/local/etc/php/php.ini
 RUN echo 'xdebug.remote_enable=1' >> /usr/local/etc/php/php.ini
 RUN echo 'xdebug.remote_connect_back=1' >> /usr/local/etc/php/php.ini
@@ -65,8 +65,8 @@ RUN docker-php-ext-install pcntl
 
 # avoid using root user to resolve permisson deny problem
 # Fix Permission deny
-RUN groupadd -g $HOST_GROUP_ID basicuser \
-    && useradd -r -u $HOST_USER_ID -g basicuser basicuser
+RUN groupadd -fg $HOST_GROUP_ID basicuser
+RUN useradd -mNs /bin/bash -g basicuser -u $HOST_USER_ID basicuser
 
 RUN echo '%sudo ALL=(ALL) NOPASSWD:ALL' >> /etc/sudoers
 
@@ -89,7 +89,6 @@ WORKDIR /var/www/mansions_smart_hotel
 
 # Cache composer install data and don't break if there are no necessary changes
 COPY composer.json /var/www/mansions_smart_hotel
-COPY composer.lock /var/www/mansions_smart_hotel
 RUN composer install --no-scripts
 
 COPY --chown=basicuser:basicuser . /var/www/mansions_smart_hotel
