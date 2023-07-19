@@ -15,13 +15,13 @@ class CreateDeviceTopicsTable extends Migration
     {
         Schema::create('device_topics', function (Blueprint $table) {
             $table->id();
-            $table->string('stt_topic');
-            $table->string('cmd_topic');
-            $table->string('type');
-            $table->unsignedBigInteger('device_id')->nullable()->index();
-            // $table->foreign('device_id')->references('id')->on('devices')->onDelete('cascade');
-            $table->foreign('device_id')->references('id')->on('devices')->onDelete('cascade');;
+            $table->string('topic_kind', 3);
+            $table->unsignedInteger('device_id');
+            $table->string('topic_address');
+            $table->unsignedBigInteger('modified_employee_id');
+
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 
