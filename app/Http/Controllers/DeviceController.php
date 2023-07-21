@@ -5,45 +5,127 @@ namespace App\Http\Controllers;
 
 use App\Models\Device;
 use App\Models\DeviceTopic;
-use App\Models\Scenario;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Redis;
 use App\Exceptions\PermissionDenyException;
+use App\Models\DeviceTopicParam;
+use App\Models\DeviceType;
 use Illuminate\Support\Facades\Validator;
 
 
 class DeviceController extends Controller
 {
-    public function getAllStatus(Request $request){
+    public function index(Request $request)
+    {
+        $filters = $request->all();
+        $page = $filters['page'] ?? 1;
+        $perPage = $filters['per_page'] ?? 10;
 
-        $equipment_info_id = $request->get('equipment_info_id');
-        $this->validateRoom($equipment_info_id, $request);
+        $devices = Device::with('deviceTopics')
+            ->with('deviceType')
+            ->skip(($page - 1) * $perPage)
+            ->take($perPage)
+            ->get()
+            ->map(function($item) {
+                return [
+                    'id' => $item->id,
+                    'device_name' => $item->name,
+                    'device_type' => $item->deviceType->name,
+                    'device_type_id' => $item->deviceType->id,
+                    'area' => 'Spa',
+                    'eq_type' => 'Premium Alex',
+                    'eq_no' => '301',
+                    'connecttion' => $item->device_status,
+                    // 'last_seen' => $item->device_last_seen,
+                    'last_seen' => '2023-01-01 13:00',
+                    'action' => $item->is_using
+                ];
+            });
 
-        $devices = Device::where('equipment_info_id', $equipment_info_id)->get();
-        $device_ids = $devices->pluck('id')->toArray();
-        $device_topics = DeviceTopic::select('stt_topic', 'cmd_topic', 'type','device_id')->whereIn('device_id', $device_ids)->get();
-
-        foreach($device_topics as &$device_topic){
-            $device_topic['status'] = Redis::get($device_topic->stt_topic);
-        }
-
-        for($i = 0; $i < count($devices); $i++){
-            $tmp_arr = [];
-            for($j = 0; $j < count($device_topics); $j++){
-                if($devices[$i]['id']  ==  $device_topics[$j]['device_id']){
-                    $tmp_arr[] = $device_topics[$j];
-                }
-            }
-            $devices[$i]->topics = $tmp_arr;
-        }
-
-        $RoomAndDevices = [];
-        $RoomAndDevices['devices'] = $devices;
-
-        return $RoomAndDevices;
+        return response()->json([
+            'success' => true,
+            'data' => $devices,
+            'meta' => [
+                'total' => Device::count(),
+                'page' => $page,
+                'perPage' => $perPage
+            ]
+        ]);
     }
+
+    public function getDevicesInRoom($roomId)
+    {
+        $devices = Device::with('deviceTopics.deviceTopicParam')
+            ->with('deviceType')
+            ->where('equipment_info_id', $roomId)
+            ->orderBy('device_type_id')
+            ->get()
+            ->map(function ($item) {
+                $topics = [];
+
+                foreach ($item->deviceTopics as $topic) {
+                    $topicTmp = [
+                        'device_id' => $item->id,
+                    ];
+                    if ($topic->topic_kind == '1') {
+                        $topicTmp['stt_topic'] = $topic->topic_address;
+                        $topicTmp['type'] = $topic->deviceTopicParam->parameter;
+                    }
+
+                    if ($topic->topic_kind == '2') {
+                        $topicTmp['cmd_topic'] = $topic->topic_address;
+                        $topicTmp['type'] = $topic->deviceTopicParam->parameter;
+                    }
+
+                    $topics[] = $topicTmp;
+                }
+
+                return [
+                    'id' => $item->id,
+                    'name' => $item->name,
+                    'data' => !empty($item->data) ? json_decode($item->data) : null,
+                    'type' => $this->convertToSnakeCase($item->deviceType->name),
+                    'type_text' => $item->deviceType->name,
+                    'topics' => $topics
+                ];
+            });
+
+        return response()->json([
+            'is_success' => true,
+            'devices' => $devices
+        ]);
+    }
+
+    // public function getAllStatus(Request $request){
+
+    //     $equipment_info_id = 8;
+    //     // $this->validateRoom($equipment_info_id, $request);
+
+    //     $devices = Device::where('equipment_info_id', $equipment_info_id)->get();
+    //     $device_ids = $devices->pluck('id')->toArray();
+    //     $device_topics = DeviceTopic::select('*')->whereIn('device_id', $device_ids)->get();
+
+    //     // foreach($device_topics as &$device_topic){
+    //     //     $device_topic['status'] = Redis::get($device_topic->stt_topic);
+    //     // }
+
+    //     for($i = 0; $i < count($devices); $i++){
+    //         $tmp_arr = [];
+    //         for($j = 0; $j < count($device_topics); $j++){
+    //             if($devices[$i]['id']  ==  $device_topics[$j]['device_id']){
+    //                 $tmp_arr[] = $device_topics[$j];
+    //             }
+    //         }
+    //         $devices[$i]->topics = $tmp_arr;
+    //     }
+
+    //     $RoomAndDevices = [];
+    //     $RoomAndDevices['devices'] = $devices;
+
+    //     return $RoomAndDevices;
+    // }
 
     public function command(Request $request){
         $topic = $request->topic;
@@ -92,45 +174,73 @@ class DeviceController extends Controller
         }
     }
 
-    public function create(Request $request){
+    public function create(Request $request)
+    {
         $validator = Validator::make($request->all(), [
-            'name' => 'required',
-            'equipment_info_id' => 'required',
-            'tag_name' => 'required',
-            'type' => 'required',
-            'data' => 'array',
+            'operator_code' => 'required',
+            'branch_code' => 'required',
+            'facility_code' => 'required',
+            'device_name' => 'required',
+            'device_code' => 'required',
+            'equipment_info_id' => 'nullable',
+            'device_type_id' => 'required',
             'device_topics' => 'required|array|min:1'
         ]);
-         if ($validator->fails()) {
-             return response()->json(['error' => 'Invalid data.'], 404);
-         }
-        try {
-            $newDevice = new Device();
-            DB::transaction(function () use ($request, &$newDevice) {
-                $newDevice->name = $request->name;
-                $newDevice->equipment_info_id = $request->equipment_info_id;
-                $newDevice->tag_name = $request->tag_name;
-                $newDevice->type = $request->type;
-                if(array_key_exists("data", $request)) {
-                    $newDevice->data = $request->data;
-                }
-                $newDevice->saveOrFail();
-            });
-            foreach($request->device_topics as $device_topic) {
-                DB::transaction(function () use ($newDevice, $device_topic) {
-                    $new_device_topic = new DeviceTopic();
-                    $new_device_topic->device_id = $newDevice->id;
-                    $new_device_topic->stt_topic = $device_topic['stt_topic'];
-                    $new_device_topic->cmd_topic = $device_topic['cmd_topic'];
-                    $new_device_topic->type = $device_topic['type'];
-                    $new_device_topic->saveOrFail();
-                });
-            }
-            return response()->json(["msg" => "Create Device Successfully !","data" => $request->all()]);
-        } catch (\Throwable $th) {
-            return response()->json(["error" => "Can't create data of device."]);
+
+        $dataRequest = $request->all();
+
+        if ($validator->fails()) {
+            return response()->json(['error' => $validator->errors()], 422);
         }
+        
+        return DB::transaction(function() use ($dataRequest) {
+            $device = Device::create([
+                'operator_code' => $dataRequest['operator_code'],
+                'branch_code' => $dataRequest['branch_code'],
+                'facility_code' => $dataRequest['facility_code'],
+                'equipment_info_id' => empty($dataRequest['equipment_info_id']) ? null : $dataRequest['equipment_info_id'],
+                'name' => $dataRequest['device_name'],
+                'device_code' => $dataRequest['device_code'],
+                'device_type_id' => $dataRequest['device_type_id'],
+                'modified_employee_id' => 10
+            ]);
+
+            foreach ($dataRequest['device_topics'] as $topic) {
+                $deviceTopic = DeviceTopic::create([
+                    'topic_kind' => $topic['topic_kind'],
+                    'device_id' => $device->id,
+                    'topic_address' => $topic['topic_address'],
+                    'modified_employee_id' => 10,
+                ]);
+
+                DeviceTopicParam::create([
+                    'device_topic_id' => $deviceTopic->id,
+                    'function_name' => $topic['topic_function_name'],
+                    'parameter' => $topic['topic_parameter'],
+                    'modified_employee_id' => 10
+                ]);
+            }
+
+            return response()->json([
+                'success' => true,
+                'device' => $device
+            ]);
+        });
     }
+
+    public function getDeviceTypes()
+    {
+        return response()->json([
+            'device_type' => DeviceType::get()
+                ->map(function ($item) {
+                    return [
+                        'id' => $item->id,
+                        'name' => $item->name
+                    ];
+                })
+        ]);
+    }
+
     private function validateRoom($roomId, $request){
         if($request->is_admin){
             return true;
@@ -169,5 +279,12 @@ class DeviceController extends Controller
                 }
             }
         }
+    }
+
+    private function convertToSnakeCase($inputString)
+    {
+        $snakeCase = str_replace(' ', '_', $inputString);
+
+        return strtolower($snakeCase);
     }
 }

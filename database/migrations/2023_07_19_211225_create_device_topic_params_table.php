@@ -17,7 +17,7 @@ class CreateDeviceTopicParamsTable extends Migration
             $table->id();
             $table->unsignedInteger('device_topic_id');
             $table->string('function_name');
-            $table->unsignedInteger('parameter');
+            $table->string('parameter', 30);
             $table->string('descriptions')->nullable();
             $table->unsignedBigInteger('modified_employee_id');
 

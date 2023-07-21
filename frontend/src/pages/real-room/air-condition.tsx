@@ -26,7 +26,7 @@ export function AirCondition(props:AirConditionProps): JSX.Element {
   // Air Condition on/off
   let device_topic_onoff = props.device.topics.find(dt => dt.type === 'boolean');
 
-  let status = device_topic_onoff.status == "0" ? "1":"0";
+  let status = device_topic_onoff?.status == "0" ? "1":"0";
   status = "0";
 
   const onChangeOff = (data) => {

@@ -19,10 +19,11 @@ class CreateDeviceTable extends Migration
             $table->string('name', 50);
             $table->string('device_code', 30);
             $table->unsignedInteger('device_type_id');
-            $table->unsignedSmallInteger('device_status');
+            $table->unsignedSmallInteger('device_status')->default(2);
             $table->dateTime('device_last_seen')->nullable();
-            $table->unsignedSmallInteger('is_using');
+            $table->unsignedSmallInteger('is_using')->default(1);
             $table->unsignedBigInteger('modified_employee_id');
+            $table->string('data')->nullable();
 
             $table->timestamps();
             $table->softDeletes();

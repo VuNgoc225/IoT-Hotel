@@ -28,11 +28,15 @@ Route::middleware(['user-authentication', 'auth:room-api'])->group(function () {
     Route::post('/broadcasting/auth', [BroadcastController::class, 'authenticate']);
 });
 
-Route::middleware(['user-authentication'])->group(function () {
+Route::middleware([])->group(function () {
     Route::get('/users/rooms', [UserController::class, 'rooms']);
-    Route::get('/devices', [DeviceController::class, 'getAllStatus']);
+    // Route::get('/devices', [DeviceController::class, 'getAllStatus']);
+    Route::get('/devices', [DeviceController::class, 'index']);
+    Route::get('/device-in-room/{roomId}', [DeviceController::class, 'getDevicesInRoom']);
+    Route::post('/devices/create', [DeviceController::class, 'create']);
     Route::post('/devices/command', [DeviceController::class, 'command']);
 });
 
 Route::post('/admin/devices', [AdminDeviceController::class, 'create']);
 Route::get('/admin/devices', [AdminDeviceController::class, 'getAll']);
+Route::get('/device-types', [DeviceController::class, 'getDeviceTypes']);

@@ -20,7 +20,7 @@ export const Api = {
         return res.data;
     },
     fetchDevices: async (equipment_info_id) => {
-        const res = await axios.get(`${BACK_END_URL}/api/devices?equipment_info_id=${equipment_info_id}`,);
+        const res = await axios.get(`${BACK_END_URL}/api/device-in-room/${equipment_info_id}`,);
         return res.data;
     },
     execute: (cmd: CMD) => {

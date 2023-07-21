@@ -73,23 +73,23 @@ class RealRoom extends React.Component<IRealRoom>{
         const lights = devices?.filter(device => constants.LIGHTS.includes(device.type));
         let scenarios = devices?.filter(device => constants.SCENARIOS.includes(device.type));
 
-        scenarios = scenarios?.sort((a, b) => {
-                if (a.data.priority !== null && b.data.priority !== null) {
-                    return a.data.priority - b.data.priority
-                } else {
-                    return 0
-                }
-            })
+        // scenarios = scenarios?.sort((a, b) => {
+        //         if (a.data.priority !== null && b.data.priority !== null) {
+        //             return a.data.priority - b.data.priority
+        //         } else {
+        //             return 0
+        //         }
+        //     })
 
         let services = devices?.filter(device => constants.SERVICES.includes(device.type));
 
-        services = services?.sort((a, b) => {
-                if (a.data.priority !== null && b.data.priority !== null) {
-                    return a.data.priority - b.data.priority
-                } else {
-                    return 0
-                }
-            })
+        // services = services?.sort((a, b) => {
+        //         if (a.data.priority !== null && b.data.priority !== null) {
+        //             return a.data.priority - b.data.priority
+        //         } else {
+        //             return 0
+        //         }
+        //     })
 
         let curtains = devices?.filter(device => constants.CURTAINS.includes(device.type));
 
