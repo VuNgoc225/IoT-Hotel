@@ -85,7 +85,7 @@ class DeviceController extends Controller
                 return [
                     'id' => $item->id,
                     'name' => $item->name,
-                    'data' => !empty($item->data) ? json_decode($item->data) : null,
+                    'data' => $item->data,
                     'type' => $this->convertToSnakeCase($item->deviceType->name),
                     'type_text' => $item->deviceType->name,
                     'topics' => $topics
