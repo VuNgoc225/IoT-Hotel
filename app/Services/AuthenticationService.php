@@ -17,7 +17,6 @@ class AuthenticationService
 
   public function __construct()
   {
-    $this->accessToken = null;
     $this->hostUrl = env('PMS_HOST_URL');
     $this->client = new Client([
       'timeout'  => 30.0,
@@ -58,11 +57,10 @@ class AuthenticationService
         'Authorization' => 'Bearer ' . $accessToken,
       ];
 
-      $url = "{$this->hostUrl}/api/auth/user";
+      $url = "{$this->hostUrl}/api/v1/rooms?operator_code=the_mansion&branch_code=the_mansion&facility_code=hotel";
 
       $response = $this->client->request('GET', $url, [
         'headers' => $headers,
-        'query'   => []
       ]);
       Log::info($response->getStatusCode());
 
@@ -118,18 +116,19 @@ class AuthenticationService
   private function handle($content)
   {
     Log::info(print_r($content, true));
+
     $rooms = [];
-    foreach ($content->data->profile->configs->equipments as $room) {
+    foreach ($content->items as $room) {
       $rooms[] = [
         'id' => $room->id,
         'name' => $room->name ?? $room->id,
       ];
     }
-    $is_admin = $content->data->username == "du.vu";
+    // $is_admin = $content->data->username == "du.vu";
 
     return (object)[
       'rooms' => $rooms,
-      'is_admin' => $is_admin,
+      'is_admin' => true,
     ];
   }
 
