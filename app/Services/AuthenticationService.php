@@ -122,6 +122,7 @@ class AuthenticationService
       $rooms[] = [
         'id' => $room->id,
         'name' => $room->name ?? $room->id,
+        'type' => $room->type
       ];
     }
     // $is_admin = $content->data->username == "du.vu";

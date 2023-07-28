@@ -12,34 +12,59 @@ use Illuminate\Support\Facades\Redis;
 use App\Exceptions\PermissionDenyException;
 use App\Models\DeviceTopicParam;
 use App\Models\DeviceType;
+use App\Services\AuthenticationService;
 use Illuminate\Support\Facades\Validator;
 
 
 class DeviceController extends Controller
 {
+    private $authenticationService;
+
+    public function __construct(AuthenticationService $authenticationService)
+    {
+        $this->authenticationService = $authenticationService;
+    }
+
     public function index(Request $request)
     {
         $filters = $request->all();
         $page = $filters['page'] ?? 1;
         $perPage = $filters['per_page'] ?? 10;
+        $branchCode = $filters['branch_code'] ?? '';
+        $facilityCode = $filters['facility_code'] ?? '';
+        $eqNo = $filters['eq_no'] ?? '';
+
+        $rooms = $this->authenticationService->getEquipmentInfors(config('app.pms_token'))->rooms;
 
         $devices = Device::with('deviceTopics')
             ->with('deviceType')
+            ->when(!empty($branchCode), function($query) use ($branchCode) {
+                $query->where('branch_code', $branchCode);
+            })
+            ->when(!empty($facilityCode), function($query) use ($facilityCode) {
+                $query->where('facility_code', $facilityCode);
+            })
+            ->when(!empty($eqNo), function($query) use ($eqNo) {
+                $query->where('equipment_info_id', $eqNo);
+            })
             ->skip(($page - 1) * $perPage)
             ->take($perPage)
             ->get()
-            ->map(function($item) {
+            ->map(function($item) use ($rooms) {
+                $roomInfo = collect($rooms)
+                    ->where('id', '=', $item->equipment_info_id)
+                    ->first();
+
                 return [
                     'id' => $item->id,
                     'device_name' => $item->name,
                     'device_type' => $item->deviceType->name,
                     'device_type_id' => $item->deviceType->id,
-                    'area' => 'Spa',
-                    'eq_type' => 'Premium Alex',
-                    'eq_no' => '301',
+                    'area' => ucfirst($item->facility_code),
+                    'eq_type' => $roomInfo['type'] ?? '',
+                    'eq_no' => $roomInfo['name'] ?? '',
                     'connecttion' => $item->device_status,
-                    // 'last_seen' => $item->device_last_seen,
-                    'last_seen' => '2023-01-01 13:00',
+                    'last_seen' => $item->device_last_seen,
                     'action' => $item->is_using
                 ];
             });
