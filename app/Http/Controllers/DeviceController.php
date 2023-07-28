@@ -33,6 +33,7 @@ class DeviceController extends Controller
         $branchCode = $filters['branch_code'] ?? '';
         $facilityCode = $filters['facility_code'] ?? '';
         $eqNo = $filters['eq_no'] ?? '';
+        $deviceType = $filters['device_type'] ?? '';
 
         $rooms = $this->authenticationService->getEquipmentInfors(config('app.pms_token'))->rooms;
 
@@ -46,6 +47,9 @@ class DeviceController extends Controller
             })
             ->when(!empty($eqNo), function($query) use ($eqNo) {
                 $query->where('equipment_info_id', $eqNo);
+            })
+            ->when(!empty($deviceType), function($query) use ($deviceType) {
+                $query->where('device_type_id', $deviceType);
             })
             ->skip(($page - 1) * $perPage)
             ->take($perPage)
