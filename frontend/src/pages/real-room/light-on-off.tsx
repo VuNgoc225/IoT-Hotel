@@ -10,7 +10,7 @@ type LightOnOffProps = {
 
 function LightOnOff(props: LightOnOffProps){
     let dispatch = useDispatch()
-    let device_topic_onoff = props.device.topics.find(dt => dt.type === 'boolean');
+    let device_topic_onoff = props.device.topics.find(dt => dt.type === 'boolean' && dt.topic_kind === '2');
 
     let status = device_topic_onoff.status == "0" ? "1":"0";
     const checked = status == "0"

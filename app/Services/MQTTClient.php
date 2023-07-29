@@ -21,6 +21,11 @@ class  MQTTClient
     protected $debug = null;
     protected $qos = 0;
     protected $retain = 0;
+    protected $server;
+    protected $mqtt;
+    protected $device_topics;
+    protected $websocketService;
+
     private $clientId;
 
     public function __construct($clientId)
@@ -125,7 +130,7 @@ class  MQTTClient
         // Don't use local variable to avoid leak of memory
         try {
             foreach ($this->device_topics as $device_topic){
-                $this->mqtt->subscribe($device_topic->stt_topic, function ($topic, $message) use($device_topic) {
+                $this->mqtt->subscribe($device_topic->topic_address, function ($topic, $message) use($device_topic) {
                     Redis::set($topic, $message);
                     $this->websocketService->send($device_topic->device_id, $topic, $message);
                     Log::channel('mqtt')->debug("topic: $topic, msg: $message");

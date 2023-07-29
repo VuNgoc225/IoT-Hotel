@@ -24,7 +24,8 @@ Route::middleware('auth:api')->get('/user', function (Request $request) {
 
 Route::post('/users/login', [UserController::class, 'login']);
 
-Route::middleware(['user-authentication', 'auth:room-api'])->group(function () {
+// Route::middleware(['user-authentication', 'auth:room-api'])->group(function () {
+Route::middleware([])->group(function () {
     Route::post('/broadcasting/auth', [BroadcastController::class, 'authenticate']);
 });
 
