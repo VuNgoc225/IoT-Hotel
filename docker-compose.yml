@@ -1,64 +1,64 @@
 version: '3'
 services:
-  web:
-    container_name: mansions_smart_hotel
-    build:
-      context: .
-      args:
-        HOST_USER_ID: '${DOCKER_HOST_USER_ID:-basicuser}'
-        HOST_GROUP_ID: '${DOCKER_HOST_GROUP_ID:-basicuser}'
-    ports:
-     - "8000:3000"
-     - "8001:3001"
-     - "8002:3002"
-     - "6001:6001"
-    environment:
-      LANG: C.UTF-8
-    volumes:
-     - .:/var/www/mansions_smart_hotel
-    stdin_open: true
-    tty: true
-    links:
-     - redis
-     - db
-     - rabbitmq3
+  # web:
+  #   container_name: mansions_smart_hotel
+  #   build:
+  #     context: .
+  #     args:
+  #       HOST_USER_ID: '${DOCKER_HOST_USER_ID:-basicuser}'
+  #       HOST_GROUP_ID: '${DOCKER_HOST_GROUP_ID:-basicuser}'
+  #   ports:
+  #   #  - "8000:3000"
+  #    - "8001:3001"
+  #    - "8002:3002"
+  #   #  - "6001:6001"
+  #   environment:
+  #     LANG: C.UTF-8
+  #   volumes:
+  #    - .:/var/www/mansions_smart_hotel
+  #   stdin_open: true
+  #   tty: true
+  #   links:
+  #    - redis
+  #    - db
+  #    - rabbitmq3
   redis:
     image: "redis:alpine"
     ports:
      - "6379:6379"
-  db:
-    image: "mysql:8.0.18"
-    command: --default-authentication-plugin=mysql_native_password
-    restart: always
-    environment:
-      MYSQL_ROOT_PASSWORD: "1"
-      MYSQL_DATABASE: "mansions_smart_hotel"
-    ports:
-      - "3306:3306"
-    volumes:
-      - ./dockers/mysql:/var/lib/mysql
-      - ./db-backup.sql:/db-backup.sql
-  phpmyadmin:
-    image: phpmyadmin/phpmyadmin
-    environment:
-      PMA_ARBITRARY: 1
-      PMA_HOST: db
-      PMA_PORT: 3306
-      PMA_USER: root
-      PMA_PASSWORD: 1
-    restart: always
-    ports:
-     - 8080:80
-    volumes:
-     - /sessions
-  swagger:
-    image: swaggerapi/swagger-ui
-    ports:
-      - "8081:8080"
-    environment:
-      SWAGGER_JSON: /swaggers/swagger.yml
-    volumes:
-        - ./swagger.yml:/swaggers/swagger.yml
+  # db:
+  #   image: "mysql:8"
+  #   command: --default-authentication-plugin=mysql_native_password
+  #   restart: always
+  #   environment:
+  #     MYSQL_ROOT_PASSWORD: "1"
+  #     MYSQL_DATABASE: "mansions_smart_hotel"
+  #   ports:
+  #     - "33066:3306"
+  #   volumes:
+  #     - ./dockers/mysql:/var/lib/mysql
+  #     - ./db-backup.sql:/db-backup.sql
+  # phpmyadmin:
+  #   image: phpmyadmin/phpmyadmin
+  #   environment:
+  #     PMA_ARBITRARY: 1
+  #     PMA_HOST: db
+  #     PMA_PORT: 3306
+  #     PMA_USER: root
+  #     PMA_PASSWORD: 1
+  #   restart: always
+  #   ports:
+  #    - 8080:80
+  #   volumes:
+  #    - /sessions
+  # swagger:
+  #   image: swaggerapi/swagger-ui
+  #   ports:
+  #     - "8081:8080"
+  #   environment:
+  #     SWAGGER_JSON: /swaggers/swagger.yml
+  #   volumes:
+  #       - ./swagger.yml:/swaggers/swagger.yml
   rabbitmq3:
     build:
       context: ./dockers/rabbitmq
@@ -69,13 +69,13 @@ services:
       - 5672:5672
       - 1883:1883
       - 15675:15675
-  frontend:
-    build:
-      context: ./frontend
-      dockerfile: ../dockers/frontend/Dockerfile
-    volumes:
-      - ./frontend:/usr/src/frontend
-    stdin_open: true
-    tty: true
-    ports:
-      - "3000:3000"
+  # frontend:
+  #   build:
+  #     context: ./frontend
+  #     dockerfile: ../dockers/frontend/Dockerfile
+  #   volumes:
+  #     - ./frontend:/usr/src/frontend
+  #   stdin_open: true
+  #   tty: true
+  #   ports:
+  #     - "3000:3000"
