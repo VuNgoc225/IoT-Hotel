@@ -97,6 +97,7 @@ class DeviceController extends Controller
                 foreach ($item->deviceTopics as $topic) {
                     $topicTmp = [
                         'device_id' => $item->id,
+                        'topic_kind' => $topic->topic_kind,
                     ];
                     if ($topic->topic_kind == '1') {
                         $topicTmp['stt_topic'] = $topic->topic_address;
@@ -107,6 +108,8 @@ class DeviceController extends Controller
                         $topicTmp['cmd_topic'] = $topic->topic_address;
                         $topicTmp['type'] = $topic->deviceTopicParam->parameter;
                     }
+
+                    $topicTmp['status'] = Redis::get($topic->topic_address);
 
                     $topics[] = $topicTmp;
                 }
@@ -158,7 +161,7 @@ class DeviceController extends Controller
 
     public function command(Request $request){
         $topic = $request->topic;
-        $this->validateTopic($request);
+        // $this->validateTopic($request);
 
         $current_status = $request->status;
         $message = $request->status;
