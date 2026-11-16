@@ -5,6 +5,8 @@ namespace App\Services;
 use Exception;
 use App\Models\DeviceTopic;
 use App\Services\WebsocketService;
+use PhpMqtt\Client\ConnectionSettings;
+use PhpMqtt\Client\MqttClient as PhpMqttClient;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Redis;
@@ -41,15 +43,8 @@ class  MQTTClient
         $this->retain    = config('mqtt.retain');
         $this->clientId  = $clientId;
 
-        $mqtt = new \PhpMqtt\Client\MQTTClient(
-            config('mqtt.host'),
-            config('mqtt.port'),
-            $this->clientId,
-            null,
-            new \PhpMqtt\Client\Repositories\MemoryRepository(),
-            Log::channel('mqtt')
-        );
-        $mqtt->connect();
+        $mqtt = $this->createClient(Log::channel('mqtt'));
+        $this->connect($mqtt);
 
         $this->mqtt = $mqtt;
     }
@@ -66,16 +61,8 @@ class  MQTTClient
 
     public function getStatus($topics)
     {
-        $mqtt = new \PhpMqtt\Client\MQTTClient(
-            $this->server,
-            $this->port,
-            $this->clientId,
-            null,
-            new \PhpMqtt\Client\Repositories\MemoryRepository(),
-            Log::channel('mqtt')
-        );
-
-        $mqtt->connect();
+        $mqtt = $this->createClient(Log::channel('mqtt'));
+        $this->connect($mqtt);
 
         $result = [];
         foreach ($topics as $topic) {
@@ -95,14 +82,7 @@ class  MQTTClient
     }
 
     public function start(){
-        $this->mqtt = new \PhpMqtt\Client\MQTTClient(
-            $this->server,
-            $this->port,
-            $this->clientId,
-            null,
-            new \PhpMqtt\Client\Repositories\MemoryRepository(),
-            Log::channel('mqtt-listener')
-        );
+        $this->mqtt = $this->createClient(Log::channel('mqtt-listener'));
 
         if ($this->supportsAsyncSignals()) {
             pcntl_async_signals(true);
@@ -118,7 +98,7 @@ class  MQTTClient
             });
         }
 
-        $this->mqtt->connect();
+        $this->connect($this->mqtt);
         $this->device_topics = DeviceTopic::all();
         $this->websocketService = new WebsocketService;
         echo "Start listening";
@@ -130,7 +110,12 @@ class  MQTTClient
         // Don't use local variable to avoid leak of memory
         try {
             foreach ($this->device_topics as $device_topic){
-                $this->mqtt->subscribe($device_topic->topic_address, function ($topic, $message) use($device_topic) {
+                $topicAddress = trim((string) $device_topic->topic_address);
+                if ($topicAddress === '') {
+                    continue;
+                }
+
+                $this->mqtt->subscribe($topicAddress, function ($topic, $message) use($device_topic) {
                     Redis::set($topic, $message);
                     $this->websocketService->send($device_topic->device_id, $topic, $message);
                     Log::channel('mqtt')->debug("topic: $topic, msg: $message");
@@ -138,14 +123,14 @@ class  MQTTClient
             }
 
             $this->mqtt->loop(true);
-            $this->mqtt->close();
+            $this->mqtt->disconnect();
             $this->sendNotificationEmail('Safety closed');
 
         } catch (DataTransferException $e) {
             // Start again on lost connection
             Log::channel('mqtt')->error("Reconnect to MQTT server");
 
-            $this->mqtt->connect();
+            $this->connect($this->mqtt);
             $this->loop();
         } catch (Exception $e) {
             Log::channel('mqtt')->error("Mqtt listener exception: ".$e->getMessage());
@@ -157,6 +142,27 @@ class  MQTTClient
     private function supportsAsyncSignals()
     {
         return extension_loaded('pcntl');
+    }
+
+    private function createClient($logger)
+    {
+        return new PhpMqttClient(
+            $this->server,
+            (int) $this->port,
+            $this->clientId,
+            PhpMqttClient::MQTT_3_1_1,
+            new \PhpMqtt\Client\Repositories\MemoryRepository(),
+            $logger
+        );
+    }
+
+    private function connect(PhpMqttClient $client)
+    {
+        $connectionSettings = (new ConnectionSettings())
+            ->setUsername($this->username)
+            ->setPassword($this->password);
+
+        $client->connect($connectionSettings);
     }
 
     private function sendNotificationEmail($reason)

@@ -144,7 +144,7 @@ class DatabaseSeeder extends Seeder
                 ["id" => 20, "equipment_info_id" => "8", "name" => "Bath Room 03", "tag_name" =>  "null 20", "type" => "7"],
 
                 // Temperature
-                ["id" => 21, "equipment_info_id" => "8", "name" => "Temperature", "tag_name" =>  "null 21", "type" => "8"],
+                ["id" => 21, "equipment_info_id" => "18", "name" => "Temperature", "tag_name" =>  "null 21", "type" => "8"],
 
                 //Scenarios
 
@@ -248,6 +248,7 @@ class DatabaseSeeder extends Seeder
 
                 //temperature
                 ["device_id" => 21, "stt_topic" => "showroom/air/temproom/stt", "cmd_topic" =>  "", "type" => "integer_100"],
+                ["device_id" => 21, "stt_topic" => "showroom/air/humidity/stt", "cmd_topic" =>  "", "type" => "integer_100"],
 
                 // Scenarios
 
@@ -259,33 +260,29 @@ class DatabaseSeeder extends Seeder
                 ["device_id" => 106, "stt_topic" => "vali/services/donotdisturb/stt", "cmd_topic" =>  'vali/services/donotdisturb/cmd', "type" => "boolean"],
             ];
             foreach ($device_topics as $device_topic) {
-                $deviceTopic = DeviceTopic::create([
-                    'device_id' => $device_topic['device_id'],
-                    'topic_address' => $device_topic['stt_topic'],
-                    'modified_employee_id' => 10,
-                    'topic_kind' => 1
-                ]);
+                foreach ([
+                    ['field' => 'stt_topic', 'kind' => 1],
+                    ['field' => 'cmd_topic', 'kind' => 2],
+                ] as $topicDefinition) {
+                    $topicAddress = trim($device_topic[$topicDefinition['field']]);
+                    if ($topicAddress === '') {
+                        continue;
+                    }
 
-                DeviceTopicParam::create([
-                    'device_topic_id' => $deviceTopic->id,
-                    'function_name' => $device_topic['stt_topic'],
-                    'parameter' => $device_topic['type'],
-                    'modified_employee_id' => 10
-                ]);
+                    $deviceTopic = DeviceTopic::create([
+                        'device_id' => $device_topic['device_id'],
+                        'topic_address' => $topicAddress,
+                        'modified_employee_id' => 10,
+                        'topic_kind' => $topicDefinition['kind']
+                    ]);
 
-                $deviceTopic = DeviceTopic::create([
-                    'device_id' => $device_topic['device_id'],
-                    'topic_address' => $device_topic['cmd_topic'],
-                    'modified_employee_id' => 10,
-                    'topic_kind' => 2
-                ]);
-
-                DeviceTopicParam::create([
-                    'device_topic_id' => $deviceTopic->id,
-                    'function_name' => $device_topic['cmd_topic'],
-                    'parameter' => $device_topic['type'],
-                    'modified_employee_id' => 10
-                ]);
+                    DeviceTopicParam::create([
+                        'device_topic_id' => $deviceTopic->id,
+                        'function_name' => $topicAddress,
+                        'parameter' => $device_topic['type'],
+                        'modified_employee_id' => 10
+                    ]);
+                }
             }
         });
     }

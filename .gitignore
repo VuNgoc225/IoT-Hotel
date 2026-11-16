@@ -14,5 +14,7 @@ npm-debug.log
 yarn-error.log
 dockers/mysql/*
 dockers/rabbitmq/*
+!dockers/rabbitmq/Dockerfile
+frontend/.env.production.local
 .idea/*
 .vscode/*

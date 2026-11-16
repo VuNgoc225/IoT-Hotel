@@ -1,4 +1,3 @@
-FROM rabbitmq:3.8-management
-RUN sleep 7 
-RUN rabbitmq-plugins enable rabbitmq_mqtt
-RUN rabbitmq-plugins enable rabbitmq_web_mqtt
+FROM rabbitmq:4.4-management
+
+RUN rabbitmq-plugins enable --offline rabbitmq_mqtt rabbitmq_web_mqtt

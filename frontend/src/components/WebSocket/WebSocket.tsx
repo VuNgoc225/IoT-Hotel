@@ -17,16 +17,18 @@ class WebSocket extends React.Component<Props, State> {
   constructor(props: Props) {
     super(props);
     const token = localStorage.getItem('token');
+    const backendUrl = process.env.REACT_APP_BACKEND_URL || `http://${window.location.hostname}:8000`;
+    const websocketHost = process.env.REACT_APP_BACKEND_WEBSOCKET_DOMAIN || window.location.hostname;
     const pusher = new Pusher(
-      'your-pusher-key',
+      process.env.REACT_APP_PUSHER_KEY || 'your-pusher-key',
       {
-        wsHost: `${process.env.REACT_APP_BACKEND_WEBSOCKET_DOMAIN}`,
+        wsHost: websocketHost,
         wsPort: parseInt(`${process.env.REACT_APP_BACKEND_WEBSOCKET_WS_PORT}`),
         forceTLS: false,
         wssPort: parseInt(`${process.env.REACT_APP_BACKEND_WEBSOCKET_WSS_PORT}`),
         wsPath: `${process.env.REACT_APP_BACKEND_WEBSOCKET_PATH}`,
         disableStats: true,
-        authEndpoint: `${process.env.REACT_APP_BACKEND_URL}/api/broadcasting/auth`,
+        authEndpoint: `${backendUrl}/api/broadcasting/auth`,
         auth: {
           headers: {
             "Accept": "application/json",

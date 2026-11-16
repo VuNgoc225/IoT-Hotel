@@ -51,6 +51,8 @@ class BackgroundServer extends Command
                $this->processSocket->stop();
                $this->runSocket();
             }
+
+            sleep(1);
         }
     }
 
@@ -66,7 +68,7 @@ class BackgroundServer extends Command
     }
 
     private function runSocket(){
-        $this->processSocket = Process::fromShellCommandline("php artisan websockets:serve --port=6001 >> storage/logs/websocket-standard.log");
+        $this->processSocket = Process::fromShellCommandline("php artisan reverb:start --host=0.0.0.0 --port=6001 >> storage/logs/websocket-standard.log");
         $this->processSocket->start(function($type, $buffer){
             if (Process::ERR === $type) {
                 Log::error($buffer);

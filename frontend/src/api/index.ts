@@ -1,7 +1,7 @@
 import axios from 'axios'
 import { trackPromise } from 'react-promise-tracker';
 
-const BACK_END_URL = process.env.REACT_APP_BACKEND_URL;
+const BACK_END_URL = process.env.REACT_APP_BACKEND_URL || `http://${window.location.hostname}:8000`;
 const EQUIPMENT_INFO_ID = 'equipment_info_id'
 
 interface CMD{

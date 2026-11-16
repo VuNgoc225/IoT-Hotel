@@ -1,26 +1,24 @@
-version: '3'
 services:
   web:
     container_name: mansions_smart_hotel
     build:
       context: .
       args:
-        HOST_USER_ID: 1001
-        HOST_GROUP_ID: 1001
+        HOST_USER_ID: ${HOST_USER_ID:-1000}
+        HOST_GROUP_ID: ${HOST_GROUP_ID:-1000}
     ports:
      - "8000:3000"
-     - "8001:3001"
-     - "8002:3002"
      - "6001:6001"
-     - "9000:9000"
     environment:
       LANG: C.UTF-8
     volumes:
      - .:/var/www/mansions_smart_hotel
+     - iridium-vendor:/var/www/mansions_smart_hotel/vendor
      - ./www.conf:/usr/local/etc/php-fpm.d/www.conf
     stdin_open: true
     tty: true
-    command: bash -c "php-fpm -D && php artisan server:start"
+    command: >
+      bash -lc "composer install --no-interaction --prefer-dist && /usr/local/sbin/php-fpm -D && (php artisan serve --host=0.0.0.0 --port=3000 >/dev/null 2>&1 &) && php artisan server:start"
     restart: always
     links:
      - redis
@@ -29,20 +27,15 @@ services:
   redis:
     image: "redis:alpine"
     restart: always
-    ports:
-     - "6379:6379"
   db:
-    image: "jsurf/rpi-mariadb:latest"
-    command: --default-authentication-plugin=mysql_native_password
+    image: "mariadb:12.3"
     restart: always
     environment:
-      MYSQL_ROOT_PASSWORD: "1"
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?Set DB_ROOT_PASSWORD in .env}
       MYSQL_DATABASE: "mansions_smart_hotel"
-    ports:
-      - "3306:3306"
     volumes:
       - ./db-backup.sql:/db-backup.sql
-      - ./dockers/mysql:/var/lib/mysql
+      - mariadb-data:/var/lib/mysql
   nginx:
     build: ./dockers/nginx/
     container_name: nginx
@@ -61,6 +54,7 @@ services:
       - redis
       - db
   swagger:
+    profiles: ["tools"]
     image: swaggerapi/swagger-ui
     ports:
       - "8081:8080"
@@ -72,14 +66,18 @@ services:
     build:
       context: ./dockers/rabbitmq
     restart: always
+    environment:
+      RABBITMQ_DEFAULT_USER: ${mqtt_username:-iridium}
+      RABBITMQ_DEFAULT_PASS: ${mqtt_password:?Set mqtt_password in .env}
     volumes:
-      - ./dockers/rabbitmq/rabbitmq:/var/lib/rabbitmq
+      - rabbitmq-data:/var/lib/rabbitmq
     ports:
-      - 15672:15672
-      - 5672:5672
-      - 1883:1883
-      - 15675:15675
+      - "127.0.0.1:15672:15672"
+      - "127.0.0.1:5672:5672"
+      - "127.0.0.1:1883:1883"
+      - "127.0.0.1:15675:15675"
   frontend:
+    profiles: ["development"]
     build:
       context: ./frontend
       dockerfile: ../dockers/frontend/Dockerfile
@@ -89,3 +87,9 @@ services:
     tty: true
     ports:
       - "3000:3000"
+    command: sh -c "if [ ! -x node_modules/.bin/react-scripts ]; then npm ci --legacy-peer-deps; fi; npm start"
+
+volumes:
+  iridium-vendor:
+  mariadb-data:
+  rabbitmq-data:

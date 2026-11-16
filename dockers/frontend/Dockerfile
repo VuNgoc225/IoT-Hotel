@@ -1,4 +1,4 @@
-FROM node:12.18.4
+FROM node:24-bookworm-slim
 
 RUN mkdir -p /usr/src/frontend
 

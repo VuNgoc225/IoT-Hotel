@@ -5,26 +5,36 @@ interface IMyComponentProps extends Record<any, any> {
 }
 
 export default function Temperature(props: IMyComponentProps): JSX.Element {
-  const temperature_topic = props.device.topics.find(dt => dt.type === 'integer_100');
-  const temp = temperature_topic.status;
+  const temperatureTopic = props.device.topics.find(
+    topic => topic.stt_topic === 'showroom/air/temproom/stt'
+  ) || props.device.topics.find(topic => topic.type === 'integer_100');
+  const humidityTopic = props.device.topics.find(
+    topic => topic.stt_topic === 'showroom/air/humidity/stt'
+  );
 
-  const tempText = temp ? (
-    <span>{temp}&ordm;C</span>
-  ) : "--"
+  const temperature = temperatureTopic?.status;
+  const humidity = humidityTopic?.status;
+  const temperatureText = temperature !== null && temperature !== undefined && temperature !== ''
+    ? `${temperature}°C`
+    : '--';
+  const humidityText = humidity !== null && humidity !== undefined && humidity !== ''
+    ? `${humidity}%`
+    : '--';
 
   return (
-      <div
-        className='temperature-device'
-      >
-        <div className='temperature-head'>
-          <div className='title'>
-            Room <br/>
-            Temperature
-          </div>
-          <div className='temperature-room'>
-            {tempText}
-          </div>
+    <div className="temperature-device" aria-label="Room environment">
+      <div className="temperature-head">
+        <span className="title">Temperature</span>
+        <output className="temperature-room" aria-label={`Room temperature ${temperatureText}`} aria-live="polite">
+          {temperatureText}
+        </output>
       </div>
+      <div className="temperature-head">
+        <span className="title">Humidity</span>
+        <output className="temperature-room" aria-label={`Room humidity ${humidityText}`} aria-live="polite">
+          {humidityText}
+        </output>
       </div>
-    );
+    </div>
+  );
 }

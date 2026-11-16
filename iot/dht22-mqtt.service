@@ -1,0 +1,18 @@
+[Unit]
+Description=Publish Raspberry Pi DHT22 readings to MQTT
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/Code/iridium-server
+EnvironmentFile=%h/Code/iridium-server/.env
+Environment=DHT_MQTT_HOST=127.0.0.1
+Environment=DHT_MQTT_PORT=1883
+Environment=DHT_INTERVAL_SECONDS=5
+ExecStart=%h/iot-control/.venv/bin/python -u %h/Code/iridium-server/iot/dht22_mqtt.py
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target

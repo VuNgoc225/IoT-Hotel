@@ -1,35 +1,55 @@
 .temperature-device {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
 
-  .temperature-head{
-    display: flex;
-    width: 100%;
-    margin-bottom: 1rem;
+.temperature-head {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 22px;
+}
+
+.temperature-head + .temperature-head {
+  border-left: 1px solid #e4e9ed;
+}
+
+.temperature-device .title {
+  color: #526879;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.temperature-room {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #163b5c;
+  font-family: var(--medium);
+  font-size: clamp(24px, 3vw, 34px);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+@media (max-width: 560px) {
+  .temperature-head {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+    padding: 16px;
   }
-  .title{
-    text-align: center;
-    width: 50%;
-    font-size: 1rem;
-    line-height: 1.5rem;
-    color: white;
-    background: linear-gradient(140deg, #D5D5D5, #929292);
-    padding-top: 0.8rem;
-    padding-bottom: 0.8rem;
-    border-radius: 0.5rem 0 0 0.5rem;
+}
+
+@media (max-width: 380px) {
+  .temperature-device {
+    grid-template-columns: 1fr;
   }
-  .temperature-room{
-    width: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 2.85rem;
-    line-height: 2.85rem;
-    color: #929292;
-    font-family: var(--medium);
-    border: 2px solid #929292;
-    border-radius: 0 0.5rem 0.5rem 0;
+
+  .temperature-head + .temperature-head {
+    border-top: 1px solid #e4e9ed;
+    border-left: 0;
   }
 }
