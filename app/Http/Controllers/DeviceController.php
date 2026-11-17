@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Device;
 use App\Models\DeviceTopic;
+use App\Models\ActivityEvent;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -120,6 +121,7 @@ class DeviceController extends Controller
                     'data' => $item->data,
                     'type' => $this->convertToSnakeCase($item->deviceType->name),
                     'type_text' => $item->deviceType->name,
+                    'last_seen' => $item->device_last_seen,
                     'topics' => $topics
                 ];
             });
@@ -167,43 +169,70 @@ class DeviceController extends Controller
         $message = $request->status;
         $topic_type = $request->topic_type;
         $mqtt = resolve('SingletonMQTTClient');
+        $rs = null;
 
         switch ($topic_type) {
             case 'boolean':
                 $rs = $mqtt->public($topic, $message);
-                return ["topic" => $topic, "message" => $message, "rs" => $rs];
+                break;
 
             case 'integer_100':
                 $rs = $mqtt->public($topic, $current_status);
-                return ["topic" => $topic, "message" => $message, "rs" => $rs];
+                break;
 
             case 'rgb':
                 $cmd_topics = $request->topics;
                 foreach($cmd_topics as $cmd_topic){
                     $rs = $mqtt->public($cmd_topic['topic'], $cmd_topic['value']);
                 }
-                return ["topics" => $cmd_topics, "rs" => $rs];
+                break;
 
             case 'toggle_rgb':
                 $cmd_topics = $request->topics;
                 foreach($cmd_topics as $cmd_topic){
                     $rs = $mqtt->public($cmd_topic['topic'], $cmd_topic['value']);
                 }
-
-                return ["topics" => $cmd_topics, "rs" => $rs];
+                break;
 
             case 'media_volume':
                 $rs = $mqtt->public($topic, $current_status);
-                return ["topic" => $topic, "message" => $message, "rs" => $rs];
+                break;
 
             case 'media_play_stop':
                 $rs = $mqtt->public($topic, $current_status);
-                return ["topic" => $topic, "message" => $message, "rs" => $rs];
+                break;
 
             default:
                 $rs = $mqtt->public($topic, $message);
-                return ["topic" => $topic, "message" => $message, "rs" => $rs];
+                break;
         }
+
+        $commandTopics = is_array($request->topics) ? $request->topics : [];
+        $activityTopic = $topic ?: (isset($commandTopics[0]['topic']) ? $commandTopics[0]['topic'] : null);
+        $deviceTopic = $activityTopic
+            ? DeviceTopic::with('device')->where('topic_address', $activityTopic)->first()
+            : null;
+        $device = $deviceTopic ? $deviceTopic->device : null;
+
+        try {
+            ActivityEvent::create([
+                'room_id' => $device ? $device->equipment_info_id : null,
+                'device_id' => $device ? $device->id : null,
+                'device_name' => $device ? $device->name : null,
+                'event_type' => 'command',
+                'title' => 'Đã gửi lệnh điều khiển',
+                'message' => ($device ? $device->name : 'Thiết bị') . ' · giá trị ' . mb_substr((string) $message, 0, 120),
+                'metadata' => ['topic_type' => $topic_type],
+            ]);
+        } catch (\Throwable $exception) {
+            // Command delivery should continue even if activity logging is unavailable.
+        }
+
+        if (in_array($topic_type, ['rgb', 'toggle_rgb'], true)) {
+            return ["topics" => $commandTopics, "rs" => $rs];
+        }
+
+        return ["topic" => $topic, "message" => $message, "rs" => $rs];
     }
 
     public function create(Request $request)

@@ -77,19 +77,26 @@ services:
       - "127.0.0.1:1883:1883"
       - "127.0.0.1:15675:15675"
   frontend:
-    profiles: ["development"]
     build:
       context: ./frontend
       dockerfile: ../dockers/frontend/Dockerfile
     volumes:
       - ./frontend:/usr/src/frontend
+      - frontend-node-modules:/usr/src/frontend/node_modules
     stdin_open: true
     tty: true
+    restart: unless-stopped
+    environment:
+      HOST: 0.0.0.0
+      BROWSER: none
+      CHOKIDAR_USEPOLLING: "true"
+      WATCHPACK_POLLING: "true"
     ports:
-      - "3000:3000"
+      - "3001:3000"
     command: sh -c "if [ ! -x node_modules/.bin/react-scripts ]; then npm ci --legacy-peer-deps; fi; npm start"
 
 volumes:
   iridium-vendor:
   mariadb-data:
   rabbitmq-data:
+  frontend-node-modules:

@@ -1,0 +1,55 @@
+$ink: #142344;
+$muted: #596d93;
+$border: #e1e9f6;
+$blue: #2862ed;
+
+.page { display: grid; gap: 22px; }
+.heading { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.heading h1 { margin: 0; color: #111f40; font-size: clamp(29px, 2.4vw, 34px); line-height: 1.1; letter-spacing: -.035em; }
+.heading p { margin: 8px 0 0; color: $muted; font-size: 15px; }
+.refreshButton { min-height: 43px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0 15px; border: 1px solid $border; border-radius: 12px; background: #fff; color: $ink; font: inherit; font-size: 14px; white-space: nowrap; cursor: pointer; }
+.refreshButton:hover { border-color: #b4c7ef; background: #f8faff; }
+.refreshButton:disabled { opacity: .65; cursor: wait; }
+.refreshButton span { font-size: 19px; line-height: 12px; }
+.filters { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 3px; }
+.filters button { min-height: 38px; padding: 0 14px; border: 1px solid $border; border-radius: 999px; background: #fff; color: $muted; font: inherit; font-size: 13px; white-space: nowrap; cursor: pointer; }
+.filters .filterActive { border-color: #c5d5ff; background: #eaf0ff; color: $blue; }
+.openAlerts { display: grid; gap: 10px; }
+.alertSectionHeading { display: flex; align-items: center; gap: 10px; }
+.alertSectionHeading h2 { margin: 0; color: $ink; font-size: 19px; }
+.alertSectionHeading > span { display: grid; min-width: 24px; height: 24px; place-items: center; border-radius: 999px; background: #fff0ec; color: #b44b34; font-size: 12px; }
+.openAlertCard { display: flex; gap: 12px; padding: 15px 17px; border: 1px solid #f0d3ca; border-radius: 14px; background: #fff8f5; }
+.alertDot { width: 9px; height: 9px; flex: 0 0 9px; margin-top: 5px; border-radius: 50%; background: #dc6046; }
+.openAlertCard strong { color: #9d3f2e; font-size: 14px; }
+.openAlertCard p { margin: 5px 0; color: #65483f; font-size: 13px; line-height: 1.45; }
+.openAlertCard small { color: $muted; font-size: 12px; }
+.eventList { display: grid; gap: 10px; }
+.eventCard { display: flex; align-items: flex-start; gap: 14px; padding: 18px 20px; border: 1px solid $border; border-radius: 16px; background: #fff; box-shadow: 0 3px 8px rgba(19,44,91,.025); }
+.eventMarker { width: 9px; height: 9px; flex: 0 0 9px; margin-top: 6px; border-radius: 50%; }
+.eventContent { min-width: 0; flex: 1; }
+.eventHeading { display: flex; align-items: center; gap: 10px; }
+.eventHeading strong { color: $ink; font-size: 15px; }
+.eventType { padding: 4px 8px; border-radius: 999px; font-size: 11px; white-space: nowrap; }
+.eventAlert { background: #fff0ec; color: #b44b34; }
+.eventCommand { background: #eaf0ff; color: $blue; }
+.eventDevice { background: #e8f7ef; color: #087845; }
+.eventMarker.eventAlert { background: #dc6046; }
+.eventMarker.eventCommand { background: $blue; }
+.eventMarker.eventDevice { background: #08a76b; }
+.eventContent p { margin: 7px 0 5px; color: #465a7d; font-size: 14px; line-height: 1.45; overflow-wrap: anywhere; }
+.eventContent small { color: $muted; font-size: 12px; }
+.eventCard time { flex: 0 0 auto; color: $muted; font-size: 12px; white-space: nowrap; }
+.emptyState, .errorState { min-height: 220px; display: grid; align-content: center; justify-items: center; gap: 9px; padding: 28px; border: 1px dashed $border; border-radius: 18px; background: #fff; color: $muted; text-align: center; }
+.emptyState strong { color: $ink; font-size: 17px; }
+.emptyState p { max-width: 420px; margin: 0; font-size: 14px; line-height: 1.5; }
+.emptyMark { width: 34px; height: 34px; display: grid; place-items: center; margin-bottom: 4px; border-radius: 50%; background: #e8f7ef; color: #087845; font-size: 18px; }
+.errorState { min-height: 90px; border-style: solid; border-color: #f0c7bc; background: #fff8f5; color: #984b37; }
+.loadingState { padding: 16px; color: $muted; text-align: center; }
+
+@media (max-width: 700px) {
+  .heading { align-items: flex-start; flex-direction: column; gap: 14px; }
+  .heading .refreshButton { align-self: flex-end; }
+  .eventCard { flex-wrap: wrap; padding: 16px; }
+  .eventCard time { margin-left: 23px; }
+  .eventHeading { flex-wrap: wrap; }
+}

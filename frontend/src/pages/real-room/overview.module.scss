@@ -1,0 +1,56 @@
+$ink: #142344;
+$muted: #596d93;
+$border: #e1e9f6;
+$blue: #2862ed;
+
+.page { display: grid; gap: 26px; }
+.heading, .sectionHeading { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.heading h1 { margin: 0; color: #111f40; font-size: clamp(29px, 2.4vw, 34px); line-height: 1.1; letter-spacing: -.035em; }
+.heading p, .sectionHeading p { margin: 8px 0 0; color: $muted; font-size: 15px; }
+.refreshButton, .textButton { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 1px solid $border; border-radius: 12px; background: #fff; color: $ink; padding: 11px 15px; font: inherit; font-size: 14px; cursor: pointer; white-space: nowrap; }
+.refreshButton:hover, .textButton:hover { border-color: #b4c7ef; background: #f8faff; }
+.refreshButton:disabled { opacity: .65; cursor: wait; }
+.refreshButton span { font-size: 19px; line-height: 12px; }
+.summaryGrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 17px; }
+.summaryCard { min-height: 130px; display: grid; align-content: start; gap: 8px; padding: 20px 22px; border: 1px solid $border; border-radius: 18px; background: #fff; box-shadow: 0 3px 8px rgba(19,44,91,.035); }
+.summaryLabel { color: $muted; font-size: 14px; }
+.summaryCard strong { color: $ink; font-size: 32px; line-height: 1; }
+.summaryCard small { color: $muted; font-size: 12px; }
+.roomsSection { display: grid; gap: 16px; }
+.sectionHeading h2 { margin: 0; color: $ink; font-size: 22px; }
+.sectionHeading p { margin-top: 4px; font-size: 14px; }
+.textButton { color: $blue; }
+.roomGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.roomCard { min-width: 0; display: grid; gap: 20px; padding: 19px 20px; border: 1px solid $border; border-radius: 18px; background: #fff; color: $ink; box-shadow: 0 3px 8px rgba(19,44,91,.025); cursor: pointer; text-align: left; transition: border-color 140ms ease, transform 140ms ease; }
+.roomCard:hover { border-color: #a9c3ff; transform: translateY(-1px); }
+.roomCardSelected { border-color: $blue; background: #f8faff; }
+.roomHeader { min-width: 0; display: flex; align-items: center; gap: 9px; }
+.roomHeader strong { overflow: hidden; font-size: 16px; text-overflow: ellipsis; white-space: nowrap; }
+.statusDot { width: 9px; height: 9px; flex: 0 0 9px; border-radius: 50%; background: #d99b1c; }
+.statusDotReady { background: #08a76b; }
+.statusDotError { background: #db3b3b; }
+.roomStatus { overflow: hidden; margin-left: auto; color: $muted; font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
+.measurements { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.measurements div { display: grid; gap: 5px; padding: 12px; border-radius: 12px; background: #f4f7fd; }
+.measurements span { color: $muted; font-size: 12px; }
+.measurements strong { color: $ink; font-size: 19px; }
+.deviceCount { color: $muted; font-size: 12px; }
+.lastSeen { margin-top: -12px; color: $muted; font-size: 12px; }
+.emptyState, .errorNotice { padding: 18px 20px; border: 1px dashed $border; border-radius: 15px; background: #fff; color: $muted; }
+.errorNotice { border-style: solid; border-color: #f0c7bc; background: #fff8f5; color: #984b37; }
+
+@media (max-width: 900px) {
+  .summaryGrid { gap: 12px; }
+  .summaryCard { padding: 18px; }
+}
+
+@media (max-width: 680px) {
+  .page { gap: 22px; }
+  .heading, .sectionHeading { align-items: flex-start; flex-direction: column; }
+  .heading { gap: 14px; }
+  .heading .refreshButton { align-self: flex-end; }
+  .summaryGrid, .roomGrid { grid-template-columns: 1fr; }
+  .summaryCard { min-height: 110px; }
+  .sectionHeading { gap: 12px; }
+  .roomCard { padding: 17px; }
+}

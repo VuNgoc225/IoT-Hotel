@@ -4,6 +4,8 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\DeviceController;
+use App\Http\Controllers\ActivityEventController;
+use App\Http\Controllers\SystemSettingsController;
 use Illuminate\Broadcasting\BroadcastController;
 use App\Http\Controllers\Admin\DeviceController as AdminDeviceController;
 
@@ -31,6 +33,9 @@ Route::middleware([])->group(function () {
 
 Route::middleware([])->group(function () {
     Route::get('/users/rooms', [UserController::class, 'rooms']);
+    Route::get('/activity-events', [ActivityEventController::class, 'index']);
+    Route::get('/system-settings', [SystemSettingsController::class, 'show']);
+    Route::put('/system-settings', [SystemSettingsController::class, 'update']);
     // Route::get('/devices', [DeviceController::class, 'getAllStatus']);
     Route::get('/devices', [DeviceController::class, 'index']);
     Route::get('/device-in-room/{roomId}', [DeviceController::class, 'getDevicesInRoom']);

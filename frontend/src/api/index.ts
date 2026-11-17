@@ -23,6 +23,18 @@ export const Api = {
         const res = await axios.get(`${BACK_END_URL}/api/device-in-room/${equipment_info_id}`,);
         return res.data;
     },
+    fetchActivityEvents: async (limit = 100) => {
+        const res = await axios.get(`${BACK_END_URL}/api/activity-events`, { params: { limit } });
+        return res.data;
+    },
+    fetchSystemSettings: async () => {
+        const res = await axios.get(`${BACK_END_URL}/api/system-settings`);
+        return res.data;
+    },
+    saveSystemSettings: async (settings) => {
+        const res = await axios.put(`${BACK_END_URL}/api/system-settings`, settings);
+        return res.data;
+    },
     execute: (cmd: CMD) => {
         console.log(`ExecuteScenario`, cmd.topic, cmd.status, cmd.topics);
         axios.post(`${BACK_END_URL}/api/devices/command`,{

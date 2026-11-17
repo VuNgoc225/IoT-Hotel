@@ -150,27 +150,27 @@ function RgbLight(props: RgbLightProps) {
     const deviceItem: ButtonCircleData[] = [
         {
             //   onChange: onChangeOff,
-            text: 'Light 01',
+            text: 'Đèn 01',
             //   icon: process.env.PUBLIC_URL + '/icons/off.svg',
-            alt: 'Off',
+            alt: 'Tắt',
             color: '#40CCB2'
         },
         {
-            text: 'Light 02',
+            text: 'Đèn 02',
             icon: process.env.PUBLIC_URL + '/icons/plus.svg',
-            alt: 'Normal'
+            alt: 'Bình thường'
         },
         {
-            text: 'Light 03',
+            text: 'Đèn 03',
             icon: process.env.PUBLIC_URL + '/icons/plus.svg',
-            alt: 'Light 03'
+            alt: 'Đèn 03'
         }
     ];
 
     return (
         <div className={styles.lighting}>
             <div className={styles.picker}>
-                <div className={styles.name}>RGB Picker</div>
+                <div className={styles.name}>Chọn màu RGB</div>
                 <div className={styles.colorPicker}>
                     <RadialColorPicker {...color} onInput={onInput} />
                     <div className={styles.toggle}>

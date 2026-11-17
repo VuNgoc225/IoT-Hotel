@@ -42,57 +42,57 @@ export function AirCondition(props:AirConditionProps): JSX.Element {
   const buttonCircles: ButtonCircleData[] = [
     {
       onChange: onChangeOff,
-      text: status == "0" ? "Off": "On",
+      text: status == "0" ? "Tắt": "Bật",
       isActive: status !== "0",
       icon: process.env.REACT_APP_PUBLIC_URL + '/icons/off.svg',
-      alt: status == "0" ? "Off": "On",
+      alt: status == "0" ? "Tắt": "Bật",
       color: "#71E0FF",
       borderColor: "#71E0FF",
     },
     {
-      text: 'Normal',
+      text: 'Bình thường',
       icon: process.env.REACT_APP_PUBLIC_URL + '/icons/normal.svg',
-      alt: 'Normal'
+      alt: 'Bình thường'
     },
     {
-      text: 'Day',
+      text: 'Ban ngày',
       icon: process.env.REACT_APP_PUBLIC_URL + '/icons/day.svg',
-      alt: 'Day'
+      alt: 'Ban ngày'
     },
     {
-      text: 'Night',
+      text: 'Ban đêm',
       icon: process.env.REACT_APP_PUBLIC_URL + '/icons/night.svg',
-      alt: 'Night'
+      alt: 'Ban đêm'
     }
   ];
 
   const buttonMode: ButtonCircleData[] = [
     {
-      text: 'Cool',
+      text: 'Làm mát',
       icon: process.env.REACT_APP_PUBLIC_URL + '/icons/cool.svg',
-      alt: 'Cool',
+      alt: 'Làm mát',
       color: '#48d3fa'
     },
     {
-      text: 'Dry',
+      text: 'Hút ẩm',
       icon: process.env.REACT_APP_PUBLIC_URL + '/icons/dry.svg',
-      alt: 'Dry'
+      alt: 'Hút ẩm'
     },
     {
-      text: 'Fan',
+      text: 'Quạt',
       icon: process.env.REACT_APP_PUBLIC_URL + '/icons/fan.svg',
-      alt: 'Fan'
+      alt: 'Quạt'
     }
   ];
   const buttonFan: ButtonRadiusData[] = [
     {
-      text: 'LOW',
+      text: 'Thấp',
     },
     {
-      text: 'MED',
+      text: 'Trung bình',
     },
     {
-      text: 'HIGH',
+      text: 'Cao',
     }
   ];
 
@@ -145,7 +145,7 @@ export function AirCondition(props:AirConditionProps): JSX.Element {
         )}
       </div>
       <div className={styles.box}>
-          <h5 className={styles.heading}>MODE</h5>
+          <h5 className={styles.heading}>CHẾ ĐỘ</h5>
           <div className={styles.action}>
             {buttonMode.map(
             (
@@ -171,7 +171,7 @@ export function AirCondition(props:AirConditionProps): JSX.Element {
           </div>
       </div>
       <div className={styles.box}>
-          <h5 className={styles.heading}>FAN SPEED</h5>
+          <h5 className={styles.heading}>TỐC ĐỘ QUẠT</h5>
           <div className={styles.fanSpeed}>
             {buttonFan.map(
               (

@@ -9,6 +9,7 @@ type IDevice = {
     type: string,
     equipment_info_id: number,
     tag_name: string,
+    last_seen?: string | null,
     created_at: string,
     updated_at: string,
     topics: Array<DeviceTopic>,
